@@ -1328,7 +1328,9 @@ function buildHomeRooms(){
    r.wallMat=new THREE.MeshLambertMaterial({color:'#f1ebe0'});roomShell(g,r.wallMat,true);
    // window with the city outside
    const sky=new THREE.Mesh(new THREE.PlaneGeometry(220,70),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv(512,160,c=>{const gr=c.createLinearGradient(0,0,0,160);gr.addColorStop(0,'#8fd3f4');gr.addColorStop(1,'#d6f0fb');c.fillStyle=gr;c.fillRect(0,0,512,160);for(let i=0;i<40;i++){const w2=12+R()*30,h2=40+R()*110,x2=R()*512;c.fillStyle=pickR(['#6f7f8c','#8796a3','#5d6b77','#9aa7b2']);c.fillRect(x2,160-h2,w2,h2);c.fillStyle='rgba(255,230,160,.5)';for(let y2=160-h2+6;y2<156;y2+=8)for(let xx=x2+3;xx<x2+w2-3;xx+=6)if(R()<.4)c.fillRect(xx,y2,3,4)}}))}));
-   sky.position.set(RW/2,52,7);g.add(sky);r.sky=sky;part(BOX,'#ffffff',224,4,3,RW/2,17,7.5,g);part(BOX,'#ffffff',224,4,3,RW/2,88,7.5,g);part(BOX,'#ffffff',3,70,3,RW/2,52,7.5,g);
+   sky.position.set(RW/2,52,7);g.add(sky);r.sky=sky;
+   r.glass=new THREE.Mesh(new THREE.PlaneGeometry(220,70),new THREE.MeshBasicMaterial({color:'#cfefff',transparent:true,opacity:.18,depthWrite:false}));r.glass.position.set(RW/2,52,8);g.add(r.glass);
+   r.smash=new THREE.Mesh(new THREE.PlaneGeometry(220,70),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(smashCanvas()),transparent:true,depthWrite:false}));r.smash.position.set(RW/2,52,8.2);r.smash.visible=false;g.add(r.smash);part(BOX,'#ffffff',224,4,3,RW/2,17,7.5,g);part(BOX,'#ffffff',224,4,3,RW/2,88,7.5,g);part(BOX,'#ffffff',3,70,3,RW/2,52,7.5,g);
    // bed, sofa, TV, kitchen, table, rug, lamp
    part(BOX,'#5a3a1a',100,12,90,70,6,65,g);part(BOX,'#f4f4f4',96,8,86,70,15,65,g);r.bedMat=new THREE.MeshLambertMaterial({color:'#4361ee'});part(BOX,r.bedMat,96,3,50,70,20,82,g);part(BOX,'#ffffff',36,6,16,50,21,30,g);part(BOX,'#ffffff',36,6,16,90,21,30,g);
    part(BOX,'#3a3f44',130,4,30,RW-85,40,45,g);part(BOX,glow('#2a6bff'),110,48,1,RW-85,66,24,g,false);part(BOX,'#7a4b2a',130,22,30,RW-85,11,45,g);
@@ -1355,7 +1357,7 @@ $('elevClose').addEventListener('click',closeElevator);
 function rideTo(home,f){sfx('door');const fade=$('fadeOv');fade.hidden=false;fade.classList.remove('go');void fade.offsetWidth;fade.classList.add('go');
   setTimeout(()=>{if(f===0){const r=ST.lobby.room;P.store=home;P.x=r.elev.x;P.y=r.elev.y+30;P.ang=Math.PI/2}
     else{const r=ST.apt.room;P.store={stype:'apt',name:home.name+' · Floor '+f,door:home.door,cd:0,home,floor:f,bx:home.bx,by:home.by};P.x=r.elev.x;P.y=r.elev.y-120;P.ang=-Math.PI/2;
-      r.sky.position.y=52;r.sky.scale.setScalar(1+Math.min(f,30)*.004);P.store.feat=aptStyle(r,f,home)}
+      r.sky.position.y=52;r.sky.scale.setScalar(1+Math.min(f,30)*.004);P.store.feat=aptStyle(r,f,home);showAptWindow()}
     camYaw=P.ang;sfx('coin');toast(f===0?'Lobby':home.name+', floor '+f+(P.store.feat?' · this one has '+P.store.feat:''))},350);setTimeout(()=>fade.hidden=true,900)}
 function sleep(){if(stars>0){toast('You can\'t sleep with the cops after you!');return}const fade=$('fadeOv');fade.hidden=false;fade.classList.remove('go');void fade.offsetWidth;fade.classList.add('go');
   setTimeout(()=>{dayH=8;P.hp=100;toast('You slept until 8 AM. Full health!');saveGame(false)},400);setTimeout(()=>fade.hidden=true,1000)}
@@ -1862,7 +1864,7 @@ function attack(){
     const a=P.ang+(rnd()-.5)*w.spread*(aiming?.4:1),dx=Math.cos(a),dy=Math.sin(a);
     let best=null,bt=w.range;
     for(const e of cand){if(e.dead)continue;const rx=e.x-P.x,ry=e.y-P.y,t=rx*dx+ry*dy;if(t<6||t>bt)continue;if(Math.abs(rx*dy-ry*dx)<9.5){best=e;bt=t}}
-    let end=bt;for(let s=10;s<bt;s+=8)if(solid(P.x+dx*s,P.y+dy*s)){end=s;best=null;if(n===0)breakGlass(P.x+dx*(s+2),P.y+dy*(s+2),P.z+20);break}
+    let end=bt;for(let s=10;s<bt;s+=8)if(solid(P.x+dx*s,P.y+dy*s)){end=s;best=null;if(n===0){if(P.store){if(aptWinHit(P.x+dx*(s+2),P.y+dy*(s+2)))insideBreak()}else breakGlass(P.x+dx*(s+2),P.y+dy*(s+2),P.z+20)}break}
     const mx=P.x+dx*14-dy*7,my=P.y+dy*14+dx*7;
     if(w.laser)addBeam(mx,27+P.z,my,P.x+dx*end,best?24:22,P.y+dy*end);else addTracer(mx,27+P.z,my,P.x+dx*end,best?24:20,P.y+dy*end,P.weapon==='sniper'?'#ffffff':'#ffe27a');if(NET.ws)netSend({t:'fx',a:[Math.round(mx),Math.round(27+P.z),Math.round(my)],b:[Math.round(P.x+dx*end),20,Math.round(P.y+dy*end)]});
     if(best&&!best.dead)hitEntity(best,w.dmg);
@@ -2706,7 +2708,7 @@ float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float box(vec2 p,vec2 c,vec2 s){vec2 d=abs(p-c)-s;return step(max(d.x,d.y),0.);}
 void main(){
   vec2 q=vUv*2.-1.;float ang=atan(q.y,q.x),ed=max(abs(q.x),abs(q.y));
-  float jag=.74+.2*h21(vec2(floor(ang*4.5+uSeed*9.),uSeed));
+  float jag=.84+.12*h21(vec2(floor(ang*4.5+uSeed*9.),uSeed));
   if(ed>jag){float s=h21(floor(vUv*vec2(7.,5.))+uSeed);vec3 g=mix(vec3(.42,.58,.68),vec3(.85,.95,1.),s*.7+.3*vUv.y);
     float crack=smoothstep(.04,0.,abs(fract((ang+uSeed)*3.)-.5)*ed);gl_FragColor=vec4(mix(g,vec3(1.),crack*.6),.94);return;}
   vec3 o=vec3(vP.xy,0.),d=normalize(vP-vC);if(d.z>-.001)d.z=-.001;
@@ -2785,7 +2787,27 @@ function placeBarricade(){const ca=Math.cos(P.ang),sa=Math.sin(P.ang),x=P.x+ca*3
 function barrTick(dt){for(const B of BARRS){if(B.t<1){B.t+=dt*3;B.g.scale.y=Math.min(1,B.t)}if(B.shake>0){B.shake-=dt;B.g.rotation.z=Math.sin(B.shake*70)*.04}}}
 function mineBarricade(B){B.hp--;B.shake=.3;sfx('punch');if(B.hp>0)return;scene.remove(B.g);MODSOLID.splice(MODSOLID.indexOf(B.rect),1);BARRS.splice(BARRS.indexOf(B),1);inv().wood+=2;refreshHot();toast('Barricade taken down. +2 wood')}
 // what a fist does when no person is in front: trees, ladders, barricades, glass
+// ---- apartment windows: smash them from inside, and the same window shows broken from the street
+function smashCanvas(){return cv(512,160,c=>{c.clearRect(0,0,512,160);c.fillStyle='rgba(200,235,255,.9)';c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=2;
+  // jagged leftover glass around the frame, open in the middle
+  const pts=[];for(let i=0;i<40;i++){const a=i/40*Math.PI*2,rx=200+rnd()*40,ry=56+rnd()*16;pts.push([256+Math.cos(a)*rx,80+Math.sin(a)*ry])}
+  c.beginPath();c.rect(0,0,512,160);c.moveTo(pts[0][0],pts[0][1]);for(let i=pts.length-1;i>=0;i--)c.lineTo(pts[i][0],pts[i][1]);c.closePath();c.fill('evenodd');
+  for(const[x,y]of pts){c.beginPath();c.moveTo(x,y);c.lineTo(x+(x-256)*.25,y+(y-80)*.25);c.stroke()}})}
+function resBld(home){return BLDR.find(r=>home.door.x>r.x0-40&&home.door.x<r.x1+40&&home.door.y>r.z0-10&&home.door.y<r.z1+70)}
+function aptWinKey(){const st=P.store;if(!st||st.stype!=='apt')return null;const b=resBld(st.home);if(!b)return null;let lvl=st.floor-1;const top=Math.floor((b.h-32)/32);if(lvl>top)lvl=top;
+  const cells=Math.max(1,Math.floor((b.x1-b.x0)/32)),cell=(st.floor*3)%cells;return{b,lvl,cell,pre:b.i+':0,1:'+lvl+':'}}
+function aptWinHit(x,y){if(!P.store||P.store.stype!=='apt')return false;const r=ST.apt.room;return y<r.oy+30&&Math.abs(x-(r.ox+RW/2))<116}
+function aptBroken(){const k=aptWinKey();if(!k)return false;for(const key of BROKEN)if(key.startsWith(k.pre))return true;return false}
+function showAptWindow(){const r=ST.apt.room,b=aptBroken();r.smash.visible=b;r.glass.visible=!b}
+function insideBreak(){if(aptBroken())return;const k=aptWinKey();if(!k)return;const b=k.b;
+  // smash the matching window on the outside of the building too
+  breakGlass(b.x0+k.cell*32+16,b.z1+1,24+k.lvl*32+16,true);
+  const r=ST.apt.room;showAptWindow();
+  for(let i=0;i<18;i++){const sh=new THREE.Mesh(new THREE.PlaneGeometry(3+rnd()*4,3+rnd()*4),new THREE.MeshBasicMaterial({color:'#bfe6ff',transparent:true,opacity:.85,side:THREE.DoubleSide}));
+    sh.position.set(r.ox+RW/2+(rnd()-.5)*200,30+rnd()*40,r.oy+10);scene.add(sh);SHARDS.push({m:sh,vx:(rnd()-.5)*1.5,vy:rnd()*1.5,vz:.6+rnd()*1.5,t:1.6})}
+  sfx('crash');pop(P.x,P.y,'SMASH!','#bfe6ff');toast('You smashed the window! People outside can see it too.')}
 function punchWorld(){const ca=Math.cos(P.ang),sa=Math.sin(P.ang),fx=P.x+ca*20,fy=P.y+sa*20;
+  if(P.store){if(aptWinHit(fx,fy))insideBreak();return}
   if(P.climb){const L=P.climb;const b=breakGlass(L.wx+L.nx*-2,L.wy+L.ny*-2,P.z+30);if(b){L.win=b;return}cutLadderBelow(L);return}
   const B=BARRS.find(b=>Math.hypot(b.x-fx,b.y-fy)<26);if(B)return mineBarricade(B);
   const L=nearLadder(fx,fy,22);if(L)return mineLadder(L);
