@@ -31,7 +31,7 @@ a{color:inherit}
 .hero h1{font:clamp(54px,10vw,132px)/.92 Bungee,sans-serif;margin:0;text-shadow:0 8px 40px rgba(0,0,0,.6)}
 .hero h1 em{font-style:normal;color:var(--coral)}
 .hero p{font-size:clamp(17px,2vw,21px);max-width:560px;margin:14px 0 26px;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:980px}
+.btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1180px}
 .btns a{display:flex;flex-direction:column;gap:4px;padding:18px 18px 16px;border-radius:18px;text-decoration:none;background:rgba(15,18,24,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);transition:transform .15s,background .15s,border-color .15s}
 .btns a:hover{transform:translateY(-4px);background:rgba(30,34,42,.8);border-color:rgba(255,255,255,.35)}
 .btns a b{font:19px Bungee,sans-serif}.btns a span{font-size:14px;opacity:.8}.btns a i{font-style:normal;font-size:28px}
@@ -64,7 +64,7 @@ footer{text-align:center;opacity:.55;padding:30px 20px 40px;font-size:14px}
 </head>
 <body>
 <header class="top" id="top"><a class="logo" href="#"><img src="img/icon.png" alt="">Coral Run</a>
-  <nav><a href="#about">About</a><a href="#download">Download</a><a href="#mods">Mods</a><a href="#upload">Upload</a></nav></header>
+  <nav><a href="play/">▶ Play</a><a href="#about">About</a><a href="#download">Download</a><a href="#mods">Mods</a><a href="#upload">Upload</a></nav></header>
 
 <div class="hero">
   <div class="bg" role="img" aria-label="A shootout with the police on a Coral Run street at sunset"></div>
@@ -74,7 +74,8 @@ footer{text-align:center;opacity:.55;padding:30px 20px 40px;font-size:14px}
     <p>Shoot it out with the cops, steal a ride, fly across the city and escape. A free 3D open-city game for Windows.</p>
     <div class="btns">
       <a href="#about"><i>🎮</i><b>About game</b><span>What you can do</span></a>
-      <a class="dl" href="#download"><i>⬇️</i><b>Download</b><span>Free for Windows</span></a>
+      <a class="dl" href="play/"><i>▶️</i><b>Play now</b><span>In your browser</span></a>
+      <a href="#download"><i>⬇️</i><b>Download</b><span>Free for Windows</span></a>
       <a href="#mods"><i>🧩</i><b>Mods</b><span>Made by players</span></a>
       <a href="#upload"><i>⬆️</i><b>Upload</b><span>Share your mod</span></a>
     </div>
@@ -102,8 +103,8 @@ footer{text-align:center;opacity:.55;padding:30px 20px 40px;font-size:14px}
     <div>
       <h2>Download <em>free</em></h2>
       <p class="lead">One installer does everything. It installs Coral Run, or updates it if you already have an older version. After that, the game updates itself.</p>
-      <div class="row"><a class="btn" href="https://github.com/alanz-cyber/coral-run/releases/latest/download/Coral-Run-Setup.exe">⬇ Download for Windows</a><a class="btn alt" href="https://github.com/alanz-cyber/coral-run/releases">All versions</a></div>
-      <p class="note" id="ver">Free · Windows 10 and 11</p>
+      <div class="row"><a class="btn" href="https://github.com/alanz-cyber/coral-run/releases/latest/download/Coral-Run-Setup.exe">⬇ Download for Windows</a><a class="btn alt" href="play/">▶ Play in your browser</a><a class="btn alt" href="https://github.com/alanz-cyber/coral-run/releases">All versions</a></div>
+      <p class="note" id="ver">Free · Windows 10 and 11</p><p class="note">No Windows PC? Play in your browser instead. The download adds hosting multiplayer servers and the Coral Run folder for skins and mods.</p>
     </div>
     <img src="img/menu.jpg" alt="The Coral Run main menu">
   </div>
