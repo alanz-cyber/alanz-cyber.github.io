@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentation · Coral Run</title><link rel="icon" href="../img/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0a0d12;color:#eef6f8;font-family:Nunito,system-ui,sans-serif}a{color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px clamp(14px,4vw,40px);background:rgba(10,13,18,.92);border-bottom:1px solid rgba(255,255,255,.12)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:20px Bungee,sans-serif}.logo img{width:32px;height:32px;border-radius:9px}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}.top nav a{text-decoration:none;font-weight:900;padding:7px 13px;border-radius:999px;opacity:.85}.top nav a:hover,.top nav a.on{background:rgba(255,255,255,.12);opacity:1}
+.mgcat{display:block;margin:12px 8px 2px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.mgpart{font:30px "Lilita One",sans-serif;color:#ffd6a0;border-top:2px solid rgba(255,255,255,.15);padding-top:18px;margin:10px 0 18px}
+.mgwrap{margin:0 auto;height:calc(100vh - 150px)}
+.mgwrap{display:flex;width:min(1180px,96vw);height:min(88vh,900px);background:#0d1b24;color:#eef6f8;border-radius:22px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);text-align:left}
+.mgnav{width:230px;flex-shrink:0;background:#0a141b;padding:18px 12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.mgnav h2{font:28px "Lilita One",sans-serif;margin:0 6px 10px;color:var(--sand,#ffd6a0)}
+.mgnav a{padding:9px 10px;border-radius:10px;cursor:pointer;font-weight:800;font-size:14px}
+.mgnav a:hover,.mgnav a.on{background:rgba(255,255,255,.1)}
+.mgnav button{margin-top:auto}
+.mgbody{flex:1;overflow:auto;padding:24px 34px 60px;line-height:1.55;font-size:15px;user-select:text}
+.mgbody section{margin-bottom:34px}
+.mgbody h3{font:26px "Lilita One",sans-serif;color:#ffd23f;margin:0 0 10px}
+.mgbody h4{margin:18px 0 6px;font-size:16px}
+.mgbody table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+.mgbody th,.mgbody td{border:1px solid rgba(255,255,255,.14);padding:7px 9px;vertical-align:top;text-align:left}
+.mgbody th{background:rgba(255,255,255,.07)}
+.mgbody code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:5px;font-size:13px}
+.mgbody pre{position:relative;background:#06101a;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px;overflow:auto;font-size:13px;line-height:1.45;user-select:text}
+.mgbody pre .mgcopy{position:absolute;top:8px;right:8px;background:#2f80ed;color:#fff;border:0;border-radius:8px;padding:5px 10px;font-weight:900;cursor:pointer;font-family:system-ui}
+.mgbody ol,.mgbody ul{padding-left:22px}
+.mgbody li{margin:4px 0}
+.mguide pre{background:rgba(0,0,0,.35);padding:10px;border-radius:10px;overflow:auto;font-size:12px}
+.mguide code{background:rgba(0,0,0,.25);padding:1px 5px;border-radius:5px}
+
+.mgwrap{margin:18px auto 30px;height:calc(100vh - 110px)}
+.mgnav a{text-decoration:none}
+.menuBtn{display:none}
+@media(max-width:800px){.mgwrap{flex-direction:column;height:auto;border-radius:0;margin:0;width:100%}.mgnav{width:auto;max-height:none;flex-direction:row;flex-wrap:wrap}.mgnav h2{width:100%}.mgcat{width:100%}.mgbody{overflow:visible;padding:18px}.top nav{display:none}}
+</style></head><body>
+<header class="top"><a class="logo" href="../"><img src="../img/icon.png" alt="">Coral Run</a>
+<nav><a href="../play/">▶ Play</a><a href="../#about">About</a><a href="../#download">Download</a><a href="../#mods">Mods</a><a href="../#upload">Upload</a><a class="on" href="./">Docs</a></nav></header>
+<div class="mgwrap">
+    <nav class="mgnav"><h2>Documentation</h2><b class="mgcat">Playing</b><a data-mg="dc-start">Getting started</a><a data-mg="dc-controls">Controls</a><a data-mg="dc-money">Money, stores, guns</a><a data-mg="dc-police">Police and hiding</a><a data-mg="dc-travel">Vehicles and flying</a><a data-mg="dc-devices">Phone, laptop, apps</a><a data-mg="dc-craft">Wood, crafting, ladders</a><a data-mg="dc-homes">Apartments</a><a data-mg="dc-missions">Missions and shells</a><a data-mg="dc-multi">Multiplayer</a><b class="mgcat">Your Coral Run folder</b><a data-mg="dc-folder">Skins, materials, models</a><b class="mgcat">Modding</b>
+      <a data-mg="mg-start">1. What you need</a><a data-mg="mg-first">2. Your first mod</a><a data-mg="mg-blocks">Coral Blocks (no typing)</a><a data-mg="mg-py">Python mods</a><a data-mg="mg-cpp">C++ mods</a><a data-mg="mg-js">3. JavaScript basics</a><a data-mg="mg-map">4. Map and units</a><a data-mg="mg-api">5. The api</a><a data-mg="mg-keys">6. Key codes</a><a data-mg="mg-lists">7. Sounds, cars, guns, apps</a><a data-mg="mg-blender">8. Models (Blender, STL)</a><a data-mg="mg-ex">9. Examples</a><a data-mg="mg-fix">10. Errors, sharing, safety</a>
+      </nav>
+    <div class="mgbody" id="mgBody">
+<section id="dc-start"><h3>Getting started</h3>
+<p>Coral Run is an open-city game set in Coral Bay. Earn money, buy guns, cars and gadgets, take on missions, stay away from the police, and change the game with your own mods.</p>
+<ol><li><b>Make an account</b> on the first screen. Your accounts, cash, guns, cars and records are saved on this computer, so everything is still there when you close and reopen the app.</li>
+<li>Go to <b>Play</b>. <b>Continue</b> picks up where you left off, and <b>New game</b> starts fresh with $50. Tick <b>Show the tutorial</b> to learn the basics.</li>
+<li>Press <b>Esc</b> to pause. From the pause menu you can open How to play, get unstuck, or save and quit to the menu. Your game also saves by itself.</li></ol>
+<table><tr><th>Menu page</th><th>What it's for</th></tr>
+<tr><td>Home</td><td>News and your records</td></tr><tr><td>Play</td><td>Continue, New game, and which mods are on</td></tr><tr><td>Multiplayer</td><td>Host a server or join friends</td></tr><tr><td>How to play</td><td>Short rules for each part of the game</td></tr><tr><td>Documentation</td><td>This page: everything about the game, your Coral Run folder and mods</td></tr><tr><td>Mods</td><td>Add, make, switch on or off, and share mods</td></tr><tr><td>Settings</td><td>Name and password, character and skin, sound, graphics, mouse and keys</td></tr></table></section>
+
+<section id="dc-controls"><h3>Controls</h3>
+<p>These are the default keys. You can change every key in <b>Settings → Keys</b>.</p>
+<table><tr><th>Key</th><th>Action</th></tr>
+<tr><td>Mouse</td><td>Look around. Hold right-click to aim and zoom</td></tr>
+<tr><td>W A S D / arrows</td><td>Move, or drive and steer</td></tr><tr><td>Space</td><td>Jump</td></tr>
+<tr><td>F / left mouse</td><td>Punch, shoot, chop trees, place what you hold, smash glass</td></tr><tr><td>Q, or 1–9</td><td>Switch what you hold (the item circle)</td></tr><tr><td>C</td><td>Crafting</td></tr>
+<tr><td>E</td><td>Get in or out of vehicles, go into stores and buildings, use elevators and beds, fly your plane</td></tr>
+<tr><td>B</td><td>Buy at a counter</td></tr><tr><td>H</td><td>Hide in a dumpster or bush</td></tr><tr><td>J</td><td>Jobs and story</td></tr>
+<tr><td>P</td><td>NovaPhone</td></tr><tr><td>L</td><td>NovaBook laptop</td></tr><tr><td>T / Tab</td><td>Chat and player list in multiplayer</td></tr>
+<tr><td>Esc</td><td>Pause, or close a window</td></tr><tr><td>F1</td><td>How to play</td></tr><tr><td>F11</td><td>Full screen on or off</td></tr></table></section>
+
+<section id="dc-money"><h3>Money, stores and guns</h3>
+<p>Stores have a glowing ring at the door. Walk in, go to the counter and press <b>B</b> to buy. Shops won't serve you while you're wanted, and they close from midnight to 5 AM.</p>
+<table><tr><th>Store</th><th>Sells</th></tr>
+<tr><td>Mini mart</td><td>Snacks, drinks, lottery tickets</td></tr><tr><td>Burgers</td><td>Food that heals you</td></tr><tr><td>Gun store</td><td>All 6 guns, ammo, body armor</td></tr><tr><td>Clothes</td><td>Shirts, cap, sunglasses, speed shoes</td></tr><tr><td>Car dealer</td><td>Cars, motorbike, bicycle, jet ski, speedboat</td></tr><tr><td>Nova Tech</td><td>NovaPhone ($300), NovaWatch ($150), NovaBook ($800)</td></tr></table>
+<p><b>Guns:</b> pistol, Uzi, shotgun, assault rifle, sniper rifle and laser gun. Some lie around the city with a glowing ring. Walk over one and your player bends down to pick it up.</p>
+<p><b>Robbing:</b> point a gun at the cashier until the bar fills. You get cash and 2 stars, and robberies pay 50% more at night.</p>
+<p><b>Health:</b> your health refills slowly if you don't get hurt for a few seconds. If it runs out, you wake up at the nearest hospital and lose half your cash and all your guns.</p></section>
+
+<section id="dc-police"><h3>Police, wanted stars and hiding</h3>
+<table><tr><th>Stars</th><th>What happens</th></tr>
+<tr><td>1–2</td><td>Cops on foot and in cars chase you</td></tr><tr><td>3</td><td>Cops start shooting</td></tr><tr><td>4</td><td>Roadblocks appear ahead of your car</td></tr><tr><td>5</td><td>A police helicopter with a searchlight follows you. You can shoot it down</td></tr></table>
+<p>You get stars for robbing stores, hurting people or attacking cops. If a cop touches you for about a second while you're on foot, you're <b>busted</b>: jail, game over.</p>
+<p>Stars fade when no cop can see you. Run around corners, or press <b>H</b> next to a green dumpster or a park bush: your player opens the lid, climbs in and closes it, and your stars fade more than twice as fast. You can't hide while a cop is watching. The NovaWatch shows how far away the nearest cop is, and mods can read this too with <code>api.police</code>.</p></section>
+
+<section id="dc-travel"><h3>Vehicles, taxis and flying</h3>
+<p>Walk up to any vehicle and press <b>E</b>. There are cars, trucks, sports cars, the Coral Supercar, motorbikes and bicycles on the roads, and speedboats and jet skis at the 3 docks. Vehicles get darker as they're damaged, then smoke, catch fire and explode, so get out fast.</p>
+<p><b>Taxi:</b> on the phone's Taxi app, pick a store or the hospital. A yellow taxi drives up, you get in, and it drops you off ($25, not while wanted).</p>
+<p><b>Airport:</b> Coral Bay Airport is north of the city, by the mountains. Walk to the yellow ring by your orange plane, press <b>E</b> and click anywhere on the map. You fly there and land by parachute ($40, not while wanted).</p>
+<p><b>Mountains:</b> a snowy mountain range rises north of the city. Walk north past the "MOUNTAINS" signs to climb it.</p></section>
+
+<section id="dc-devices"><h3>Phone, watch, laptop and apps</h3>
+<table><tr><th>Device</th><th>What it does</th></tr>
+<tr><td>NovaPhone (P)</td><td>Maps and GPS, Taxi, Music, Bank, Garage (deliver a vehicle you own), Lawyer (clears stars for $150 each), Selfie, Jobs, and the App Store</td></tr>
+<tr><td>NovaWatch</td><td>Shows a police radar line under your stars</td></tr>
+<tr><td>NovaBook (L)</td><td>ShopNet delivery, the city map, Snake, the App Store and your downloaded apps</td></tr></table>
+<p>The <b>App Store</b> has 25 apps to download, such as a calculator, notes, weather, a stopwatch, a timer, a flashlight, a compass, games (Tic-Tac-Toe, 2048, dice, scratch cards, a quiz), a piano, sketching, a police scanner, food delivery, stocks, news, fitness, flight booking and finders for cars and hospitals. Mods can add more apps.</p></section>
+
+<section id="dc-craft"><h3>Wood, crafting, ladders and breaking glass</h3>
+<p><b>Item circle:</b> the circle in the bottom left shows what you're holding: fists, a gun, wood, a ladder, a barricade, or an item from a mod. Press <b>Q</b> to switch to the next thing you have, or 1–9 for guns. The number on the circle is your ammo or how many you have, and the line under it shows your wood.</p>
+<p><b>Wood:</b> walk up to a tree and punch it (F) three times. It falls over and gives you 3 wood. Trees grow back from a small sapling after about a minute.</p>
+<p><b>Crafting:</b> press <b>C</b> to open crafting.</p>
+<table><tr><th>Make</th><th>Cost</th><th>What it does</th></tr>
+<tr><td>🪜 Ladder</td><td>4 wood</td><td>Lean it on a building and climb to the upper floors</td></tr>
+<tr><td>🚧 Barricade</td><td>3 wood</td><td>A wooden wall that blocks people and the police</td></tr></table>
+<p><b>Placing:</b> hold the ladder or barricade (Q), face where it should go and press <b>F</b>. A ladder needs a building wall in front of you.</p>
+<p><b>Climbing:</b> walk into a ladder to climb on. <b>W</b> and <b>S</b> go up and down, and <b>Space</b> jumps off. Press <b>F</b> on a ladder to smash the window in front of you, then <b>E</b> to climb through it. On a residence building you end up in the apartment on that floor.</p>
+<p><b>Police on your ladder:</b> cops can climb up after you. Press <b>F</b> again once the window is smashed to break the ladder just under your feet: the bottom part falls, any cop on it falls off and is knocked out, and nobody can climb up from the ground.</p>
+<p><b>Taking things back:</b> punch your own ladder or barricade from the ground to take it down. You get 2 wood back.</p>
+<p><b>Breaking glass:</b> punch or shoot a window to smash it. Glass breaks into pieces. If people see you do it, you get a wanted star.</p></section>
+<section id="dc-homes"><h3>Apartments and buildings</h3>
+<p>Doors with a blue ring and a <b>RESIDENCES</b> sign lead into a lobby. Walk to the elevators and press <b>E</b> (or a number key) to pick a floor. Every floor looks different, with its own colours, furniture and a hobby corner like a pool table, fish tank, piano, gaming setup or home gym. The top floor is a penthouse with a hot tub. Press <b>E</b> at a bed to sleep until 8 AM and get full health, but you can't sleep while wanted.</p></section>
+
+<section id="dc-missions"><h3>Missions, jobs and collectibles</h3>
+<p>Press <b>J</b> for Jobs and story. The story has 8 missions for Rosa and Dex, paying up to $2,500. Side jobs include deliveries, races, robberies, courier runs, wanted-level challenges and sea runs. A light beam shows where to go, and you fail if time runs out, you're busted, you pass out or the job's vehicle is wrecked.</p>
+<p>50 pink <b>coral shells</b> are hidden in parks, on the beach and on sidewalks. Each pays $25, with bonuses at 10 ($500), 25 (every gun and armor) and 50 (the Coral Supercar).</p></section>
+
+<section id="dc-multi"><h3>Multiplayer</h3>
+<p>On the Multiplayer page, click <b>Start server</b> to host, or <b>Join</b> a server in the list. It works with friends on the same Wi-Fi. Over the internet, the host forwards TCP port 47777 on their router and friends type the host's public IP address into "Join by address". Press <b>T</b> to chat and hold <b>Tab</b> to see who's playing. Mods only change your own game, so other players don't see them.</p></section>
+
+<section id="dc-folder"><h3>Your Coral Run folder</h3>
+<p>When you install or update Coral Run, it makes a folder called <b>Coral Run</b> plus the version number (for example <code>Coral Run 2.10</code>) in your <b>Documents</b>. Everything in it can be changed: swap in your own files, or use mod code to use them. To open it, press <b>Open my Coral Run folder</b> on the Play page.</p>
+<table><tr><th>Folder</th><th>What's inside</th><th>What you can do</th></tr>
+<tr><td><code>Characters</code></td><td><code>man.glb</code>, <code>woman.glb</code>, <code>biker.glb</code>: the people in the city</td><td>Replace a file with your own model (same file name) to change how everyone looks</td></tr>
+<tr><td><code>Player Skins</code></td><td>Skins for your own character (<code>Biker.glb</code>, <code>Classic.glb</code>)</td><td>Add a .glb and pick it in <b>Settings → Your character</b></td></tr>
+<tr><td><code>Materials/Held Items</code></td><td>Things your player can hold: Coffee Cup, Ice Cream, Umbrella, Balloon</td><td>Add .glb or .stl files, then hold one with <code>api.hold('Coffee Cup')</code></td></tr>
+<tr><td><code>Materials/Pictures</code></td><td>Pictures that can pop up on screen: Welcome, Wanted, Police Nearby, Mission Complete, Big Sale</td><td>Add .png, .jpg or .gif files, then show one with <code>api.showImage('Welcome')</code></td></tr>
+<tr><td><code>Materials/Buttons</code></td><td>Button pictures: OK, Yes, No, Shop, Play, Close</td><td>Use them on pop-up panels with <code>api.showPanel(...)</code></td></tr>
+<tr><td><code>Models</code></td><td>3D models: the Coral One tower, the rubber duck, the blaster</td><td>Add .glb or .stl files and place them with <code>api.place('name')</code></td></tr>
+<tr><td><code>Mods</code></td><td>Mods that load by themselves, like Party Pack and Police Radar</td><td>Drop in a <code>.coralmod</code> file, or a folder holding your code file (.js, .py or .cpp) with its models and pictures</td></tr></table>
+<p>Files are found by name without the ending, so <code>Materials/Pictures/Welcome.png</code> is <code>'Welcome'</code> in code. Changes are saved as soon as you save the file, and they're applied when you next press <b>Continue</b> or <b>New game</b>. When a new version of Coral Run makes a new folder, your skins, materials, models and mods are copied across.</p>
+<h4>Making a player skin</h4>
+<ol><li>Start from <code>Player Skins/Biker.glb</code> or <code>Classic.glb</code> in Blender, so the skeleton is already right.</li>
+<li>Change the look, but keep the armature and its bone names: <code>hips</code>, <code>spine</code>, <code>chest</code>, <code>neck</code>, <code>head</code>, <code>upperarm.L/R</code>, <code>forearm.L/R</code>, <code>hand.L/R</code>, <code>thigh.L/R</code>, <code>shin.L/R</code>, <code>foot.L/R</code>. Those bones make your skin walk, punch and hold things.</li>
+<li>Keep it about 1.8 m tall, facing the front (−Y in Blender), with its feet at the origin.</li>
+<li>Export as glTF Binary (.glb) into <code>Player Skins</code>, then pick it in <b>Settings → Your character</b>.</li></ol>
+<p>A model without those bones still works as a skin, but it won't move its arms and legs.</p>
+<h4>Making held items and pictures</h4>
+<p>Held items go in your player's right hand. Make them at real size with the origin where the hand grips, and the top pointing up (+Z in Blender). Pictures can be any size. PNGs with see-through backgrounds look best for pop-ups and buttons.</p></section>
+
+<h2 class="mgpart">Modding guide</h2>
+<section id="mg-start"><h3>1. What a mod is and what you need</h3>
+<p>A mod is a <b>JavaScript</b> file you write in a text editor on your PC, plus optional 3D models from Blender. You don't type code inside the game. You write it outside, then add the file here in the <b>Mods</b> tab, and Coral Run loads it when the game starts. Mods only change your own game, not other players' on a server.</p>
+<table><tr><th>What</th><th>Tool to use</th><th>File type</th></tr>
+<tr><td>Code, with no typing</td><td>Coral Blocks, built into the Mods tab</td><td>Saved for you</td></tr>
+<tr><td>Code, typed</td><td>VS Code (free, recommended), Visual Studio or Notepad</td><td><code>.js</code> (JavaScript), <code>.py</code> (Python) or <code>.cpp</code> (C++)</td></tr>
+<tr><td>3D models (optional)</td><td>Blender, Tinkercad, Fusion 360 or any 3D-printing app</td><td><code>.glb</code> (glTF Binary) or <code>.stl</code></td></tr>
+<tr><td>Sharing</td><td>The <b>Export to share</b> button</td><td><code>.coralmod</code></td></tr></table>
+<p>There are four ways to write a mod: snap <b>Coral Blocks</b> together, or type <b>JavaScript</b>, <b>Python</b> or <b>C++</b>. They can all do the same things. C# and Lua won't work. Models can be <code>.glb</code> (keeps colours and textures) or <code>.stl</code> (one colour that you choose). Export <code>.blend</code>, <code>.fbx</code>, <code>.obj</code> or <code>.3mf</code> files to one of those first. Keep each mod under about 20 MB.</p></section>
+
+<section id="mg-first"><h3>2. Your first mod, step by step</h3>
+<p>This mod makes <b>G</b> give you $100. It takes about five minutes.</p>
+<ol><li>Install <b>VS Code</b> from code.visualstudio.com, or use Notepad.</li>
+<li>Make a folder, for example <code>Documents\My Coral Mods\money-key</code>.</li>
+<li>In VS Code choose <b>File → New File</b> and save it in that folder as <code>moneykey.js</code>. It must end in <code>.js</code>, not <code>.js.txt</code>.</li>
+<li>Type this in and save:</li></ol>
+<pre>// name: Money Key
+// author: Alan
+// version: 1.0
+// description: Press G to get $100
+
+api.onKey('KeyG', () =&gt; {
+  api.giveMoney(100);
+  api.sound('coin');
+  api.toast('+$100!');
+});</pre>
+<ol start="5"><li>Here in the Mods tab, click <b>Add mod files…</b> and pick <code>moneykey.js</code>. It appears in the list with <b>On</b> ticked.</li>
+<li>Go to <b>Play</b> and press <b>Continue</b> or <b>New game</b>. Your mod is saved and applied automatically.</li>
+<li>Press <b>G</b>. You'll hear a coin and see "+$100!".</li></ol>
+<p>To change your mod, edit the .js file and add it again with <b>Add mod files…</b>. As long as the name and author stay the same, it replaces the old version. Then press Continue or New game on the Play page, and the new version is applied. The four <code>//</code> lines at the top are optional, but they set the name, author, version and description shown in the Mods tab.</p></section>
+
+
+<section id="mg-blocks"><h3>Coral Blocks: make a mod with no typing</h3>
+<p>Coral Blocks lets you build mods by dragging blocks together, like a puzzle. Click <b>Make a mod with blocks</b> in the Mods tab.</p>
+<ol><li>Drag an orange <b>Events</b> block onto the grid, such as "when key G is pressed". Events decide <i>when</i> things happen.</li>
+<li>Snap blue <b>Actions</b> blocks inside it, such as "give $100" or "show message". They decide <i>what</i> happens.</li>
+<li>Use <b>Me</b> (your money, health, position), <b>World</b> (time of day, placing models), <b>Logic</b> ("if"), <b>Loops</b>, <b>Maths</b>, <b>Text</b> and <b>Variables</b> for smarter mods.</li>
+<li>Type a name at the top and click <b>Save mod</b>. Your mod saves itself as you work, and it's applied when you press Continue or New game on the Play page.</li></ol>
+<table><tr><th>Category</th><th>Blocks</th></tr>
+<tr><td>Events</td><td>when the game starts · when key … is pressed · every … seconds · every frame</td></tr>
+<tr><td>Actions</td><td>show message · give $ · heal · play sound · spawn a vehicle · give gun · make a new gun · write to mod log</td></tr>
+<tr><td>World</td><td>set time of day · time of day · place model in front of me</td></tr>
+<tr><td>Me</td><td>my money / health / wanted stars / x / y · I am in a car</td></tr></table>
+<p>To use your own models, click <b>Add models (.glb / .stl)</b> in the editor, then use the "place model" block with the file name. <b>Show code</b> shows the JavaScript your blocks make, which is a good way to start learning to type mods. To change a block mod later, press <b>Edit blocks</b> next to it in the Mods tab. The block editor needs the internet the first time you open it.</p></section>
+
+<section id="mg-py"><h3>Python mods</h3>
+<p>Save your code as a <code>.py</code> file instead of <code>.js</code>. Python mods use the same <code>api</code> commands, written the Python way. Use <code>#</code> for the name lines at the top.</p>
+<pre># name: Python Money
+# author: Alan
+# description: G gives money, and a red block appears in front of you
+
+def press():
+    api.giveMoney(100)
+    api.sound("coin")
+    api.toast("+$100 from Python!")
+
+api.onKey("KeyG", press)
+
+spot = api.near(200)
+api.place("cube", {"x": spot.x, "y": spot.y, "color": "#ff6b4a", "solid": True})
+
+def tick(dt):
+    if api.player.health &lt; 30:
+        api.heal(1)
+
+api.onUpdate(tick)</pre>
+<table><tr><th>JavaScript</th><th>Python</th></tr>
+<tr><td><code>api.onKey('KeyG', () =&gt; { ... });</code></td><td>Write <code>def press():</code> with the code indented under it, then <code>api.onKey("KeyG", press)</code></td></tr>
+<tr><td><code>{ x: 10, solid: true }</code></td><td><code>{"x": 10, "solid": True}</code> (keys in quotes, and <code>True</code> / <code>False</code> with capitals)</td></tr>
+<tr><td><code>// comment</code></td><td><code># comment</code></td></tr>
+<tr><td><code>if (a &amp;&amp; b) { }</code></td><td><code>if a and b:</code> with the code indented under it</td></tr>
+<tr><td><code>api.time = 22;</code></td><td><code>api.time = 22</code></td></tr></table>
+<p>The game runs Python with Brython, which supports normal Python 3 (functions, lists, dictionaries, loops, classes and <code>import random</code> or <code>math</code>). Packages from pip, like numpy, don't work. Python mods take a moment longer to load than JavaScript ones. Indentation matters in Python, so use 4 spaces and keep them the same everywhere.</p></section>
+
+<section id="mg-cpp"><h3>C++ mods</h3>
+<p>Save your code as a <code>.cpp</code> file and add it like any other mod. Write normal C++ with <code>#include</code>, <code>using namespace std;</code>, variables, functions, <code>if</code>, loops, <code>string</code>, <code>vector</code>, <code>map</code>, simple <code>struct</code>s and <code>cout</code>. When the game starts, Coral Run translates your C++ into JavaScript and runs it, so you don't need a compiler.</p>
+<h4>How the game runs your C++</h4>
+<p>Instead of <code>main()</code>, you write functions with these names, and the game calls them at the right time. You only need the ones you use.</p>
+<table><tr><th>Write this function</th><th>The game calls it</th></tr>
+<tr><td><code>void onStart()</code></td><td>Once, when the game loads (<code>int main()</code> works too)</td></tr>
+<tr><td><code>void onKey(string key)</code></td><td>Every time a key is pressed while playing. <code>key</code> is a code like <code>"KeyG"</code></td></tr>
+<tr><td><code>void onUpdate(double dt)</code></td><td>About 60 times a second. <code>dt</code> is the seconds since the last frame</td></tr>
+<tr><td><code>void everySecond()</code></td><td>Once a second</td></tr></table>
+<h4>Game functions you can call</h4>
+<table><tr><td><code>giveMoney(int n)</code>, <code>heal(int n)</code></td><td>Add money or health</td></tr>
+<tr><td><code>toast("text")</code>, <code>cout &lt;&lt; ... &lt;&lt; endl;</code>, <code>printf(...)</code></td><td>Show a message on screen</td></tr>
+<tr><td><code>log("text")</code></td><td>Write to the Mods tab</td></tr>
+<tr><td><code>sound("coin")</code></td><td>Play a sound (names in section 7)</td></tr>
+<tr><td><code>spawnCar("super")</code></td><td>Put a vehicle on the nearest road</td></tr>
+<tr><td><code>giveGun("laser")</code></td><td>Give the player a gun</td></tr>
+<tr><td><code>addGun("Name", damage, laser, "#ff8fab", price)</code></td><td>Make a new gun. <code>laser</code> is <code>true</code> or <code>false</code></td></tr>
+<tr><td><code>setTime(22)</code>, <code>getTime()</code></td><td>Set or read the time of day (0 to 24)</td></tr>
+<tr><td><code>money()</code>, <code>health()</code>, <code>stars()</code>, <code>playerX()</code>, <code>playerY()</code>, <code>inCar()</code></td><td>Read the player's info</td></tr>
+<tr><td><code>place("model", x, y, scale, "#colour")</code></td><td>Put one of your .glb or .stl models somewhere</td></tr>
+<tr><td><code>placeHere("model", scale, "#colour")</code></td><td>Put a model just in front of the player</td></tr></table>
+<p>For pictures, panels, held items and the police, use the <code>api</code> object straight from C++: <code>api.showImage("Welcome")</code>, <code>api.hold("Coffee Cup")</code>, <code>if (api.police.nearest &lt; 40) { ... }</code>. For buttons on a panel, write the button list as JavaScript-style objects: <code>api.showPanel({title: "Hi", buttons: []});</code></p>
+<p>The full <code>api</code> object from section 5 also works, such as <code>api.parks()</code> or <code>api.near(200)</code>.</p>
+<h4>Example</h4>
+<pre>// name: Score Keeper
+// author: Alan
+// description: G gives money and counts your score
+
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+struct Reward { string name; int cash = 100; };
+
+int score = 0;
+const int BONUS = 25;
+vector&lt;int&gt; history;
+
+int total(int base, int extra) {
+    return base + extra;
+}
+
+void onStart() {
+    cout &lt;&lt; "Score Keeper loaded!" &lt;&lt; endl;
+}
+
+void onKey(string key) {
+    if (key == "KeyG") {
+        Reward r;
+        r.name = "Coral cash";
+        score++;
+        history.push_back(score);
+        giveMoney(total(r.cash, BONUS));
+        cout &lt;&lt; r.name &lt;&lt; "! Score: " &lt;&lt; score &lt;&lt; endl;
+    }
+    if (key == "KeyV") {
+        spawnCar("super");
+    }
+}
+
+void everySecond() {
+    if (health() &lt; 100) heal(1);
+}</pre>
+<h4>What works and what doesn't</h4>
+<table><tr><th>Works</th><th>Doesn't work yet</th></tr>
+<tr><td><code>int</code>, <code>double</code>, <code>float</code>, <code>bool</code>, <code>char</code>, <code>string</code>, <code>auto</code>, <code>const</code><br>Functions, <code>if</code>/<code>else</code>, <code>for</code>, range <code>for (int x : v)</code>, <code>while</code>, <code>switch</code><br><code>vector</code> (push_back, pop_back, size, empty, front, back), <code>map</code>, <code>set</code><br>Arrays like <code>int a[5]</code><br><code>struct</code>s with fields<br><code>cout</code>, <code>printf</code>, <code>to_string</code>, <code>stoi</code>, <code>pow</code>, <code>sqrt</code>, <code>rand()</code>, <code>M_PI</code></td>
+<td>Pointers (<code>*</code>, <code>-&gt;</code>, <code>new</code>), references that change the caller's variable, classes with methods, templates, operator overloading, <code>cin</code> and header files you write yourself.<br>Dividing two ints gives a decimal (7 / 2 is 3.5). Use <code>(int)(7 / 2)</code> to get 3.</td></tr></table>
+<p>If your C++ mod has an error, the Mods tab shows the error in red. The translation keeps your line breaks, so look around the same line in your file.</p></section>
+<section id="mg-js"><h3>3. JavaScript basics for modders</h3>
+<table><tr><th>Piece</th><th>What it does</th><th>Example</th></tr>
+<tr><td>Comment</td><td>A note the game ignores</td><td><code>// this is a note</code></td></tr>
+<tr><td><code>const</code></td><td>Saves a value you won't change</td><td><code>const price = 50;</code></td></tr>
+<tr><td><code>let</code></td><td>Saves a value you will change</td><td><code>let score = 0;</code> then <code>score = score + 1;</code></td></tr>
+<tr><td>Text</td><td>Words go in quotes</td><td><code>'Hello'</code> or <code>"Hello"</code></td></tr>
+<tr><td>Numbers</td><td>No quotes</td><td><code>100</code>, <code>2.5</code>, <code>-40</code></td></tr>
+<tr><td><code>true</code> / <code>false</code></td><td>Yes or no</td><td><code>let open = false;</code></td></tr>
+<tr><td>Object</td><td>Named values in <code>{ }</code></td><td><code>{ x: 3400, y: 3400, scale: 2 }</code></td></tr>
+<tr><td>List (array)</td><td>Values in <code>[ ]</code></td><td><code>const c = ['red', 'blue'];</code> then <code>c[0]</code> is 'red'</td></tr>
+<tr><td>Function</td><td>Code that runs later</td><td><code>() =&gt; { api.toast('Hi'); }</code></td></tr>
+<tr><td><code>if</code></td><td>Only runs when something is true</td><td><code>if (api.player.money &gt; 500) { api.toast('Rich!'); }</code></td></tr>
+<tr><td>Loop</td><td>Repeats code</td><td><code>for (let i = 0; i &lt; 5; i++) { ... }</code></td></tr>
+<tr><td>Maths</td><td>Built in</td><td><code>Math.random()</code>, <code>Math.round(n)</code>, <code>Math.PI</code></td></tr></table>
+<ul><li>End lines with <code>;</code>.</li><li>Every <code>(</code> needs a <code>)</code>, every <code>{</code> a <code>}</code> and every <code>[</code> a <code>]</code>. VS Code highlights the pairs.</li><li>Capital letters matter: <code>api.giveMoney</code> works, but <code>api.GiveMoney</code> doesn't.</li><li>Quotes must match: <code>'like this'</code> or <code>"like this"</code>.</li><li><code>api.onKey('KeyG', () =&gt; { ... })</code> means "when G is pressed, run the code inside the <code>{ }</code>". Most mods are built from this pattern.</li></ul></section>
+
+<section id="mg-map"><h3>4. Map, units and directions</h3>
+<table><tr><th>Thing</th><th>Value</th></tr>
+<tr><td>City</td><td>x 0–6880 (west to east), y 0–6880 (north to south). Height is z, with 0 at street level</td></tr>
+<tr><td>City centre</td><td>x 3440, y 3440</td></tr>
+<tr><td>Roads</td><td>Every 400 units. Road centres are at 20, 420, 820, …</td></tr>
+<tr><td>Mountains</td><td>North of the city, y from 0 to −4400</td></tr>
+<tr><td>Airport</td><td>x about 410–2890, y about −1150 to −140</td></tr>
+<tr><td>1 metre</td><td>20.5 game units. A person is about 37 units tall</td></tr>
+<tr><td>Time</td><td><code>api.time</code> from 0 to 24. 13.5 means 1:30 PM</td></tr></table>
+<p>Angles are in radians. 0 points east, <code>Math.PI / 2</code> south, <code>Math.PI</code> west and <code>-Math.PI / 2</code> north. Use <code>api.near(distance)</code> for a spot in front of the player, or <code>api.parks()</code> for open spaces. Spots inside building blocks end up hidden inside the buildings.</p></section>
+
+<section id="mg-api"><h3>5. The api: everything your code can use</h3>
+<p>Every command starts with <code>api.</code>. Code at the top level runs once when the game starts. Code inside <code>onKey</code>, <code>onUpdate</code> or <code>every</code> runs later.</p>
+<h4>Placing things</h4><table>
+<tr><td><code>api.place(model, {x, y, z, rot, scale, color, solid})</code></td><td>Puts one of your mod's models (.glb or .stl) into the world and returns it. Every option is optional. x and y default to where the player stands, z is the height, rot is the turn, scale defaults to 1 (real size), <code>color</code> paints the whole model one colour (good for STL), and <code>solid: true</code> stops people walking through it</td></tr>
+<tr><td><code>api.model(model)</code></td><td>A copy of a model, at game size, that isn't placed yet</td></tr>
+<tr><td><code>api.add(object, {x, y, z, rot})</code></td><td>Puts any THREE object you built into the world and returns it</td></tr>
+<tr><td><code>api.remove(object)</code></td><td>Takes something out of the world</td></tr>
+<tr><td><code>api.near(distance)</code></td><td>The point in front of the player, as {x, y}. Default 80</td></tr>
+<tr><td><code>api.parks()</code></td><td>A list of {x, y} for the centre of every park</td></tr></table>
+<h4>Guns</h4><table>
+<tr><td><code>api.addGun({...})</code></td><td>Adds a gun and returns its id (see section 7)</td></tr>
+<tr><td><code>api.giveGun(id, ammo)</code></td><td>Gives the player that gun</td></tr>
+<tr><td><code>api.spawnGun(id, x, y)</code></td><td>Drops the gun on the ground. Without x and y, it lands next to the player</td></tr></table>
+<h4>Apps</h4><table>
+<tr><td><code>api.addApp({name, icon, color, description, size, open(el)})</code></td><td>Adds an app to the App Store. <code>open(el)</code> runs when it opens, and <code>el</code> is the app's screen</td></tr></table>
+<h4>Running code later</h4><table>
+<tr><td><code>api.onKey(code, fn)</code></td><td>Runs fn when that key is pressed while playing</td></tr>
+<tr><td><code>api.onUpdate(fn)</code></td><td>Runs <code>fn(dt)</code> about 60 times a second. dt is the seconds since the last frame</td></tr>
+<tr><td><code>api.every(seconds, fn)</code></td><td>Runs fn every so many seconds</td></tr></table>
+<h4>Player and world</h4><table>
+<tr><td><code>api.player</code></td><td>Read-only: x, y, z, angle, money, health (0–100), stars (0–5), inCar</td></tr>
+<tr><td><code>api.giveMoney(n)</code></td><td>Adds money. A negative number takes money away</td></tr>
+<tr><td><code>api.heal(n)</code></td><td>Adds health, up to 100</td></tr>
+<tr><td><code>api.spawnCar(kind)</code></td><td>Puts a vehicle on the nearest road (see section 7)</td></tr>
+<tr><td><code>api.time</code></td><td>Read or set the time of day: <code>api.time = 22</code> makes it night</td></tr></table>
+<h4>Police and things nearby</h4><table>
+<tr><td><code>api.police</code></td><td>Everything about the police right now: <code>nearest</code> (metres to the closest cop or police car, or <code>null</code> if none), <code>nearestX</code> and <code>nearestY</code>, <code>onFoot</code> (cops on foot), <code>cars</code> (police cars), <code>helicopter</code> (true or false), <code>stars</code>, <code>chasing</code> (true when you're wanted) and <code>canSeeYou</code></td></tr>
+<tr><td><code>api.nearestShop()</code></td><td>The closest store: <code>name</code>, <code>type</code>, <code>x</code>, <code>y</code> and <code>distance</code> in metres</td></tr>
+<tr><td><code>api.nearestCar()</code></td><td>The closest vehicle you could take: <code>kind</code>, <code>x</code>, <code>y</code> and <code>distance</code></td></tr>
+<tr><td><code>api.nearestPerson()</code></td><td>The closest person in the city: <code>x</code>, <code>y</code> and <code>distance</code></td></tr></table>
+<h4>Pictures and pop-ups on the screen</h4><table>
+<tr><td><code>api.showImage(picture, {x, y, width, seconds, id})</code></td><td>Shows a picture on the screen and returns its id. <code>picture</code> is a name from <code>Materials/Pictures</code> or <code>Materials/Buttons</code> (like <code>'Welcome'</code>), or a picture inside your mod's folder. <code>x</code> and <code>y</code> are percent of the screen (default 50 and 18, top middle), <code>width</code> is percent of the screen width (default 30), and <code>seconds</code> hides it again after that long. Showing the same <code>id</code> again replaces it</td></tr>
+<tr><td><code>api.hideImage(id)</code>, <code>api.clearImages()</code></td><td>Hides one picture, or all of them</td></tr>
+<tr><td><code>api.showPanel({title, text, image, buttons, seconds})</code></td><td>A pop-up box in the middle of the screen. The game pauses and the mouse is freed so you can click. <code>buttons</code> is a list like <code>[{text: 'Yes', onClick: () =&gt; {...}}, {image: 'No'}]</code>. A button can show text or a picture from <code>Materials/Buttons</code>. Clicking a button closes the panel unless it has <code>keepOpen: true</code>. Esc also closes it</td></tr>
+<tr><td><code>api.closePanel()</code></td><td>Closes the panel from your code</td></tr>
+<tr><td><code>api.picture(name)</code></td><td>The picture as a link you can put in an <code>&lt;img src="..."&gt;</code>, for example in your own phone app</td></tr></table>
+<h4>Holding things</h4><table>
+<tr><td><code>api.hold(item, {scale})</code></td><td>Puts an item from <code>Materials/Held Items</code> (or <code>Models</code>) in your player's right hand, and adds it to the item circle so the player can switch back to it with Q. If <code>Materials/Pictures</code> has a picture with the same name, the circle shows that picture</td></tr>
+<tr><td><code>api.drop()</code></td><td>Puts the item away</td></tr>
+<tr><td><code>api.holding</code></td><td>The name of what you're holding, or <code>null</code></td></tr>
+<tr><td><code>api.selected</code></td><td>The name shown in the item circle, like "Fists", "Pistol" or "Ladder"</td></tr>
+<tr><td><code>api.inventory</code></td><td>How many of each item you have: <code>wood</code>, <code>ladder</code> and <code>barricade</code></td></tr>
+<tr><td><code>api.giveItem(name, count)</code></td><td>Gives (or with a negative count, takes) <code>'wood'</code>, <code>'ladder'</code> or <code>'barricade'</code></td></tr></table>
+<h4>Your Coral Run folder</h4><table>
+<tr><td><code>api.folder</code></td><td><code>name</code> (like "Coral Run 2.10"), plus lists of <code>files</code>, <code>pictures</code>, <code>items</code> and <code>models</code>. It's <code>null</code> outside the Windows app</td></tr></table>
+<h4>Messages and tools</h4><table>
+<tr><td><code>api.toast(text)</code></td><td>Shows a message on screen</td></tr>
+<tr><td><code>api.sound(name)</code></td><td>Plays a game sound (see section 7)</td></tr>
+<tr><td><code>api.log(text)</code></td><td>Writes a line you can read in the Mods tab</td></tr>
+<tr><td><code>api.name</code>, <code>api.UNIT</code></td><td>Your mod's name, and 20.5 (game units in 1 metre)</td></tr>
+<tr><td><code>THREE</code></td><td>The three.js 3D library (r128) for building shapes, lights and materials</td></tr></table></section>
+
+<section id="mg-keys"><h3>6. Key codes</h3>
+<p><code>api.onKey</code> needs the key's code name in quotes, for example <code>api.onKey('KeyG', ...)</code>.</p>
+<table><tr><th>Keys</th><th>Code names</th></tr>
+<tr><td>Letters</td><td><code>'KeyA'</code> to <code>'KeyZ'</code></td></tr>
+<tr><td>Number row</td><td><code>'Digit0'</code> to <code>'Digit9'</code></td></tr>
+<tr><td>Number pad</td><td><code>'Numpad0'</code> to <code>'Numpad9'</code>, <code>'NumpadAdd'</code>, <code>'NumpadSubtract'</code>, <code>'NumpadEnter'</code></td></tr>
+<tr><td>Function keys</td><td><code>'F2'</code> to <code>'F12'</code></td></tr>
+<tr><td>Arrows</td><td><code>'ArrowUp'</code>, <code>'ArrowDown'</code>, <code>'ArrowLeft'</code>, <code>'ArrowRight'</code></td></tr>
+<tr><td>Shift, Ctrl, Alt</td><td><code>'ShiftLeft'</code>, <code>'ShiftRight'</code>, <code>'ControlLeft'</code>, <code>'AltLeft'</code></td></tr>
+<tr><td>Others</td><td><code>'Space'</code>, <code>'Enter'</code>, <code>'Backspace'</code>, <code>'Minus'</code>, <code>'Equal'</code>, <code>'BracketLeft'</code>, <code>'BracketRight'</code>, <code>'Semicolon'</code>, <code>'Quote'</code>, <code>'Comma'</code>, <code>'Period'</code>, <code>'Slash'</code></td></tr></table>
+<p>The game already uses these keys by default (players can change them in Settings). Your mod still runs on them, but the game's action happens as well.</p>
+<table><tr><th>Key</th><th>Game action</th></tr>
+<tr><td>W A S D / arrows</td><td>Move or drive</td></tr><tr><td>Space</td><td>Jump</td></tr><tr><td>F / left mouse</td><td>Punch or shoot</td></tr><tr><td>Q</td><td>Switch what you hold</td></tr><tr><td>1 to 9</td><td>Choose a weapon</td></tr><tr><td>C</td><td>Crafting</td></tr><tr><td>E</td><td>Get in, enter, talk, use the elevator</td></tr><tr><td>B</td><td>Buy</td></tr><tr><td>H</td><td>Hide</td></tr><tr><td>J</td><td>Jobs</td></tr><tr><td>P</td><td>Phone</td></tr><tr><td>L</td><td>Laptop</td></tr><tr><td>T</td><td>Chat (multiplayer)</td></tr><tr><td>Tab</td><td>Player list (multiplayer)</td></tr><tr><td>Esc</td><td>Pause</td></tr><tr><td>F1</td><td>How to play</td></tr></table>
+<p><b>Free keys:</b> G, K, M, N, O, R, U, V, X, Y, Z, the number pad and F2–F12. Mods only get key presses while you're playing, not while a menu, the phone or the laptop is open.</p></section>
+
+<section id="mg-lists"><h3>7. Sounds, vehicles, gun options and app options</h3>
+<h4>Sounds for api.sound()</h4><p><code>'coin'</code> <code>'success'</code> <code>'star'</code> <code>'click'</code> <code>'hover'</code> <code>'msg'</code> <code>'error'</code> <code>'door'</code> <code>'pickup'</code> <code>'jump'</code> <code>'land'</code> <code>'punch'</code> <code>'hurt'</code> <code>'shot'</code> <code>'laser'</code> <code>'copshot'</code> <code>'empty'</code> <code>'boom'</code> <code>'crash'</code> <code>'honk'</code> <code>'whoosh'</code> <code>'busted'</code></p>
+<h4>Vehicles for api.spawnCar()</h4><p><code>'car'</code> car · <code>'cruiser'</code> cruiser · <code>'sport'</code> sports car · <code>'truck'</code> pickup truck · <code>'super'</code> Coral Supercar · <code>'moto'</code> motorbike · <code>'bike'</code> bicycle · <code>'boat'</code> speedboat and <code>'jetski'</code> jet ski (these two appear at the nearest dock)</p>
+<h4>Gun options for api.addGun()</h4>
+<table><tr><th>Option</th><th>Meaning</th><th>Default</th></tr>
+<tr><td><code>id</code></td><td>Short name with no spaces</td><td>Made from name</td></tr>
+<tr><td><code>name</code></td><td>Name shown in the game</td><td>The id</td></tr>
+<tr><td><code>damage</code></td><td>Hits per shot (a person has about 3 to 4)</td><td>3</td></tr>
+<tr><td><code>fireDelay</code></td><td>Seconds between shots</td><td>0.3</td></tr>
+<tr><td><code>auto</code></td><td><code>true</code> means hold to keep firing</td><td>false</td></tr>
+<tr><td><code>range</code></td><td>How far it shoots</td><td>700</td></tr>
+<tr><td><code>spread</code></td><td>Wobble (0 = perfect aim)</td><td>0.02</td></tr>
+<tr><td><code>pellets</code></td><td>Shots fired at once</td><td>1</td></tr>
+<tr><td><code>ammo</code></td><td>Ammo you get when you pick it up</td><td>20</td></tr>
+<tr><td><code>laser</code></td><td><code>true</code> fires a glowing beam</td><td>false</td></tr>
+<tr><td><code>color</code></td><td>Colour of the built-in model</td><td>'#444'</td></tr>
+<tr><td><code>length</code></td><td>Length of the gun in the hand</td><td>10</td></tr>
+<tr><td><code>model</code></td><td>One of your .glb models to use as the gun</td><td>Built-in</td></tr>
+<tr><td><code>flip</code></td><td><code>true</code> turns your model round</td><td>false</td></tr>
+<tr><td><code>price</code></td><td>Sells it at gun stores</td><td>Not sold</td></tr>
+<tr><td><code>description</code></td><td>Text shown in the store</td><td>"From the … mod"</td></tr>
+<tr><td><code>inDrops</code></td><td><code>false</code> stops it lying around the city</td><td>true</td></tr></table>
+<p>The game points the longest side of your gun model forward. Each new gun gets the next number key (usually 8, then 9).</p>
+<h4>App options for api.addApp()</h4>
+<table><tr><td><code>name</code></td><td>App name</td></tr><tr><td><code>icon</code></td><td>One or two characters on the icon, like '★'</td></tr><tr><td><code>color</code></td><td>Icon colour, like '#ff006e'</td></tr><tr><td><code>description</code></td><td>Text in the App Store</td></tr><tr><td><code>size</code></td><td>Fake MB size, which only changes the download bar</td></tr><tr><td><code>open(el)</code></td><td>Put HTML into <code>el.innerHTML</code>, then give buttons <code>onclick</code> code. Use <code>class="xbtn wide"</code> for game-style buttons</td></tr></table></section>
+
+<section id="mg-blender"><h3>8. Making models (Blender, STL)</h3>
+<h4>STL files</h4>
+<p>You can use <code>.stl</code> files straight away, like ones you design for 3D printing in Tinkercad, Fusion 360, Blender or a slicer. Add them with your code file, just like .glb models. The game treats STL numbers as <b>millimetres</b>, the same as 3D printers, and stands the model on the ground with Z as up. STL files have no colours, so choose one with <code>color</code>:</p>
+<pre>api.place('rocket', { x: 3440, y: 3300, color: '#ff6b4a', scale: 50, solid: true });</pre>
+<p>A model printed 10 cm tall shows up 10 cm tall in the game, so use <code>scale</code> to make small prints big. <code>scale: 50</code> turns 10 cm into 5 m. For several colours or textures, use .glb instead.</p>
+<h4>Blender (.glb)</h4>
+<p>Build at real size: 1 Blender metre is 1 metre in the game. A person is about 1.8 m, and a car about 4.5 m.</p>
+<ol><li>Build your model and give each part a material with a <b>Base Color</b>. Image textures also work.</li>
+<li>Put the <b>origin</b> at the bottom centre, because that point goes on the ground. Move the 3D cursor there, then choose <b>Object → Set Origin → Origin to 3D Cursor</b>.</li>
+<li>Select everything and press <b>Ctrl + A → All Transforms</b>.</li>
+<li>Choose <b>File → Export → glTF 2.0</b> and set <b>Format</b> to <b>glTF Binary (.glb)</b>. Leave <b>+Y Up</b> ticked.</li>
+<li>Save it next to your .js file. The file name is the model name, so <code>statue.glb</code> is <code>'statue'</code>.</li>
+<li>In <b>Add mod files…</b>, pick the .js and all the .glb files together (hold Ctrl and click each one).</li></ol>
+<ul><li>Keep each model under about 20,000 triangles. The <b>Decimate</b> modifier lowers the count.</li><li>Colours come out flat and matte. Shiny metal and glass settings don't carry over.</li><li>Animations inside a .glb don't play yet. Move or spin models from your code with <code>api.onUpdate</code>.</li><li>If a model faces the wrong way, turn it with <code>rot</code>: <code>Math.PI</code> turns it round, and <code>Math.PI / 2</code> turns it a quarter.</li></ul></section>
+
+<section id="mg-ex"><h3>9. Examples</h3>
+<p>Each one is a complete mod. Use <b>Copy</b>, paste it into a new .js file, add it, then press Continue or New game on the Play page. Examples 1–4 need no Blender models.</p>
+<h4>1. Day and night switch (N)</h4>
+<pre>// name: Day Night Switch
+// description: Press N to flip between day and night
+
+api.onKey('KeyN', () =&gt; {
+  if (api.time &gt; 6 &amp;&amp; api.time &lt; 19) {
+    api.time = 22;
+    api.toast('Night time');
+  } else {
+    api.time = 9;
+    api.toast('Good morning');
+  }
+});</pre>
+<h4>2. Car spawner (V) and slow healing</h4>
+<pre>// name: Garage Helper
+// description: V spawns a supercar, and you heal 5 every 10 seconds
+
+api.onKey('KeyV', () =&gt; {
+  api.spawnCar('super');
+  api.sound('honk');
+  api.toast('Your supercar is on the nearest road');
+});
+
+api.every(10, () =&gt; {
+  if (api.player.health &lt; 100) api.heal(5);
+});</pre>
+<h4>3. A new gun without a model (Z)</h4>
+<pre>// name: Freeze Ray
+// description: A blue laser sold at gun stores. Z gives you one
+
+const ray = api.addGun({
+  id: 'freeze', name: 'Freeze Ray',
+  damage: 4, fireDelay: 0.35, range: 900, ammo: 25,
+  laser: true, color: '#9bf6ff', length: 12,
+  price: 400, description: 'Ice-cold beam'
+});
+
+api.onKey('KeyZ', () =&gt; api.giveGun(ray, 25));</pre>
+<h4>4. Coin hunt with shapes made in code</h4>
+<pre>// name: Coin Hunt
+// description: Walk through spinning gold rings for $50 each
+
+const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(18, 4, 12, 32),
+  new THREE.MeshBasicMaterial({ color: '#ffd23f' })
+);
+let spot = api.near(300);
+api.add(ring, { x: spot.x, y: spot.y, z: 30 });
+
+function moveRing() {
+  const parks = api.parks();
+  spot = parks[Math.floor(Math.random() * parks.length)];
+  ring.position.set(spot.x, 30, spot.y);   // three.js order: x, height, y
+  api.toast('A new gold ring appeared in a park!');
+}
+
+api.onUpdate(dt =&gt; {
+  ring.rotation.y += dt * 2;
+  const p = api.player;
+  if (Math.hypot(p.x - spot.x, p.y - spot.y) &lt; 30) {
+    api.giveMoney(50);
+    api.sound('coin');
+    moveRing();
+  }
+});</pre>
+<p>In three.js, positions are written <b>x, height, y</b>, so the height goes in the middle.</p>
+<h4>5. Your own phone app</h4>
+<pre>// name: Clicker
+// description: A tiny clicker game for your phone
+
+let clicks = 0;
+api.addApp({
+  name: 'Clicker', icon: 'C+', color: '#3a86ff',
+  description: 'Tap for points. Every 50 taps pays $10',
+  open(el) {
+    el.innerHTML = '&lt;div class="xbig" id="n"&gt;' + clicks + '&lt;/div&gt;' +
+                   '&lt;button class="xbtn wide" id="tap"&gt;Tap!&lt;/button&gt;';
+    el.querySelector('#tap').onclick = () =&gt; {
+      clicks++;
+      el.querySelector('#n').textContent = clicks;
+      if (clicks % 50 === 0) { api.giveMoney(10); api.toast('+$10'); }
+    };
+  }
+});</pre>
+<h4>6. A Blender model that spins (needs statue.glb)</h4>
+<pre>// name: Spinning Statue
+// description: A slowly turning statue in the park nearest the centre
+
+const parks = api.parks().sort((a, b) =&gt;
+  Math.hypot(a.x - 3440, a.y - 3440) - Math.hypot(b.x - 3440, b.y - 3440));
+const statue = api.place('statue', { x: parks[0].x, y: parks[0].y, scale: 2, solid: true });
+
+api.onUpdate(dt =&gt; { statue.rotation.y += dt * 0.5; });</pre>
+<h4>7. Police radar with pictures, panels and held items</h4>
+<p>This mod is already in your <code>Coral Run/Mods/Police Radar</code> folder, so it loads by itself.</p>
+<pre>// name: Police Radar
+// description: A picture warns you when police are close. R opens a radar panel
+
+let warned = false;
+api.every(0.5, () =&gt; {
+  const cops = api.police;
+  if (cops.nearest !== null &amp;&amp; cops.nearest &lt; 40 &amp;&amp; cops.chasing) {
+    if (!warned) {
+      api.showImage('Police Nearby', { y: 20, width: 34, seconds: 3, id: 'radar' });
+      api.sound('msg');
+      warned = true;
+    }
+  } else {
+    warned = false;
+  }
+});
+
+api.onKey('KeyR', () =&gt; {
+  const c = api.police;
+  api.showPanel({
+    title: 'Police Radar',
+    image: c.chasing ? 'Wanted' : 'Welcome',
+    text: c.nearest === null ? 'No police near you.' : 'Nearest cop: ' + c.nearest + ' m away.',
+    buttons: [
+      { image: 'OK' },
+      { image: 'Shop', onClick: () =&gt; api.toast('Nearest store: ' + api.nearestShop().name) }
+    ]
+  });
+});
+
+api.onKey('Numpad1', () =&gt; api.hold('Coffee Cup'));
+api.onKey('Numpad2', () =&gt; api.hold('Umbrella'));
+api.onKey('Numpad0', () =&gt; api.drop());</pre>
+<h4>8. Party Pack</h4>
+<p>The download includes <b>Party Pack.coralmod</b>. It adds a giant rubber duck in a park downtown, a Bubble Blaster that uses a Blender model (press X), and a Party app. Add it, and after restarting, press <b>Export to share</b> on it to save a copy you can open and read.</p></section>
+
+<section id="mg-fix"><h3>10. Fixing errors, sharing and staying safe</h3>
+<p>If a mod breaks while the game starts, its error shows in red under its name in the Mods tab. If it breaks while you play, a message says the mod crashed. The rest of the game keeps working either way.</p>
+<table><tr><th>Message</th><th>Usually means</th><th>Fix</th></tr>
+<tr><td><code>Unexpected token</code> / <code>missing )</code></td><td>A bracket or quote is missing</td><td>Check every ( { [ and quote has a partner</td></tr>
+<tr><td><code>api.x is not a function</code></td><td>Spelling or capital letters</td><td>Compare with section 5</td></tr>
+<tr><td><code>No model called "x"</code></td><td>The .glb wasn't added, or its name is different</td><td>Pick the .js and every .glb together</td></tr>
+<tr><td><code>x is not defined</code></td><td>A name is used before it's made</td><td>Make it first with const or let</td></tr>
+<tr><td>Nothing happens</td><td>The mod is off, or you didn't restart</td><td>Tick <b>On</b>, then press Continue or New game</td></tr></table>
+<p>Put <code>api.log('got here')</code> in your code to check what runs, then read the messages in the Mods tab. To switch a mod off, untick <b>On</b> and restart. To delete it, press <b>Remove</b> and restart.</p>
+<h4>Turning several files into one .coralmod</h4>
+<p>A mod is often a .js file plus one or more .glb models. Coral Run joins them into one <code>.coralmod</code> file for you, with no other program needed. There are two ways:</p>
+<ol><li><b>Pack without installing:</b> click <b>Pack files into one .coralmod…</b>. In the window that opens, select your .js or .py file and every .glb or .stl file together (hold <b>Ctrl</b> and click each one, or drag a box around them), then click <b>Open</b>. The game saves one .coralmod file, usually in your Downloads folder.</li>
+<li><b>Install, then export:</b> click <b>Add mod files…</b> and select the same files together. The mod is installed. Then press <b>Export to share</b> next to it to save the .coralmod file.</li></ol>
+<p>Both ways give the same file. Only one code file (.js or .py) goes into each mod, so put all your code in one file. You can add as many .glb and .stl models as you like.</p>
+<h4>Sharing</h4><ol><li>Make the .coralmod file in one of the two ways above.</li><li>Send it to a friend.</li><li>They click <b>Add mod files…</b>, pick it, and press Play.</li></ol>
+<p>The Coral Community section will list mods other players post, but it isn't online yet. Until then, share .coralmod files directly.</p>
+<h4>Staying safe</h4><ul><li>A mod is real code and can do anything the game can. Only add mods from people you trust.</li><li>Read a mod's code before adding it. Don't use one with long lines of jumbled letters you can't read.</li><li>Never put passwords or personal details in a mod.</li><li>If the game breaks after adding a mod, untick it here and restart.</li></ul></section>
+    </div></div>
+<script>
+const body=document.getElementById('mgBody');
+document.querySelectorAll('.mgnav a[data-mg]').forEach(a=>{a.href='#'+a.dataset.mg;a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.mg);if(t){t.scrollIntoView({behavior:'smooth'});history.replaceState(null,'','#'+a.dataset.mg)}})});
+body.querySelectorAll('pre').forEach(pre=>{const b=document.createElement('button');b.className='mgcopy';b.textContent='Copy';b.onclick=()=>{const t=pre.innerText.replace(/^Copy\n?/,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1200)}).catch(()=>{b.textContent='Press Ctrl+C'})};pre.prepend(b)});
+const secs=[...body.querySelectorAll('section[id]')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.mgnav a[data-mg]').forEach(a=>a.classList.toggle('on',a.dataset.mg===e.target.id))}),{root:innerWidth>800?body:null,rootMargin:'0px 0px -75% 0px'});secs.forEach(s=>io.observe(s));
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),50)}
+</script></body></html>

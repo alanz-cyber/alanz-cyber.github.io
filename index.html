@@ -31,12 +31,12 @@ a{color:inherit}
 .hero h1{font:clamp(54px,10vw,132px)/.92 Bungee,sans-serif;margin:0;text-shadow:0 8px 40px rgba(0,0,0,.6)}
 .hero h1 em{font-style:normal;color:var(--coral)}
 .hero p{font-size:clamp(17px,2vw,21px);max-width:560px;margin:14px 0 26px;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-.btns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1180px}
+.btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:1280px}
 .btns a{display:flex;flex-direction:column;gap:4px;padding:18px 18px 16px;border-radius:18px;text-decoration:none;background:rgba(15,18,24,.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);transition:transform .15s,background .15s,border-color .15s}
 .btns a:hover{transform:translateY(-4px);background:rgba(30,34,42,.8);border-color:rgba(255,255,255,.35)}
 .btns a b{font:19px Bungee,sans-serif}.btns a span{font-size:14px;opacity:.8}.btns a i{font-style:normal;font-size:28px}
 .btns a.dl{background:linear-gradient(135deg,var(--coral),#e0273f);border:0}.btns a.dl span{opacity:.95}
-@media(max-width:760px){.btns{grid-template-columns:1fr 1fr}.top nav{display:none}}
+@media(max-width:1000px){.btns{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.btns{grid-template-columns:1fr 1fr}.top nav{display:none}}
 /* sections */
 section.s{padding:90px clamp(16px,5vw,64px) 40px;max-width:1180px;margin:0 auto;scroll-margin-top:40px}
 h2{font:clamp(34px,5vw,52px) Bungee,sans-serif;margin:0 0 10px}h2 em{font-style:normal;color:var(--coral)}
@@ -64,7 +64,7 @@ footer{text-align:center;opacity:.55;padding:30px 20px 40px;font-size:14px}
 </head>
 <body>
 <header class="top" id="top"><a class="logo" href="#"><img src="img/icon.png" alt="">Coral Run</a>
-  <nav><a href="play/">▶ Play</a><a href="#about">About</a><a href="#download">Download</a><a href="#mods">Mods</a><a href="#upload">Upload</a></nav></header>
+  <nav><a href="play/">▶ Play</a><a href="#about">About</a><a href="#download">Download</a><a href="#mods">Mods</a><a href="#upload">Upload</a><a href="docs/">Docs</a></nav></header>
 
 <div class="hero">
   <div class="bg" role="img" aria-label="A shootout with the police on a Coral Run street at sunset"></div>
@@ -78,6 +78,7 @@ footer{text-align:center;opacity:.55;padding:30px 20px 40px;font-size:14px}
       <a href="#download"><i>⬇️</i><b>Download</b><span>Free for Windows</span></a>
       <a href="#mods"><i>🧩</i><b>Mods</b><span>Made by players</span></a>
       <a href="#upload"><i>⬆️</i><b>Upload</b><span>Share your mod</span></a>
+      <a href="docs/"><i>📖</i><b>Docs</b><span>How to play and mod</span></a>
     </div>
   </div>
 </div>
@@ -131,7 +132,7 @@ footer{text-align:center;opacity:.55;padding:30px 20px 40px;font-size:14px}
     <div><b>3 · Play</b><span>Once it's checked and accepted, it shows up here and in the Coral Community in everyone's game.</span></div>
   </div>
   <div class="row"><a class="btn" href="https://github.com/alanz-cyber/coral-run-mods/upload/main/mods">⬆ Upload a mod</a><a class="btn alt" href="https://github.com/alanz-cyber/coral-run-mods">See all mod files</a></div>
-  <p class="note">New to modding? Open <b>Documentation</b> in Coral Run for the full guide and examples.</p>
+  <p class="note">New to modding? Read the <a href="docs/#mg-start"><b>Documentation</b></a> for the full guide and examples. It's also in the game.</p>
 </section>
 
 <footer>© alanz-cyber · Coral Run</footer>
