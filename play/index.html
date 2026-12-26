@@ -374,8 +374,8 @@ header p{margin:0;color:var(--sand);font-weight:700}
       </div>
       <div class="page" id="pg-docs" hidden>
 <div class="mgwrap">
-    <nav class="mgnav"><h2>Documentation</h2><b class="mgcat">Playing</b><a data-mg="dc-start">Getting started</a><a data-mg="dc-controls">Controls</a><a data-mg="dc-money">Money, stores, guns</a><a data-mg="dc-police">Police and hiding</a><a data-mg="dc-travel">Vehicles and flying</a><a data-mg="dc-devices">Phone, laptop, apps</a><a data-mg="dc-craft">Wood, crafting, ladders</a><a data-mg="dc-homes">Apartments</a><a data-mg="dc-missions">Missions and shells</a><a data-mg="dc-multi">Multiplayer</a><b class="mgcat">Your Coral Run folder</b><a data-mg="dc-folder">Skins, materials, models</a><b class="mgcat">Modding</b>
-      <a data-mg="mg-start">1. What you need</a><a data-mg="mg-first">2. Your first mod</a><a data-mg="mg-blocks">Coral Blocks (no typing)</a><a data-mg="mg-py">Python mods</a><a data-mg="mg-cpp">C++ mods</a><a data-mg="mg-js">3. JavaScript basics</a><a data-mg="mg-map">4. Map and units</a><a data-mg="mg-api">5. The api</a><a data-mg="mg-keys">6. Key codes</a><a data-mg="mg-lists">7. Sounds, cars, guns, apps</a><a data-mg="mg-blender">8. Models (Blender, STL)</a><a data-mg="mg-ex">9. Examples</a><a data-mg="mg-fix">10. Errors, sharing, safety</a>
+    <nav class="mgnav"><h2>Documentation</h2><b class="mgcat">Playing</b><a data-mg="dc-start">Getting started</a><a data-mg="dc-controls">Controls</a><a data-mg="dc-money">Money, stores, guns</a><a data-mg="dc-police">Police and hiding</a><a data-mg="dc-travel">Vehicles and flying</a><a data-mg="dc-devices">Phone, laptop, apps</a><a data-mg="dc-craft">Wood, crafting, ladders</a><a data-mg="dc-homes">Apartments</a><a data-mg="dc-missions">Missions and shells</a><a data-mg="dc-multi">Multiplayer</a><b class="mgcat">Your Coral Run folder</b><a data-mg="dc-folder">Skins, materials, models</a><b class="mgcat">Modding in C++</b>
+      <a data-mg="mg-start">1. What you need</a><a data-mg="mg-first">2. Your first C++ mod</a><a data-mg="mg-cpp">3. C++ in Coral Run</a><a data-mg="mg-map">4. Map and units</a><a data-mg="mg-api">5. Every game command</a><a data-mg="mg-keys">6. Key codes</a><a data-mg="mg-lists">7. Sounds, cars, guns, apps</a><a data-mg="mg-blender">8. Models (Blender, STL)</a><a data-mg="mg-ex">9. Examples</a><a data-mg="mg-fix">10. Errors, sharing, safety</a><b class="mgcat">Other ways to mod</b><a data-mg="mg-blocks">Coral Blocks (no typing)</a><a data-mg="mg-py">Python mods</a><a data-mg="mg-js">JavaScript mods</a>
       </nav>
     <div class="mgbody" id="mgBody">
 <section id="dc-start"><h3>Getting started</h3>
@@ -468,105 +468,83 @@ header p{margin:0;color:var(--sand);font-weight:700}
 
 <h2 class="mgpart">Modding guide</h2>
 <section id="mg-start"><h3>1. What a mod is and what you need</h3>
-<p>A mod is a <b>JavaScript</b> file you write in a text editor on your PC, plus optional 3D models from Blender. You don't type code inside the game. You write it outside, then add the file here in the <b>Mods</b> tab, and Coral Run loads it when the game starts. Mods only change your own game, not other players' on a server.</p>
+<p>A mod is a <b>C++</b> file (<code>.cpp</code>) you write in a code editor on your PC, plus optional 3D models. You write the code outside the game, then add the file in the <b>Mods</b> tab, and Coral Run runs it when the game starts. You don't need a compiler: Coral Run reads your C++ itself. Mods only change your own game, not other players' on a server.</p>
 <table><tr><th>What</th><th>Tool to use</th><th>File type</th></tr>
-<tr><td>Code, with no typing</td><td>Coral Blocks, built into the Mods tab</td><td>Saved for you</td></tr>
-<tr><td>Code, typed</td><td>VS Code (free, recommended), Visual Studio or Notepad</td><td><code>.js</code> (JavaScript), <code>.py</code> (Python) or <code>.cpp</code> (C++)</td></tr>
-<tr><td>3D models (optional)</td><td>Blender, Tinkercad, Fusion 360 or any 3D-printing app</td><td><code>.glb</code> (glTF Binary) or <code>.stl</code></td></tr>
+<tr><td>Code</td><td>VS Code (free, recommended), Visual Studio, Code::Blocks or Notepad</td><td><code>.cpp</code> (also <code>.cc</code> or <code>.cxx</code>)</td></tr>
+<tr><td>3D models (optional)</td><td>Blender, Tinkercad, Fusion 360 or any 3D-printing app</td><td><code>.glb</code> or <code>.stl</code></td></tr>
 <tr><td>Sharing</td><td>The <b>Export to share</b> button</td><td><code>.coralmod</code></td></tr></table>
-<p>There are four ways to write a mod: snap <b>Coral Blocks</b> together, or type <b>JavaScript</b>, <b>Python</b> or <b>C++</b>. They can all do the same things. C# and Lua won't work. Models can be <code>.glb</code> (keeps colours and textures) or <code>.stl</code> (one colour that you choose). Export <code>.blend</code>, <code>.fbx</code>, <code>.obj</code> or <code>.3mf</code> files to one of those first. Keep each mod under about 20 MB.</p></section>
-
-<section id="mg-first"><h3>2. Your first mod, step by step</h3>
+<p>This guide uses C++ for everything. If you'd rather not type code, or you know another language, see <b>Other ways to mod</b> at the end: Coral Blocks (drag and drop, like Scratch), Python and JavaScript all work too. Models can be <code>.glb</code> (keeps colours and textures) or <code>.stl</code> (one colour that you choose). Keep each mod under about 20 MB.</p>
+<p>In VS Code, install the free <b>C/C++</b> extension from Microsoft. It colours your code and spots typing mistakes as you go.</p></section>
+<section id="mg-first"><h3>2. Your first C++ mod, step by step</h3>
 <p>This mod makes <b>G</b> give you $100. It takes about five minutes.</p>
 <ol><li>Install <b>VS Code</b> from code.visualstudio.com, or use Notepad.</li>
 <li>Make a folder, for example <code>Documents\My Coral Mods\money-key</code>.</li>
-<li>In VS Code choose <b>File → New File</b> and save it in that folder as <code>moneykey.js</code>. It must end in <code>.js</code>, not <code>.js.txt</code>.</li>
+<li>In VS Code choose <b>File → New File</b> and save it in that folder as <code>moneykey.cpp</code>. It must end in <code>.cpp</code>, not <code>.cpp.txt</code>.</li>
 <li>Type this in and save:</li></ol>
 <pre>// name: Money Key
 // author: Alan
 // version: 1.0
 // description: Press G to get $100
 
-api.onKey('KeyG', () =&gt; {
-  api.giveMoney(100);
-  api.sound('coin');
-  api.toast('+$100!');
-});</pre>
-<ol start="5"><li>Here in the Mods tab, click <b>Add mod files…</b> and pick <code>moneykey.js</code>. It appears in the list with <b>On</b> ticked.</li>
-<li>Go to <b>Play</b> and press <b>Continue</b> or <b>New game</b>. Your mod is saved and applied automatically.</li>
+#include &lt;string&gt;
+using namespace std;
+
+void onKey(string key) {
+    if (key == "KeyG") {
+        giveMoney(100);
+        sound("coin");
+        toast("+$100!");
+    }
+}</pre>
+<ol start="5"><li>In the Mods tab, click <b>Add mod files…</b> and pick <code>moneykey.cpp</code>. It appears in the list with <b>On</b> ticked.</li>
+<li>Go to <b>Play</b> and press <b>Continue</b> or <b>New game</b>. Your mod is applied automatically.</li>
 <li>Press <b>G</b>. You'll hear a coin and see "+$100!".</li></ol>
-<p>To change your mod, edit the .js file and add it again with <b>Add mod files…</b>. As long as the name and author stay the same, it replaces the old version. Then press Continue or New game on the Play page, and the new version is applied. The four <code>//</code> lines at the top are optional, but they set the name, author, version and description shown in the Mods tab.</p></section>
-
-
-<section id="mg-blocks"><h3>Coral Blocks: make a mod with no typing</h3>
-<p>Coral Blocks lets you build mods by dragging blocks together, like a puzzle. Click <b>Make a mod with blocks</b> in the Mods tab.</p>
-<ol><li>Drag an orange <b>Events</b> block onto the grid, such as "when key G is pressed". Events decide <i>when</i> things happen.</li>
-<li>Snap blue <b>Actions</b> blocks inside it, such as "give $100" or "show message". They decide <i>what</i> happens.</li>
-<li>Use <b>Me</b> (your money, health, position), <b>World</b> (time of day, placing models), <b>Logic</b> ("if"), <b>Loops</b>, <b>Maths</b>, <b>Text</b> and <b>Variables</b> for smarter mods.</li>
-<li>Type a name at the top and click <b>Save mod</b>. Your mod saves itself as you work, and it's applied when you press Continue or New game on the Play page.</li></ol>
-<table><tr><th>Category</th><th>Blocks</th></tr>
-<tr><td>Events</td><td>when the game starts · when key … is pressed · every … seconds · every frame</td></tr>
-<tr><td>Actions</td><td>show message · give $ · heal · play sound · spawn a vehicle · give gun · make a new gun · write to mod log</td></tr>
-<tr><td>World</td><td>set time of day · time of day · place model in front of me</td></tr>
-<tr><td>Me</td><td>my money / health / wanted stars / x / y · I am in a car</td></tr></table>
-<p>To use your own models, click <b>Add models (.glb / .stl)</b> in the editor, then use the "place model" block with the file name. <b>Show code</b> shows the JavaScript your blocks make, which is a good way to start learning to type mods. To change a block mod later, press <b>Edit blocks</b> next to it in the Mods tab. The block editor needs the internet the first time you open it.</p></section>
-
-<section id="mg-py"><h3>Python mods</h3>
-<p>Save your code as a <code>.py</code> file instead of <code>.js</code>. Python mods use the same <code>api</code> commands, written the Python way. Use <code>#</code> for the name lines at the top.</p>
-<pre># name: Python Money
-# author: Alan
-# description: G gives money, and a red block appears in front of you
-
-def press():
-    api.giveMoney(100)
-    api.sound("coin")
-    api.toast("+$100 from Python!")
-
-api.onKey("KeyG", press)
-
-spot = api.near(200)
-api.place("cube", {"x": spot.x, "y": spot.y, "color": "#ff6b4a", "solid": True})
-
-def tick(dt):
-    if api.player.health &lt; 30:
-        api.heal(1)
-
-api.onUpdate(tick)</pre>
-<table><tr><th>JavaScript</th><th>Python</th></tr>
-<tr><td><code>api.onKey('KeyG', () =&gt; { ... });</code></td><td>Write <code>def press():</code> with the code indented under it, then <code>api.onKey("KeyG", press)</code></td></tr>
-<tr><td><code>{ x: 10, solid: true }</code></td><td><code>{"x": 10, "solid": True}</code> (keys in quotes, and <code>True</code> / <code>False</code> with capitals)</td></tr>
-<tr><td><code>// comment</code></td><td><code># comment</code></td></tr>
-<tr><td><code>if (a &amp;&amp; b) { }</code></td><td><code>if a and b:</code> with the code indented under it</td></tr>
-<tr><td><code>api.time = 22;</code></td><td><code>api.time = 22</code></td></tr></table>
-<p>The game runs Python with Brython, which supports normal Python 3 (functions, lists, dictionaries, loops, classes and <code>import random</code> or <code>math</code>). Packages from pip, like numpy, don't work. Python mods take a moment longer to load than JavaScript ones. Indentation matters in Python, so use 4 spaces and keep them the same everywhere.</p></section>
-
-<section id="mg-cpp"><h3>C++ mods</h3>
-<p>Save your code as a <code>.cpp</code> file and add it like any other mod. Write normal C++ with <code>#include</code>, <code>using namespace std;</code>, variables, functions, <code>if</code>, loops, <code>string</code>, <code>vector</code>, <code>map</code>, simple <code>struct</code>s and <code>cout</code>. When the game starts, Coral Run translates your C++ into JavaScript and runs it, so you don't need a compiler.</p>
-<h4>How the game runs your C++</h4>
-<p>Instead of <code>main()</code>, you write functions with these names, and the game calls them at the right time. You only need the ones you use.</p>
+<p><code>onKey</code> is a function the game calls every time you press a key, and <code>key</code> tells you which one. Section 3 lists all the functions the game calls and all the ones you can call.</p>
+<p>To change your mod, edit the .cpp file and add it again with <b>Add mod files…</b>. As long as the name and author stay the same, it replaces the old version. The four <code>//</code> lines at the top are optional, but they set the name, author, version and description shown in the Mods tab.</p></section>
+<section id="mg-cpp"><h3>3. C++ in Coral Run</h3>
+<p>Write normal C++: <code>#include</code>, <code>using namespace std;</code>, variables, functions, <code>if</code>, loops, <code>string</code>, <code>vector</code>, <code>map</code>, <code>struct</code>s, lambdas and <code>cout</code>. When the game starts, Coral Run translates your C++ and runs it.</p>
+<h4>Functions the game calls</h4>
+<p>Instead of <code>main()</code>, write functions with these names. The game calls them at the right time. You only need the ones you use.</p>
 <table><tr><th>Write this function</th><th>The game calls it</th></tr>
 <tr><td><code>void onStart()</code></td><td>Once, when the game loads (<code>int main()</code> works too)</td></tr>
-<tr><td><code>void onKey(string key)</code></td><td>Every time a key is pressed while playing. <code>key</code> is a code like <code>"KeyG"</code></td></tr>
+<tr><td><code>void onKey(string key)</code></td><td>Every time a key is pressed while playing. <code>key</code> is a code like <code>"KeyG"</code> (section 6)</td></tr>
 <tr><td><code>void onUpdate(double dt)</code></td><td>About 60 times a second. <code>dt</code> is the seconds since the last frame</td></tr>
 <tr><td><code>void everySecond()</code></td><td>Once a second</td></tr></table>
-<h4>Game functions you can call</h4>
-<table><tr><td><code>giveMoney(int n)</code>, <code>heal(int n)</code></td><td>Add money or health</td></tr>
+<h4>Functions you can call</h4>
+<table><tr><th>Function</th><th>What it does</th></tr>
+<tr><td><code>giveMoney(int n)</code>, <code>heal(int n)</code></td><td>Add money or health</td></tr>
 <tr><td><code>toast("text")</code>, <code>cout &lt;&lt; ... &lt;&lt; endl;</code>, <code>printf(...)</code></td><td>Show a message on screen</td></tr>
-<tr><td><code>log("text")</code></td><td>Write to the Mods tab</td></tr>
+<tr><td><code>log("text")</code></td><td>Write to the Mods tab, to check what your code is doing</td></tr>
 <tr><td><code>sound("coin")</code></td><td>Play a sound (names in section 7)</td></tr>
-<tr><td><code>spawnCar("super")</code></td><td>Put a vehicle on the nearest road</td></tr>
-<tr><td><code>giveGun("laser")</code></td><td>Give the player a gun</td></tr>
-<tr><td><code>addGun("Name", damage, laser, "#ff8fab", price)</code></td><td>Make a new gun. <code>laser</code> is <code>true</code> or <code>false</code></td></tr>
+<tr><td><code>spawnCar("super")</code></td><td>Put a vehicle on the nearest road (names in section 7)</td></tr>
+<tr><td><code>giveGun("laser", ammo)</code></td><td>Give the player a gun. <code>ammo</code> is optional</td></tr>
+<tr><td><code>addGun("Name", damage, laser, "#ff8fab", price)</code></td><td>Make a new gun and get back its id. <code>laser</code> is <code>true</code> or <code>false</code></td></tr>
 <tr><td><code>setTime(22)</code>, <code>getTime()</code></td><td>Set or read the time of day (0 to 24)</td></tr>
 <tr><td><code>money()</code>, <code>health()</code>, <code>stars()</code>, <code>playerX()</code>, <code>playerY()</code>, <code>inCar()</code></td><td>Read the player's info</td></tr>
-<tr><td><code>place("model", x, y, scale, "#colour")</code></td><td>Put one of your .glb or .stl models somewhere</td></tr>
-<tr><td><code>placeHere("model", scale, "#colour")</code></td><td>Put a model just in front of the player</td></tr></table>
-<p>For pictures, panels, held items and the police, use the <code>api</code> object straight from C++: <code>api.showImage("Welcome")</code>, <code>api.hold("Coffee Cup")</code>, <code>if (api.police.nearest &lt; 40) { ... }</code>. For buttons on a panel, write the button list as JavaScript-style objects: <code>api.showPanel({title: "Hi", buttons: []});</code></p>
-<p>The full <code>api</code> object from section 5 also works, such as <code>api.parks()</code> or <code>api.near(200)</code>.</p>
-<h4>Example</h4>
+<tr><td><code>place("model", x, y, scale, "#colour")</code></td><td>Put one of your .glb or .stl models somewhere, and get it back</td></tr>
+<tr><td><code>placeHere("model", scale, "#colour")</code></td><td>Put a model just in front of the player</td></tr>
+<tr><td><code>every(seconds, [](){ ... })</code></td><td>Run some code again and again</td></tr>
+<tr><td><code>onKeyPress("KeyH", [](){ ... })</code></td><td>Run some code when one key is pressed</td></tr></table>
+<p>Everything else, like pictures, panels, held items, apps and the police, is in the <code>api</code> object (section 5). Call it straight from C++: <code>api.showImage("Welcome");</code>, <code>api.hold("Coffee Cup");</code> or <code>if (api.police.nearest &lt; 40) { ... }</code>.</p>
+<h4>Options in curly brackets</h4>
+<p>Some <code>api</code> commands take a list of named options, written like this: <code>api.place("rocket", {x: 3440, y: 3300, scale: 50});</code>. That isn't standard C++, but Coral Run understands it, so write options this way. Leave out any option you don't need.</p>
+<h4>Lambdas</h4>
+<p>A lambda is a small function written right where you need it, like <code>[]() { heal(5); }</code>. Use one for <code>every</code>, <code>onKeyPress</code>, panel buttons and phone apps. <code>[]</code>, <code>[&amp;]</code> and <code>[=]</code> all work the same, and lambdas can always use your global variables.</p>
+<pre>int saved = 0;
+
+void onStart() {
+    every(10, []() {
+        saved += 5;
+        heal(5);
+    });
+    onKeyPress("KeyH", [&amp;]() {
+        cout &lt;&lt; "You healed " &lt;&lt; saved &lt;&lt; " so far" &lt;&lt; endl;
+    });
+}</pre>
+<h4>A bigger example</h4>
 <pre>// name: Score Keeper
 // author: Alan
-// description: G gives money and counts your score
+// description: G gives money and counts your score, V spawns a car
 
 #include &lt;iostream&gt;
 #include &lt;string&gt;
@@ -606,25 +584,8 @@ void everySecond() {
 }</pre>
 <h4>What works and what doesn't</h4>
 <table><tr><th>Works</th><th>Doesn't work yet</th></tr>
-<tr><td><code>int</code>, <code>double</code>, <code>float</code>, <code>bool</code>, <code>char</code>, <code>string</code>, <code>auto</code>, <code>const</code><br>Functions, <code>if</code>/<code>else</code>, <code>for</code>, range <code>for (int x : v)</code>, <code>while</code>, <code>switch</code><br><code>vector</code> (push_back, pop_back, size, empty, front, back), <code>map</code>, <code>set</code><br>Arrays like <code>int a[5]</code><br><code>struct</code>s with fields<br><code>cout</code>, <code>printf</code>, <code>to_string</code>, <code>stoi</code>, <code>pow</code>, <code>sqrt</code>, <code>rand()</code>, <code>M_PI</code></td>
-<td>Pointers (<code>*</code>, <code>-&gt;</code>, <code>new</code>), references that change the caller's variable, classes with methods, templates, operator overloading, <code>cin</code> and header files you write yourself.<br>Dividing two ints gives a decimal (7 / 2 is 3.5). Use <code>(int)(7 / 2)</code> to get 3.</td></tr></table>
-<p>If your C++ mod has an error, the Mods tab shows the error in red. The translation keeps your line breaks, so look around the same line in your file.</p></section>
-<section id="mg-js"><h3>3. JavaScript basics for modders</h3>
-<table><tr><th>Piece</th><th>What it does</th><th>Example</th></tr>
-<tr><td>Comment</td><td>A note the game ignores</td><td><code>// this is a note</code></td></tr>
-<tr><td><code>const</code></td><td>Saves a value you won't change</td><td><code>const price = 50;</code></td></tr>
-<tr><td><code>let</code></td><td>Saves a value you will change</td><td><code>let score = 0;</code> then <code>score = score + 1;</code></td></tr>
-<tr><td>Text</td><td>Words go in quotes</td><td><code>'Hello'</code> or <code>"Hello"</code></td></tr>
-<tr><td>Numbers</td><td>No quotes</td><td><code>100</code>, <code>2.5</code>, <code>-40</code></td></tr>
-<tr><td><code>true</code> / <code>false</code></td><td>Yes or no</td><td><code>let open = false;</code></td></tr>
-<tr><td>Object</td><td>Named values in <code>{ }</code></td><td><code>{ x: 3400, y: 3400, scale: 2 }</code></td></tr>
-<tr><td>List (array)</td><td>Values in <code>[ ]</code></td><td><code>const c = ['red', 'blue'];</code> then <code>c[0]</code> is 'red'</td></tr>
-<tr><td>Function</td><td>Code that runs later</td><td><code>() =&gt; { api.toast('Hi'); }</code></td></tr>
-<tr><td><code>if</code></td><td>Only runs when something is true</td><td><code>if (api.player.money &gt; 500) { api.toast('Rich!'); }</code></td></tr>
-<tr><td>Loop</td><td>Repeats code</td><td><code>for (let i = 0; i &lt; 5; i++) { ... }</code></td></tr>
-<tr><td>Maths</td><td>Built in</td><td><code>Math.random()</code>, <code>Math.round(n)</code>, <code>Math.PI</code></td></tr></table>
-<ul><li>End lines with <code>;</code>.</li><li>Every <code>(</code> needs a <code>)</code>, every <code>{</code> a <code>}</code> and every <code>[</code> a <code>]</code>. VS Code highlights the pairs.</li><li>Capital letters matter: <code>api.giveMoney</code> works, but <code>api.GiveMoney</code> doesn't.</li><li>Quotes must match: <code>'like this'</code> or <code>"like this"</code>.</li><li><code>api.onKey('KeyG', () =&gt; { ... })</code> means "when G is pressed, run the code inside the <code>{ }</code>". Most mods are built from this pattern.</li></ul></section>
-
+<tr><td><code>int</code>, <code>double</code>, <code>float</code>, <code>bool</code>, <code>char</code>, <code>string</code>, <code>auto</code>, <code>const</code><br>Functions, <code>if</code>/<code>else</code>, <code>for</code>, range <code>for (int x : v)</code>, <code>while</code>, <code>switch</code><br>Lambdas: <code>[]() { ... }</code><br><code>vector</code> (push_back, pop_back, size, empty, front, back), <code>map</code>, <code>set</code><br>Arrays like <code>int a[5]</code><br><code>struct</code>s with fields<br><code>cout</code>, <code>printf</code>, <code>to_string</code>, <code>stoi</code>, <code>pow</code>, <code>sqrt</code>, <code>hypot</code>, <code>rand()</code>, <code>M_PI</code></td>
+<td>Pointers (<code>*</code>, <code>-&gt;</code>, <code>new</code>), references that change the caller's variable, classes with methods, templates, operator overloading, <code>cin</code> and header files you write yourself.<br>Dividing two ints gives a decimal (7 / 2 is 3.5). Use <code>(int)(7 / 2)</code> to get 3.</td></tr></table></section>
 <section id="mg-map"><h3>4. Map, units and directions</h3>
 <table><tr><th>Thing</th><th>Value</th></tr>
 <tr><td>City</td><td>x 0–6880 (west to east), y 0–6880 (north to south). Height is z, with 0 at street level</td></tr>
@@ -635,9 +596,8 @@ void everySecond() {
 <tr><td>1 metre</td><td>20.5 game units. A person is about 37 units tall</td></tr>
 <tr><td>Time</td><td><code>api.time</code> from 0 to 24. 13.5 means 1:30 PM</td></tr></table>
 <p>Angles are in radians. 0 points east, <code>Math.PI / 2</code> south, <code>Math.PI</code> west and <code>-Math.PI / 2</code> north. Use <code>api.near(distance)</code> for a spot in front of the player, or <code>api.parks()</code> for open spaces. Spots inside building blocks end up hidden inside the buildings.</p></section>
-
-<section id="mg-api"><h3>5. The api: everything your code can use</h3>
-<p>Every command starts with <code>api.</code>. Code at the top level runs once when the game starts. Code inside <code>onKey</code>, <code>onUpdate</code> or <code>every</code> runs later.</p>
+<section id="mg-api"><h3>5. Every game command (the api)</h3>
+<p>These commands start with <code>api.</code>, and you call them the same way from C++: <code>api.giveMoney(100);</code>. Options in <code>{ }</code> are written <code>{x: 3400, y: 3400, scale: 2}</code> (section 3). Section 3 also has shorter C++ versions of the most common ones, like <code>giveMoney(100)</code>. Code at the top of your file runs once when the game starts. Code inside <code>onKey</code>, <code>onUpdate</code> or <code>every</code> runs later.</p>
 <h4>Placing things</h4><table>
 <tr><td><code>api.place(model, {x, y, z, rot, scale, color, solid})</code></td><td>Puts one of your mod's models (.glb or .stl) into the world and returns it. Every option is optional. x and y default to where the player stands, z is the height, rot is the turn, scale defaults to 1 (real size), <code>color</code> paints the whole model one colour (good for STL), and <code>solid: true</code> stops people walking through it</td></tr>
 <tr><td><code>api.model(model)</code></td><td>A copy of a model, at game size, that isn't placed yet</td></tr>
@@ -687,7 +647,6 @@ void everySecond() {
 <tr><td><code>api.log(text)</code></td><td>Writes a line you can read in the Mods tab</td></tr>
 <tr><td><code>api.name</code>, <code>api.UNIT</code></td><td>Your mod's name, and 20.5 (game units in 1 metre)</td></tr>
 <tr><td><code>THREE</code></td><td>The three.js 3D library (r128) for building shapes, lights and materials</td></tr></table></section>
-
 <section id="mg-keys"><h3>6. Key codes</h3>
 <p><code>api.onKey</code> needs the key's code name in quotes, for example <code>api.onKey('KeyG', ...)</code>.</p>
 <table><tr><th>Keys</th><th>Code names</th></tr>
@@ -702,7 +661,6 @@ void everySecond() {
 <table><tr><th>Key</th><th>Game action</th></tr>
 <tr><td>W A S D / arrows</td><td>Move or drive</td></tr><tr><td>Space</td><td>Jump</td></tr><tr><td>F / left mouse</td><td>Punch or shoot</td></tr><tr><td>Q</td><td>Switch what you hold</td></tr><tr><td>1 to 9</td><td>Choose a weapon</td></tr><tr><td>C</td><td>Crafting</td></tr><tr><td>E</td><td>Get in, enter, talk, use the elevator</td></tr><tr><td>B</td><td>Buy</td></tr><tr><td>H</td><td>Hide</td></tr><tr><td>J</td><td>Jobs</td></tr><tr><td>P</td><td>Phone</td></tr><tr><td>L</td><td>Laptop</td></tr><tr><td>T</td><td>Chat (multiplayer)</td></tr><tr><td>Tab</td><td>Player list (multiplayer)</td></tr><tr><td>Esc</td><td>Pause</td></tr><tr><td>F1</td><td>How to play</td></tr></table>
 <p><b>Free keys:</b> G, K, M, N, O, R, U, V, X, Y, Z, the number pad and F2–F12. Mods only get key presses while you're playing, not while a menu, the phone or the laptop is open.</p></section>
-
 <section id="mg-lists"><h3>7. Sounds, vehicles, gun options and app options</h3>
 <h4>Sounds for api.sound()</h4><p><code>'coin'</code> <code>'success'</code> <code>'star'</code> <code>'click'</code> <code>'hover'</code> <code>'msg'</code> <code>'error'</code> <code>'door'</code> <code>'pickup'</code> <code>'jump'</code> <code>'land'</code> <code>'punch'</code> <code>'hurt'</code> <code>'shot'</code> <code>'laser'</code> <code>'copshot'</code> <code>'empty'</code> <code>'boom'</code> <code>'crash'</code> <code>'honk'</code> <code>'whoosh'</code> <code>'busted'</code></p>
 <h4>Vehicles for api.spawnCar()</h4><p><code>'car'</code> car · <code>'cruiser'</code> cruiser · <code>'sport'</code> sports car · <code>'truck'</code> pickup truck · <code>'super'</code> Coral Supercar · <code>'moto'</code> motorbike · <code>'bike'</code> bicycle · <code>'boat'</code> speedboat and <code>'jetski'</code> jet ski (these two appear at the nearest dock)</p>
@@ -728,172 +686,253 @@ void everySecond() {
 <p>The game points the longest side of your gun model forward. Each new gun gets the next number key (usually 8, then 9).</p>
 <h4>App options for api.addApp()</h4>
 <table><tr><td><code>name</code></td><td>App name</td></tr><tr><td><code>icon</code></td><td>One or two characters on the icon, like '★'</td></tr><tr><td><code>color</code></td><td>Icon colour, like '#ff006e'</td></tr><tr><td><code>description</code></td><td>Text in the App Store</td></tr><tr><td><code>size</code></td><td>Fake MB size, which only changes the download bar</td></tr><tr><td><code>open(el)</code></td><td>Put HTML into <code>el.innerHTML</code>, then give buttons <code>onclick</code> code. Use <code>class="xbtn wide"</code> for game-style buttons</td></tr></table></section>
-
 <section id="mg-blender"><h3>8. Making models (Blender, STL)</h3>
 <h4>STL files</h4>
 <p>You can use <code>.stl</code> files straight away, like ones you design for 3D printing in Tinkercad, Fusion 360, Blender or a slicer. Add them with your code file, just like .glb models. The game treats STL numbers as <b>millimetres</b>, the same as 3D printers, and stands the model on the ground with Z as up. STL files have no colours, so choose one with <code>color</code>:</p>
-<pre>api.place('rocket', { x: 3440, y: 3300, color: '#ff6b4a', scale: 50, solid: true });</pre>
-<p>A model printed 10 cm tall shows up 10 cm tall in the game, so use <code>scale</code> to make small prints big. <code>scale: 50</code> turns 10 cm into 5 m. For several colours or textures, use .glb instead.</p>
+<pre>place("rocket", 3440, 3300, 50, "#ff6b4a");</pre>
+<p>A model printed 10 cm tall shows up 10 cm tall in the game, so use the scale to make small prints big. A scale of <code>50</code> turns 10 cm into 5 m. For several colours or textures, use .glb instead.</p>
 <h4>Blender (.glb)</h4>
 <p>Build at real size: 1 Blender metre is 1 metre in the game. A person is about 1.8 m, and a car about 4.5 m.</p>
 <ol><li>Build your model and give each part a material with a <b>Base Color</b>. Image textures also work.</li>
 <li>Put the <b>origin</b> at the bottom centre, because that point goes on the ground. Move the 3D cursor there, then choose <b>Object → Set Origin → Origin to 3D Cursor</b>.</li>
 <li>Select everything and press <b>Ctrl + A → All Transforms</b>.</li>
 <li>Choose <b>File → Export → glTF 2.0</b> and set <b>Format</b> to <b>glTF Binary (.glb)</b>. Leave <b>+Y Up</b> ticked.</li>
-<li>Save it next to your .js file. The file name is the model name, so <code>statue.glb</code> is <code>'statue'</code>.</li>
-<li>In <b>Add mod files…</b>, pick the .js and all the .glb files together (hold Ctrl and click each one).</li></ol>
-<ul><li>Keep each model under about 20,000 triangles. The <b>Decimate</b> modifier lowers the count.</li><li>Colours come out flat and matte. Shiny metal and glass settings don't carry over.</li><li>Animations inside a .glb don't play yet. Move or spin models from your code with <code>api.onUpdate</code>.</li><li>If a model faces the wrong way, turn it with <code>rot</code>: <code>Math.PI</code> turns it round, and <code>Math.PI / 2</code> turns it a quarter.</li></ul></section>
-
+<li>Save it next to your .cpp file. The file name is the model name, so <code>statue.glb</code> is <code>"statue"</code>.</li>
+<li>In <b>Add mod files…</b>, pick the .cpp and all the .glb files together (hold Ctrl and click each one).</li></ol>
+<ul><li>Keep each model under about 20,000 triangles. The <b>Decimate</b> modifier lowers the count.</li><li>Colours come out flat and matte. Shiny metal and glass settings don't carry over.</li><li>Animations inside a .glb don't play yet. Move or spin models from your code in <code>onUpdate</code>.</li><li>If a model faces the wrong way, turn it with <code>statue.rotation.y = M_PI;</code> (round) or <code>M_PI / 2</code> (a quarter).</li></ul></section>
 <section id="mg-ex"><h3>9. Examples</h3>
-<p>Each one is a complete mod. Use <b>Copy</b>, paste it into a new .js file, add it, then press Continue or New game on the Play page. Examples 1–4 need no Blender models.</p>
+<p>Each one is a complete C++ mod. Use <b>Copy</b>, paste it into a new .cpp file, add it, then press Continue or New game on the Play page. Examples 1–5 need no models.</p>
 <h4>1. Day and night switch (N)</h4>
 <pre>// name: Day Night Switch
 // description: Press N to flip between day and night
 
-api.onKey('KeyN', () =&gt; {
-  if (api.time &gt; 6 &amp;&amp; api.time &lt; 19) {
-    api.time = 22;
-    api.toast('Night time');
-  } else {
-    api.time = 9;
-    api.toast('Good morning');
-  }
-});</pre>
+#include &lt;string&gt;
+using namespace std;
+
+void onKey(string key) {
+    if (key != "KeyN") return;
+    if (getTime() &gt; 6 &amp;&amp; getTime() &lt; 19) {
+        setTime(22);
+        toast("Night time");
+    } else {
+        setTime(9);
+        toast("Good morning");
+    }
+}</pre>
 <h4>2. Car spawner (V) and slow healing</h4>
 <pre>// name: Garage Helper
 // description: V spawns a supercar, and you heal 5 every 10 seconds
 
-api.onKey('KeyV', () =&gt; {
-  api.spawnCar('super');
-  api.sound('honk');
-  api.toast('Your supercar is on the nearest road');
-});
+#include &lt;string&gt;
+using namespace std;
 
-api.every(10, () =&gt; {
-  if (api.player.health &lt; 100) api.heal(5);
-});</pre>
+void onStart() {
+    every(10, []() {
+        if (health() &lt; 100) heal(5);
+    });
+}
+
+void onKey(string key) {
+    if (key == "KeyV") {
+        spawnCar("super");
+        sound("honk");
+        toast("Your supercar is on the nearest road");
+    }
+}</pre>
 <h4>3. A new gun without a model (Z)</h4>
 <pre>// name: Freeze Ray
 // description: A blue laser sold at gun stores. Z gives you one
 
-const ray = api.addGun({
-  id: 'freeze', name: 'Freeze Ray',
-  damage: 4, fireDelay: 0.35, range: 900, ammo: 25,
-  laser: true, color: '#9bf6ff', length: 12,
-  price: 400, description: 'Ice-cold beam'
-});
+#include &lt;string&gt;
+using namespace std;
 
-api.onKey('KeyZ', () =&gt; api.giveGun(ray, 25));</pre>
-<h4>4. Coin hunt with shapes made in code</h4>
-<pre>// name: Coin Hunt
-// description: Walk through spinning gold rings for $50 each
+string ray = addGun("Freeze Ray", 4, true, "#9bf6ff", 400);
 
-const ring = new THREE.Mesh(
-  new THREE.TorusGeometry(18, 4, 12, 32),
-  new THREE.MeshBasicMaterial({ color: '#ffd23f' })
-);
-let spot = api.near(300);
-api.add(ring, { x: spot.x, y: spot.y, z: 30 });
+void onKey(string key) {
+    if (key == "KeyZ") giveGun(ray, 25);
+}</pre>
+<p>For more settings, use <code>api.addGun</code> with options: <code>api.addGun({name: "Freeze Ray", damage: 4, fireDelay: 0.35, range: 900, ammo: 25, laser: true, color: "#9bf6ff", price: 400});</code></p>
+<h4>4. Treasure hunt in the parks</h4>
+<pre>// name: Treasure Hunt
+// description: Find the treasure in a random park for $200
 
-function moveRing() {
-  const parks = api.parks();
-  spot = parks[Math.floor(Math.random() * parks.length)];
-  ring.position.set(spot.x, 30, spot.y);   // three.js order: x, height, y
-  api.toast('A new gold ring appeared in a park!');
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+auto parks = api.parks();
+auto spot = parks[0];
+int found = 0;
+
+void hideTreasure() {
+    spot = parks[rand() % parks.size()];
+    int dx = (int)(spot.x - playerX());
+    int dy = (int)(spot.y - playerY());
+    cout &lt;&lt; "Treasure hidden " &lt;&lt; (int)(hypot(dx, dy) / 20) &lt;&lt; " m away!" &lt;&lt; endl;
 }
 
-api.onUpdate(dt =&gt; {
-  ring.rotation.y += dt * 2;
-  const p = api.player;
-  if (Math.hypot(p.x - spot.x, p.y - spot.y) &lt; 30) {
-    api.giveMoney(50);
-    api.sound('coin');
-    moveRing();
-  }
-});</pre>
-<p>In three.js, positions are written <b>x, height, y</b>, so the height goes in the middle.</p>
+void onStart() {
+    hideTreasure();
+}
+
+void everySecond() {
+    if (hypot(playerX() - spot.x, playerY() - spot.y) &lt; 60) {
+        found++;
+        giveMoney(200);
+        sound("coin");
+        cout &lt;&lt; "Found it! Treasures: " &lt;&lt; found &lt;&lt; endl;
+        hideTreasure();
+    }
+}</pre>
+<p>Distances in the game are in units: 20 units is about 1 metre (section 4).</p>
 <h4>5. Your own phone app</h4>
 <pre>// name: Clicker
 // description: A tiny clicker game for your phone
 
-let clicks = 0;
-api.addApp({
-  name: 'Clicker', icon: 'C+', color: '#3a86ff',
-  description: 'Tap for points. Every 50 taps pays $10',
-  open(el) {
-    el.innerHTML = '&lt;div class="xbig" id="n"&gt;' + clicks + '&lt;/div&gt;' +
-                   '&lt;button class="xbtn wide" id="tap"&gt;Tap!&lt;/button&gt;';
-    el.querySelector('#tap').onclick = () =&gt; {
-      clicks++;
-      el.querySelector('#n').textContent = clicks;
-      if (clicks % 50 === 0) { api.giveMoney(10); api.toast('+$10'); }
-    };
-  }
-});</pre>
-<h4>6. A Blender model that spins (needs statue.glb)</h4>
+#include &lt;string&gt;
+using namespace std;
+
+int clicks = 0;
+
+void onStart() {
+    api.addApp({name: "Clicker", icon: "C+", color: "#3a86ff",
+        description: "Tap for points. Every 50 taps pays $10",
+        open: [](auto el) {
+            el.innerHTML = "&lt;div class='xbig' id='n'&gt;" + to_string(clicks) + "&lt;/div&gt;"
+                         + "&lt;button class='xbtn wide' id='tap'&gt;Tap!&lt;/button&gt;";
+            el.querySelector("#tap").onclick = [el]() {
+                clicks++;
+                el.querySelector("#n").textContent = clicks;
+                if (clicks % 50 == 0) { giveMoney(10); toast("+$10"); }
+            };
+        }});
+}</pre>
+<h4>6. A model that spins (needs statue.glb or statue.stl)</h4>
 <pre>// name: Spinning Statue
-// description: A slowly turning statue in the park nearest the centre
+// description: A slowly turning statue in a park
 
-const parks = api.parks().sort((a, b) =&gt;
-  Math.hypot(a.x - 3440, a.y - 3440) - Math.hypot(b.x - 3440, b.y - 3440));
-const statue = api.place('statue', { x: parks[0].x, y: parks[0].y, scale: 2, solid: true });
+auto parks = api.parks();
+auto statue = place("statue", parks[0].x, parks[0].y, 2, "#c0c0c0");
 
-api.onUpdate(dt =&gt; { statue.rotation.y += dt * 0.5; });</pre>
+void onUpdate(double dt) {
+    statue.rotation.y += dt * 0.5;
+}</pre>
 <h4>7. Police radar with pictures, panels and held items</h4>
-<p>This mod is already in your <code>Coral Run/Mods/Police Radar</code> folder, so it loads by itself.</p>
+<p>A JavaScript version of this mod is already in your <code>Coral Run/Mods/Police Radar</code> folder. This is the same mod in C++.</p>
 <pre>// name: Police Radar
 // description: A picture warns you when police are close. R opens a radar panel
 
-let warned = false;
-api.every(0.5, () =&gt; {
-  const cops = api.police;
-  if (cops.nearest !== null &amp;&amp; cops.nearest &lt; 40 &amp;&amp; cops.chasing) {
-    if (!warned) {
-      api.showImage('Police Nearby', { y: 20, width: 34, seconds: 3, id: 'radar' });
-      api.sound('msg');
-      warned = true;
+#include &lt;string&gt;
+using namespace std;
+
+bool warned = false;
+
+void onStart() {
+    every(0.5, []() {
+        auto cops = api.police;
+        if (cops.nearest != nullptr &amp;&amp; cops.nearest &lt; 40 &amp;&amp; cops.chasing) {
+            if (!warned) {
+                api.showImage("Police Nearby", {y: 20, width: 34, seconds: 3, id: "radar"});
+                sound("msg");
+                warned = true;
+            }
+        } else {
+            warned = false;
+        }
+    });
+}
+
+void onKey(string key) {
+    if (key == "KeyR") {
+        auto c = api.police;
+        string text = c.nearest == nullptr ? "No police near you."
+                    : "Nearest cop: " + to_string(c.nearest) + " m away.";
+        api.showPanel({title: "Police Radar", image: c.chasing ? "Wanted" : "Welcome", text: text,
+            buttons: [{image: "OK"},
+                      {image: "Shop", onClick: []() { toast("Nearest store: " + api.nearestShop().name); }}]});
     }
-  } else {
-    warned = false;
-  }
-});
-
-api.onKey('KeyR', () =&gt; {
-  const c = api.police;
-  api.showPanel({
-    title: 'Police Radar',
-    image: c.chasing ? 'Wanted' : 'Welcome',
-    text: c.nearest === null ? 'No police near you.' : 'Nearest cop: ' + c.nearest + ' m away.',
-    buttons: [
-      { image: 'OK' },
-      { image: 'Shop', onClick: () =&gt; api.toast('Nearest store: ' + api.nearestShop().name) }
-    ]
-  });
-});
-
-api.onKey('Numpad1', () =&gt; api.hold('Coffee Cup'));
-api.onKey('Numpad2', () =&gt; api.hold('Umbrella'));
-api.onKey('Numpad0', () =&gt; api.drop());</pre>
+    if (key == "Numpad1") api.hold("Coffee Cup");
+    if (key == "Numpad2") api.hold("Umbrella");
+    if (key == "Numpad0") api.drop();
+}</pre>
 <h4>8. Party Pack</h4>
-<p>The download includes <b>Party Pack.coralmod</b>. It adds a giant rubber duck in a park downtown, a Bubble Blaster that uses a Blender model (press X), and a Party app. Add it, and after restarting, press <b>Export to share</b> on it to save a copy you can open and read.</p></section>
-
+<p>The download includes <b>Party Pack.coralmod</b>. It adds a giant rubber duck in a park downtown, a Bubble Blaster that uses a Blender model (press X), and a Party app. It's written in JavaScript, which is close to C++, so it's a good one to open and read: add it, then press <b>Export to share</b> on it to save a copy.</p></section>
 <section id="mg-fix"><h3>10. Fixing errors, sharing and staying safe</h3>
 <p>If a mod breaks while the game starts, its error shows in red under its name in the Mods tab. If it breaks while you play, a message says the mod crashed. The rest of the game keeps working either way.</p>
 <table><tr><th>Message</th><th>Usually means</th><th>Fix</th></tr>
-<tr><td><code>Unexpected token</code> / <code>missing )</code></td><td>A bracket or quote is missing</td><td>Check every ( { [ and quote has a partner</td></tr>
+<tr><td><code>Unexpected token</code> / <code>missing )</code></td><td>A bracket, quote or <code>;</code> is missing</td><td>Check every ( { [ and quote has a partner, and lines end in <code>;</code></td></tr>
 <tr><td><code>api.x is not a function</code></td><td>Spelling or capital letters</td><td>Compare with section 5</td></tr>
-<tr><td><code>No model called "x"</code></td><td>The .glb wasn't added, or its name is different</td><td>Pick the .js and every .glb together</td></tr>
-<tr><td><code>x is not defined</code></td><td>A name is used before it's made</td><td>Make it first with const or let</td></tr>
+<tr><td><code>No model called "x"</code></td><td>The .glb wasn't added, or its name is different</td><td>Pick the .cpp and every .glb together</td></tr>
+<tr><td><code>x is not defined</code></td><td>A name is used before it's made</td><td>Declare it first, like <code>int score = 0;</code>, above where you use it</td></tr>
 <tr><td>Nothing happens</td><td>The mod is off, or you didn't restart</td><td>Tick <b>On</b>, then press Continue or New game</td></tr></table>
-<p>Put <code>api.log('got here')</code> in your code to check what runs, then read the messages in the Mods tab. To switch a mod off, untick <b>On</b> and restart. To delete it, press <b>Remove</b> and restart.</p>
+<p>Put <code>log("got here");</code> in your code to check what runs, then read the messages in the Mods tab. To switch a mod off, untick <b>On</b> and restart. To delete it, press <b>Remove</b> and restart.</p>
 <h4>Turning several files into one .coralmod</h4>
-<p>A mod is often a .js file plus one or more .glb models. Coral Run joins them into one <code>.coralmod</code> file for you, with no other program needed. There are two ways:</p>
-<ol><li><b>Pack without installing:</b> click <b>Pack files into one .coralmod…</b>. In the window that opens, select your .js or .py file and every .glb or .stl file together (hold <b>Ctrl</b> and click each one, or drag a box around them), then click <b>Open</b>. The game saves one .coralmod file, usually in your Downloads folder.</li>
+<p>A mod is often a .cpp file plus one or more .glb models. Coral Run joins them into one <code>.coralmod</code> file for you, with no other program needed. There are two ways:</p>
+<ol><li><b>Pack without installing:</b> click <b>Pack files into one .coralmod…</b>. In the window that opens, select your .cpp file and every .glb or .stl file together (hold <b>Ctrl</b> and click each one, or drag a box around them), then click <b>Open</b>. The game saves one .coralmod file, usually in your Downloads folder.</li>
 <li><b>Install, then export:</b> click <b>Add mod files…</b> and select the same files together. The mod is installed. Then press <b>Export to share</b> next to it to save the .coralmod file.</li></ol>
-<p>Both ways give the same file. Only one code file (.js or .py) goes into each mod, so put all your code in one file. You can add as many .glb and .stl models as you like.</p>
+<p>Both ways give the same file. Only one code file (.cpp, .js or .py) goes into each mod, so put all your code in one file. You can add as many .glb and .stl models as you like.</p>
 <h4>Sharing</h4><ol><li>Make the .coralmod file in one of the two ways above.</li><li>Send it to a friend.</li><li>They click <b>Add mod files…</b>, pick it, and press Play.</li></ol>
-<p>The Coral Community section will list mods other players post, but it isn't online yet. Until then, share .coralmod files directly.</p>
+<p>To share with everyone, post it to the Coral Community: press <b>Post</b> in the Mods tab, or use <b>Upload</b> on alanz-cyber.github.io.</p>
 <h4>Staying safe</h4><ul><li>A mod is real code and can do anything the game can. Only add mods from people you trust.</li><li>Read a mod's code before adding it. Don't use one with long lines of jumbled letters you can't read.</li><li>Never put passwords or personal details in a mod.</li><li>If the game breaks after adding a mod, untick it here and restart.</li></ul></section>
+<section id="mg-blocks"><h3>Coral Blocks: make a mod with no typing</h3>
+<p>Coral Blocks lets you build mods by dragging blocks together, like a puzzle. Click <b>Make a mod with blocks</b> in the Mods tab.</p>
+<ol><li>Drag an orange <b>Events</b> block onto the grid, such as "when key G is pressed". Events decide <i>when</i> things happen.</li>
+<li>Snap blue <b>Actions</b> blocks inside it, such as "give $100" or "show message". They decide <i>what</i> happens.</li>
+<li>Use <b>Me</b> (your money, health, position), <b>World</b> (time of day, placing models), <b>Logic</b> ("if"), <b>Loops</b>, <b>Maths</b>, <b>Text</b> and <b>Variables</b> for smarter mods.</li>
+<li>Type a name at the top and click <b>Save mod</b>. Your mod saves itself as you work, and it's applied when you press Continue or New game on the Play page.</li></ol>
+<table><tr><th>Category</th><th>Blocks</th></tr>
+<tr><td>Events</td><td>when the game starts · when key … is pressed · every … seconds · every frame</td></tr>
+<tr><td>Actions</td><td>show message · give $ · heal · play sound · spawn a vehicle · give gun · make a new gun · write to mod log</td></tr>
+<tr><td>World</td><td>set time of day · time of day · place model in front of me</td></tr>
+<tr><td>Me</td><td>my money / health / wanted stars / x / y · I am in a car</td></tr></table>
+<p>To use your own models, click <b>Add models (.glb / .stl)</b> in the editor, then use the "place model" block with the file name. <b>Show code</b> shows the JavaScript your blocks make, which is a good way to start learning to type mods. To change a block mod later, press <b>Edit blocks</b> next to it in the Mods tab. The block editor needs the internet the first time you open it.</p></section>
+<section id="mg-py"><h3>Python mods</h3>
+<p>Save your code as a <code>.py</code> file instead of <code>.js</code>. Python mods use the same <code>api</code> commands, written the Python way. Use <code>#</code> for the name lines at the top.</p>
+<pre># name: Python Money
+# author: Alan
+# description: G gives money, and a red block appears in front of you
+
+def press():
+    api.giveMoney(100)
+    api.sound("coin")
+    api.toast("+$100 from Python!")
+
+api.onKey("KeyG", press)
+
+spot = api.near(200)
+api.place("cube", {"x": spot.x, "y": spot.y, "color": "#ff6b4a", "solid": True})
+
+def tick(dt):
+    if api.player.health &lt; 30:
+        api.heal(1)
+
+api.onUpdate(tick)</pre>
+<table><tr><th>JavaScript</th><th>Python</th></tr>
+<tr><td><code>api.onKey('KeyG', () =&gt; { ... });</code></td><td>Write <code>def press():</code> with the code indented under it, then <code>api.onKey("KeyG", press)</code></td></tr>
+<tr><td><code>{ x: 10, solid: true }</code></td><td><code>{"x": 10, "solid": True}</code> (keys in quotes, and <code>True</code> / <code>False</code> with capitals)</td></tr>
+<tr><td><code>// comment</code></td><td><code># comment</code></td></tr>
+<tr><td><code>if (a &amp;&amp; b) { }</code></td><td><code>if a and b:</code> with the code indented under it</td></tr>
+<tr><td><code>api.time = 22;</code></td><td><code>api.time = 22</code></td></tr></table>
+<p>The game runs Python with Brython, which supports normal Python 3 (functions, lists, dictionaries, loops, classes and <code>import random</code> or <code>math</code>). Packages from pip, like numpy, don't work. Python mods take a moment longer to load than JavaScript ones. Indentation matters in Python, so use 4 spaces and keep them the same everywhere.</p></section>
+<section id="mg-js"><h3>JavaScript mods</h3>
+<p>You can also write mods in <b>JavaScript</b> (<code>.js</code> files). JavaScript looks a lot like C++, and every command in section 5 works the same way. The differences:</p>
+<table><tr><th>C++</th><th>JavaScript</th></tr>
+<tr><td><code>int score = 0;</code></td><td><code>let score = 0;</code></td></tr>
+<tr><td><code>const int PRICE = 50;</code></td><td><code>const price = 50;</code></td></tr>
+<tr><td><code>void onKey(string key) { ... }</code></td><td><code>api.onAnyKey(key =&gt; { ... });</code></td></tr>
+<tr><td><code>onKeyPress("KeyG", []() { ... });</code></td><td><code>api.onKey('KeyG', () =&gt; { ... });</code></td></tr>
+<tr><td><code>void onUpdate(double dt) { ... }</code></td><td><code>api.onUpdate(dt =&gt; { ... });</code></td></tr>
+<tr><td><code>giveMoney(100);</code></td><td><code>api.giveMoney(100);</code></td></tr>
+<tr><td><code>cout &lt;&lt; "Hi" &lt;&lt; endl;</code></td><td><code>api.toast('Hi');</code></td></tr>
+<tr><td><code>vector&lt;int&gt; v; v.push_back(3);</code></td><td><code>const v = []; v.push(3);</code></td></tr>
+<tr><td><code>rand() % 10</code></td><td><code>Math.floor(Math.random() * 10)</code></td></tr></table>
+<pre>// name: Money Key (JavaScript)
+api.onKey('KeyG', () =&gt; {
+  api.giveMoney(100);
+  api.sound('coin');
+  api.toast('+$100!');
+});</pre>
+<p>JavaScript can also build 3D shapes in code with <code>THREE</code>, like <code>new THREE.Mesh(new THREE.TorusGeometry(18, 4, 12, 32), new THREE.MeshBasicMaterial({ color: '#ffd23f' }))</code>, then <code>api.add(mesh, { x, y, z })</code>.</p></section>
     </div></div>
       </div>
       <div class="page" id="pg-settings" hidden>
@@ -2878,6 +2917,8 @@ function cppToJs(src){const keep=[];let o='',i=0;
     return `class ${name} { constructor() { ${f.join(' ')} } }`+m.replace(/[^\n]/g,'')});
   // range-for
   o=o.replace(/for\s*\(\s*(?:const\s+)?[\w:<>,\s]+?[&*]?\s*(\w+)\s*:\s*([^)]+)\)/g,'for (let $1 of $2)');
+  // lambdas: [](int x) { ... }  →  (x) => { ... }
+  o=o.replace(/\[[^\[\]\n]*\]\s*\(([^()]*)\)\s*(?:mutable\s*)?(?:->\s*[\w:<>]+\s*)?\{/g,(m,ps)=>'('+(ps.trim()===''||ps.trim()==='void'?'':ps.split(',').map(q=>{const r=q.trim().match(/(\w+)\s*$/);return r?r[1]:q}).join(', '))+') => {');
   // functions
   o=o.replace(new RegExp('\\b((?:'+TY+')|\\w+(?:<[^(){};]*>)?)\\s*[&*]?\\s+(\\w+)\\s*\\(([^()]*)\\)\\s*(?:const\\s*)?\\{','g'),(m,ty,name,params)=>{if(KW.has(ty)||KW.has(name)||ty==='let')return m;
     const ps=params.trim()===''||params.trim()==='void'?'':params.split(',').map(p=>{const r=p.trim().match(/(\w+)\s*(?:\[\s*\])?\s*(=\s*.+)?$/);return r?r[1]+(r[2]?' '+r[2]:''):p}).join(', ');return `function ${name}(${ps}) {`});
