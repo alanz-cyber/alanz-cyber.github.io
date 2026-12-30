@@ -15,9 +15,110 @@ h1,h2{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.0
 button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Mod Community ===== */
+.coral{font:22px "Lilita One",sans-serif;color:#ffd23f;background:rgba(0,0,0,.35);border:2px solid rgba(255,210,63,.45);border-radius:999px;padding:4px 14px;margin-right:8px;white-space:nowrap}
+#pg-comm{max-width:1280px}
+.cmhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 14px}
+.cmhead h2{font:40px "Lilita One",sans-serif;margin:0;color:var(--sand);text-shadow:0 4px 0 rgba(0,0,0,.35)}
+.cmhead .sp{flex:1}
+.cmwal{font:28px "Lilita One",sans-serif;color:#ffd23f;background:var(--deep);border:3px solid #ffd23f;border-radius:16px;padding:6px 16px}
+.cmsearch .mega{flex:0 0 auto;width:auto}.cmsearch{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.cmsearch input{flex:1 1 300px;width:auto!important;min-width:200px;font-size:18px;padding:12px 16px;border-radius:14px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:var(--ink)}
+.cmsearch select{flex:0 0 auto;width:auto!important;font-size:16px;padding:11px;border-radius:12px;background:var(--deep);color:var(--ink);border:2px solid rgba(255,255,255,.2)}
+.cmkinds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.cmkinds button{font-weight:900;font-size:16px;padding:9px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:var(--ink);min-height:42px}
+.cmkinds button.on{background:var(--coral);border-color:var(--coral)}
+.cmslider{position:relative;height:330px;border-radius:24px;overflow:hidden;margin-bottom:18px;border:2px solid rgba(255,255,255,.15);background:#06232a}
+.cmslide{position:absolute;inset:0;transition:transform .55s cubic-bezier(.6,.05,.3,1);cursor:pointer}
+.cmslide>img,.cmslide>.cmph{width:100%;height:100%;object-fit:cover}
+.cmslide .cmsl{position:absolute;left:0;right:0;bottom:0;padding:60px 28px 22px;background:linear-gradient(transparent,rgba(3,18,22,.92));display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:end}
+.cmsl small{grid-column:1;opacity:.85;font-weight:800}.cmsl h2{grid-column:1;font:40px "Lilita One",sans-serif;margin:0}.cmsl p{grid-column:1;margin:0;opacity:.85}
+.cmsl .cmp{grid-column:2;grid-row:1/4;font-size:48px}
+.cmarrow{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:26px;z-index:2}
+.cmarrow.l{left:12px}.cmarrow.r{right:12px}
+.cmdots{position:absolute;top:14px;right:18px;display:flex;gap:7px;z-index:2}.cmdots .cmdot{display:block;width:12px!important;height:12px!important;padding:0!important;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;flex:0 0 12px}.cmdots .cmdot.on{background:#fff}
+.cmcount{opacity:.7;font-weight:800;margin:0 0 8px}
+.cmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.cmcard{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:20px;overflow:hidden;border:2px solid rgba(255,255,255,.14);background:rgba(6,35,42,.85);color:var(--ink);transition:transform .15s,border-color .15s;cursor:pointer}
+.cmcard:hover{transform:translateY(-4px);border-color:var(--sand)}
+.cmimg{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0a141b}.cmimg img,.cmimg .cmph{width:100%;height:100%;object-fit:cover}
+.cmimg em{position:absolute;left:10px;top:10px;font-style:normal;font-weight:900;font-size:12px;padding:4px 9px;border-radius:999px;color:#fff}
+.cmimg u{position:absolute;right:10px;top:10px;text-decoration:none;font-weight:900;font-size:12px;padding:4px 9px;border-radius:999px;background:#2a9d8f;color:#fff}
+.cmtx{padding:12px 14px 14px;display:grid;gap:2px}.cmtx b{font-size:18px}.cmtx small{opacity:.7}
+.cmp{font:34px "Lilita One",sans-serif;color:#ffd23f;line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.35);margin-top:4px}.cmp.free{color:#7dff8a}
+.cmph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--k) 75%,#fff),var(--k) 45%,#06232a);color:#fff;text-align:center;padding:10px}
+.cmph i{font-style:normal;font-size:54px}.cmph b{font:22px "Lilita One",sans-serif}
+.cmbox h2{font:34px "Lilita One",sans-serif;margin:0 0 6px;color:var(--sand)}
+.cmov{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.cmov[hidden]{display:none}
+.cmbox{position:relative;width:min(980px,96vw);max-height:92vh;overflow:auto;padding:22px;color:var(--ink);text-align:left}
+.cmx{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:20px;z-index:2}
+.cmd{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}.cmdpic{border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#0a141b}.cmdpic img,.cmdpic .cmph{width:100%;height:100%;object-fit:cover}
+.cmdinfo h2{font:38px "Lilita One",sans-serif;margin:4px 0}.cmdinfo small{font-weight:900}.cmdinfo .by{opacity:.8;margin:0 0 8px}.cmdinfo .desc{white-space:pre-wrap;line-height:1.5}
+.cmdprice{font:64px "Lilita One",sans-serif;color:#ffd23f;line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.4);margin:6px 0 10px}
+.cmdbtns{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.cmd{grid-template-columns:1fr}.cmslider{height:240px}.cmsl h2{font-size:28px}}
+.cpk{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.cpk button{font-weight:900;padding:9px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:var(--ink)}.cpk button.on{background:var(--coral);border-color:var(--coral)}
+.cpgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cpbox label,.mnbox label{display:grid;gap:5px;margin-bottom:10px;font-weight:800}
+.cpbox input,.cpbox textarea,.cpbox select,.mnbox input[type=text],.mnbox #mnName{font:16px inherit;padding:10px 12px;border-radius:12px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:var(--ink)}
+.cppic{aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px dashed rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;opacity:.9;margin-bottom:10px}.cppic img{width:100%;height:100%;object-fit:cover}
+.row2{display:flex;gap:10px;flex-wrap:wrap}.mega.sm{font-size:17px;padding:10px 14px;min-height:46px}.lbl{font-weight:800;margin:0 0 6px}
+@media(max-width:760px){.cpgrid{grid-template-columns:1fr}}
+.mnbox{width:min(560px,96vw)}.mnopt{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;padding:12px;border:2px solid rgba(255,255,255,.15);border-radius:14px;cursor:pointer}
+.mnopt input{grid-row:1/3}.mnopt span{opacity:.75;font-weight:600}
+#mnList .mrow{margin-top:8px}
+/* ===== Map Maker ===== */
+.mapediting .hud,.mapediting #hotbar,.mapediting #mini,.mapediting #weapon,.mapediting #cross,.mapediting #lookTip,.mapediting #toast{display:none!important}
+#mapEd{position:fixed;inset:0;z-index:60;pointer-events:none}#mapEd[hidden]{display:none}
+#mapEd .glass{pointer-events:auto}
+.edtop{position:absolute;left:12px;right:12px;top:12px;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;align-items:center;padding:10px 14px;border-radius:16px}
+.edlogo{font:22px "Lilita One",sans-serif;color:var(--sand)}
+.edtop input,.edtop select{font:15px inherit;padding:7px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:var(--ink)}#edName{width:170px}#edMoney{width:80px}.edtop label{white-space:nowrap}.edtop button{white-space:nowrap}
+.edtop label{display:flex;gap:6px;align-items:center;font-weight:800}
+.edtop button{font-weight:900;padding:8px 13px;border-radius:10px;border:0;background:var(--coral);color:#fff;min-height:38px}.edtop button#edExit,.edtop button#edExport{background:var(--deep);border:2px solid var(--sand)}
+#edStat{opacity:.75;font-weight:700;margin-right:auto}
+.edside{position:absolute;left:12px;top:86px;bottom:12px;width:250px;padding:12px;border-radius:16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.edtools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.edtools button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:2px solid rgba(255,255,255,.14);background:rgba(0,0,0,.3);color:var(--ink);font-weight:800;font-size:12px}
+.edtools button i{font-style:normal;font-size:24px}.edtools button.on{background:var(--coral);border-color:#fff}
+.edopts{display:grid;gap:8px}.edopts label{display:grid;gap:3px;font-weight:800;font-size:13px}.edopts input,.edopts select{font:14px inherit;padding:6px 8px;border-radius:9px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:var(--ink)}
+.edopts input[type=color]{height:36px;padding:2px}.edhelp{font-size:12px;opacity:.8;line-height:1.5;margin:auto 0 0}
+.play-maps{display:grid;gap:5px;margin:6px 0 10px;font-weight:800}.play-maps select{font-size:16px;padding:9px;border-radius:12px;background:var(--deep);color:var(--ink);border:2px solid rgba(255,255,255,.25)}
 </style>
 </head>
 <body>
+<!-- ================= Mod Community: detail, post, and the Map Maker ================= -->
+<div id="cmDetail" class="cmov" hidden><div class="cmbox glass"><button class="cmx" id="cmdClose" aria-label="Close">✕</button><div id="cmdBody" class="cmd"></div></div></div>
+<div id="cmPost" class="cmov" hidden><div class="cmbox glass cpbox"><button class="cmx" id="cpClose" aria-label="Close">✕</button>
+  <h2>Post to the Mod Community</h2>
+  <div class="cpk" id="cpKinds"><button data-kind="mod">🧩 Mod</button><button data-kind="map">🗺️ Map</button><button data-kind="skin">🧍 Skin</button><button data-kind="texture">🎨 Texture pack</button><button data-kind="other">📦 Other</button></div>
+  <div class="cpgrid"><div>
+    <div id="cpSrcBox"></div>
+    <label>Name<input id="cpName" maxlength="40"></label>
+    <label>Description<textarea id="cpDesc" maxlength="600" rows="4" placeholder="What does it do? How do people use it?"></textarea></label>
+    <label>Price in Coral Money (0 = free)<input id="cpPrice" type="number" min="0" max="1000000" step="10" value="0"></label>
+  </div><div>
+    <p class="lbl">Cover picture</p><div class="cppic" id="cpPic"><span>No picture yet</span></div>
+    <div class="row2"><label class="mega alt mfile sm">Upload a picture<input type="file" id="cpPicFile" accept="image/*" hidden></label><button class="mega alt sm" id="cpShot">Use the game screen</button></div>
+  </div></div>
+  <div class="row2"><button class="mega" id="cpSave">Save the post file</button><button class="mega alt" id="cpUp" hidden>Upload to the Mod Community</button></div>
+  <p class="note" id="cpMsg"></p></div></div>
+<div id="mapNewOv" class="cmov" hidden><div class="cmbox glass mnbox"><button class="cmx" id="mnClose" aria-label="Close">✕</button>
+  <h2>Create a map</h2><label>Map name<input id="mnName" maxlength="40" placeholder="My awesome map"></label>
+  <p class="lbl">Start from</p>
+  <label class="mnopt"><input type="radio" name="mnBase" value="coral" checked><b>🏙️ Coral Bay</b><span>The whole city, ready to build on</span></label>
+  <label class="mnopt"><input type="radio" name="mnBase" value="blank"><b>🌱 Blank world</b><span>Just grass and roads: build everything yourself</span></label>
+  <button class="mega" id="mnGo" style="width:100%">Start building</button>
+  <div id="mnList"></div></div></div>
+<div id="mapEd" hidden>
+  <div class="edtop glass"><b class="edlogo">🗺️ Map Maker</b><input id="edName" maxlength="40"><span id="edStat"></span>
+    <label>Time<select id="edTime"><option value="">Normal</option><option value="9">Morning</option><option value="13">Midday</option><option value="18.6">Sunset</option><option value="22">Night</option></select></label>
+    <label>Start money<input id="edMoney" type="number" min="0" max="1000000" step="50" placeholder="50"></label>
+    <button id="edSave">💾 Save</button><button id="edTest">▶ Play it</button><button id="edExport">⬇ Export</button><button id="edExit">✕ Exit</button></div>
+  <div class="edside glass"><div class="edtools" id="edTools"></div><div class="edopts" id="edOpts"></div>
+    <p class="edhelp"><b>Click</b> to place · <b>Right-click</b> to delete<br><b>W A S D</b> move · <b>Q / E</b> turn · <b>Wheel</b> zoom · <b>R</b> turn the thing</p></div>
+</div>
+
   <div class="ov" id="blkOv" hidden><div class="blkwrap">
     <div class="blkbar"><b>Coral Blocks</b><input id="blkName" maxlength="40" placeholder="Mod name"><label class="xbtn mfile">Add models (.glb / .stl)<input type="file" id="blkAdd" multiple accept=".glb,.stl" hidden></label><span id="blkModels" class="blkmd"></span>
       <button class="xbtn" id="blkCode">Show code</button><button class="xbtn" id="blkSave" style="background:#06d6a0">Save now</button><button class="xbtn" id="blkClose" style="background:#555">Close</button></div>
@@ -320,8 +421,8 @@ header p{margin:0;color:var(--sand);font-weight:700}
     </section>
     <section id="shell" class="shell" hidden><span class="ver" id="verTag"></span>
       <nav class="topbar"><div class="logo sm"><span>CORAL</span><span>RUN</span></div>
-        <div class="tabs"><button data-page="home">Home</button><button data-page="play">Play</button><button data-page="multi">Multiplayer</button><button data-page="help">How to play</button><button data-page="docs">Documentation</button><button data-page="mods">Mods</button><button data-page="settings">Settings</button></div>
-        <button class="me" id="meChip"><i id="meAv"></i><span id="meName"></span></button></nav>
+        <div class="tabs"><button data-page="home">Home</button><button data-page="play">Play</button><button data-page="multi">Multiplayer</button><button data-page="help">How to play</button><button data-page="docs">Documentation</button><button data-page="mods">Mods</button><button data-page="comm">Mod Community</button><button data-page="settings">Settings</button></div>
+        <span class="coral" id="coralChip" title="Coral Money: every new dollar you earn in the game is saved here. Spend it in the Mod Community.">🪙 0</span><button class="me" id="meChip"><i id="meAv"></i><span id="meName"></span></button></nav>
       <div class="page" id="pg-home">
         <div class="hero"><div><h2>Welcome back,<br><em id="hName"></em></h2><p>The city is waiting. Rob a store, steal a car, or hang out with friends online.</p>
           <div class="hbtns"><button class="mega" id="hPlay"><span id="hCont">Play now</span></button><button class="mega alt" id="hMulti">Multiplayer</button><button class="mega alt" id="quitBtn">Quit game</button></div></div>
@@ -331,7 +432,7 @@ header p{margin:0;color:var(--sand);font-weight:700}
       <div class="page" id="pg-play" hidden>
         <div class="cards">
           <div class="pcard glass"><h3>Continue</h3><p id="pContInfo"></p><p>Pick up right where you left off, with your cash, guns and cars.</p><button class="mega" id="pCont">Continue</button></div>
-          <div class="pcard glass"><h3>New game</h3><p>Start fresh with $50 in your pocket.</p><label class="chk"><input type="checkbox" id="pTut"> Show the tutorial</label><button class="mega alt" id="pNew">New game</button></div>
+          <div class="pcard glass"><h3>New game</h3><p>Start fresh with $50 in your pocket.</p><label class="chk"><input type="checkbox" id="pTut"> Show the tutorial</label><label class="play-maps">Map<select id="pMap"><option value="">Coral Bay (normal game)</option></select></label><button class="mega alt" id="pNew">New game</button><button class="mega alt sm" id="pMapMake" style="margin-top:8px">🗺️ Create a map</button></div>
         </div>
         <div class="glass panel pmods"><h3>Mods and your Coral Run folder</h3><p id="pModsInfo"></p><div class="mbar"><button class="mega alt" id="pModsBtn">Manage mods</button><button class="mega alt" id="pFolderBtn">Open my Coral Run folder</button></div></div>
       </div>
@@ -365,16 +466,26 @@ header p{margin:0;color:var(--sand);font-weight:700}
           <div id="modList"></div>
           <div class="mbar"><button class="mega" id="blkNew">Make a mod with blocks</button><label class="mega alt mfile">Add mod files…<input type="file" id="modFile" multiple accept=".coralmod,.js,.py,.cpp,.cc,.glb,.stl" hidden></label><label class="mega alt mfile">Pack files into one .coralmod…<input type="file" id="modPack" multiple accept=".js,.py,.cpp,.cc,.glb,.stl" hidden></label><button class="mega" id="modRestart">Apply now</button></div>
           <p id="modMsg" class="mmsg"></p>
-          <h3>Coral Community</h3>
-          <div id="modComm"></div>
-          <div class="mbar"><button class="mega alt" id="modRefresh">Refresh</button><button class="mega alt" id="modPost">Post your mod</button></div>
+          <h3>Mod Community</h3>
+          <p>Find mods, maps, skins and texture packs other players made, buy them with Coral Money, or post your own.</p>
+          <div class="mbar"><button class="mega alt" id="modToComm">Open the Mod Community</button></div>
+          <div id="modComm" hidden></div><button id="modRefresh" hidden></button><button id="modPost" hidden></button>
           <div class="mbar"><button class="mega" id="mgOpen">Open the modding guide</button></div>
           <p>The modding guide is part of the <b>Documentation</b> page. It covers everything: what you need, writing your first mod step by step, JavaScript basics, the map, every api command, key codes, sounds, guns, apps, Blender models, examples you can copy, and how to fix errors.</p>
         </div>
       </div>
+      <div class="page" id="pg-comm" hidden>
+        <div class="cmhead"><h2>Mod Community</h2><span class="sp"></span><span class="cmwal" id="cmWallet" title="Coral Money">🪙 0</span><button class="mega alt sm" id="cmMap">🗺️ Create a map</button><button class="mega sm" id="cmPostBtn">＋ Post</button></div>
+        <div class="cmsearch"><input id="cmQ" placeholder="Search mods, maps, skins, textures…" spellcheck="false"><select id="cmSort"><option value="new">Newest</option><option value="name">Name</option><option value="cheap">Price: low to high</option><option value="dear">Price: high to low</option><option value="free">Free only</option></select><button class="mega alt sm" id="cmRefresh">↻ Refresh</button></div>
+        <div class="cmkinds" id="cmKinds"><button data-kind="all" class="on">All</button><button data-kind="mod">🧩 Mods</button><button data-kind="map">🗺️ Maps</button><button data-kind="skin">🧍 Skins</button><button data-kind="texture">🎨 Textures</button><button data-kind="other">📦 Other</button></div>
+        <div class="cmslider" id="cmSlider"><div id="cmSlides"></div><button class="cmarrow l" id="cmPrev" aria-label="Previous">‹</button><button class="cmarrow r" id="cmNext" aria-label="Next">›</button><div class="cmdots" id="cmDots"></div></div>
+        <p class="cmcount" id="cmCount"></p>
+        <div class="cmgrid" id="cmGrid"></div>
+        <p class="note" style="margin-top:18px">🪙 <b>Coral Money</b>: every new dollar you earn in the game is added to your account. Spend it here. Anything you post can be free or have a price.</p>
+      </div>
       <div class="page" id="pg-docs" hidden>
 <div class="mgwrap">
-    <nav class="mgnav"><h2>Documentation</h2><b class="mgcat">Playing</b><a data-mg="dc-start">Getting started</a><a data-mg="dc-controls">Controls</a><a data-mg="dc-money">Money, stores, guns</a><a data-mg="dc-police">Police and hiding</a><a data-mg="dc-travel">Vehicles and flying</a><a data-mg="dc-devices">Phone, laptop, apps</a><a data-mg="dc-craft">Wood, crafting, ladders</a><a data-mg="dc-homes">Apartments</a><a data-mg="dc-missions">Missions and shells</a><a data-mg="dc-multi">Multiplayer</a><b class="mgcat">Your Coral Run folder</b><a data-mg="dc-folder">Skins, materials, models</a><b class="mgcat">Modding in C++</b>
+    <nav class="mgnav"><h2>Documentation</h2><b class="mgcat">Playing</b><a data-mg="dc-start">Getting started</a><a data-mg="dc-controls">Controls</a><a data-mg="dc-money">Money, stores, guns</a><a data-mg="dc-police">Police and hiding</a><a data-mg="dc-travel">Vehicles and flying</a><a data-mg="dc-devices">Phone, laptop, apps</a><a data-mg="dc-craft">Wood, crafting, ladders</a><a data-mg="dc-homes">Apartments</a><a data-mg="dc-missions">Missions and shells</a><a data-mg="dc-multi">Multiplayer</a><a data-mg="dc-comm">Mod Community and Coral Money</a><a data-mg="dc-maps">Making maps</a><b class="mgcat">Your Coral Run folder</b><a data-mg="dc-folder">Skins, materials, models</a><b class="mgcat">Modding in C++</b>
       <a data-mg="mg-start">1. What you need</a><a data-mg="mg-first">2. Your first C++ mod</a><a data-mg="mg-cpp">3. C++ in Coral Run</a><a data-mg="mg-map">4. Map and units</a><a data-mg="mg-api">5. Every game command</a><a data-mg="mg-keys">6. Key codes</a><a data-mg="mg-lists">7. Sounds, cars, guns, apps</a><a data-mg="mg-blender">8. Models (Blender, STL)</a><a data-mg="mg-ex">9. Examples</a><a data-mg="mg-fix">10. Errors, sharing, safety</a><a data-mg="mg-any">11. Make any mod</a><b class="mgcat">Other ways to mod</b><a data-mg="mg-blocks">Coral Blocks (no typing)</a><a data-mg="mg-py">Python mods</a><a data-mg="mg-js">JavaScript mods</a>
       </nav>
     <div class="mgbody" id="mgBody">
@@ -446,6 +557,27 @@ header p{margin:0;color:var(--sand);font-weight:700}
 <section id="dc-multi"><h3>Multiplayer</h3>
 <p>On the Multiplayer page, click <b>Start server</b> to host, or <b>Join</b> a server in the list. It works with friends on the same Wi-Fi. Over the internet, the host forwards TCP port 47777 on their router and friends type the host's public IP address into "Join by address". Press <b>T</b> to chat and hold <b>Tab</b> to see who's playing. Mods only change your own game, so other players don't see them.</p></section>
 
+<section id="dc-comm"><h3>Mod Community and Coral Money</h3>
+<p>The <b>Mod Community</b> page is where players share what they make: <b>mods</b>, <b>maps</b>, <b>skins</b> (player characters), <b>texture packs</b> (new looks for the ground, pictures and buttons) and <b>other</b> files.</p>
+<ul><li>Scroll through everything, or use the slider at the top to see featured posts. The arrows and dots move it.</li>
+<li>Type in the search box to find something, pick a type (Mods, Maps, Skins, Textures, Other), or sort by newest, name or price.</li>
+<li>Click anything to see its big picture, description, author and price. Then press <b>Get it free</b> or <b>Buy</b>, and it installs. Skins appear in <b>Settings → Player model</b>, maps on the <b>Play</b> page, and texture packs after you restart.</li></ul>
+<h4>Coral Money 🪙</h4>
+<p>Coral Money is the game's own pretend money, saved in your account. Every <b>new</b> dollar you earn while playing (robbing, jobs, missions, picking up cash, map prizes) is also added to your Coral Money. Spending money in the game doesn't take any away. Your balance shows at the top of every page. Spend it on posts that have a price.</p>
+<h4>Posting</h4>
+<ol><li>On the Mod Community page, press <b>＋ Post</b>.</li>
+<li>Pick the type, then the mod or map (or pick the files for a skin, texture pack or other).</li>
+<li>Give it a name, a description, and a price in Coral Money (0 makes it free). The price shows in big text.</li>
+<li>Add a cover picture: upload one, or press <b>Use the game screen</b>.</li>
+<li>Press <b>Save the post file</b>, then <b>Upload to the Mod Community</b>. Sign in to GitHub, drag the file in and press <b>Propose changes</b>. It appears once it's added.</li></ol>
+<p>Texture packs: name each picture after what it replaces. <b>grass</b>, <b>road</b>, <b>sidewalk</b>, <b>sand</b> and <b>water</b> change the ground (use small tiling pictures, like 64×64). Any other name replaces the picture or button with that name, like <b>Welcome</b> or <b>OK</b>.</p></section>
+<section id="dc-maps"><h3>Making maps</h3>
+<p>Press <b>🗺️ Create a map</b> on the Mod Community or Play page. Name your map and choose to build on <b>Coral Bay</b> (the whole city) or a <b>Blank world</b> (just grass and roads).</p>
+<table><tr><th>Control</th><th>What it does</th></tr>
+<tr><td>Click</td><td>Place the selected thing</td></tr><tr><td>Right-click</td><td>Delete the thing under the mouse (or use the 🗑️ Delete tool)</td></tr>
+<tr><td>W A S D / arrows</td><td>Move around</td></tr><tr><td>Q / E</td><td>Turn the view</td></tr><tr><td>Mouse wheel</td><td>Zoom in and out</td></tr><tr><td>R</td><td>Turn the thing you're placing</td></tr><tr><td>Ctrl + S</td><td>Save</td></tr></table>
+<p>Things you can place: buildings, walls, ramp blocks and rocks (all solid, with any size and colour), trees you can chop, guns, vehicles, money, people (friendly or hostile), signs with your own text, lights, finish flags (with a message and a cash prize), models from your mods, and the start point where players begin.</p>
+<p>At the top, choose the time of day and how much money players start with. <b>▶ Play it</b> saves and starts your map. <b>⬇ Export</b> saves it as a file, and <b>＋ Post</b> on the Mod Community page shares it. To play a map later, pick it in the <b>Map</b> list on the Play page, then press <b>New game</b>.</p></section>
 <section id="dc-folder"><h3>Your Coral Run folder</h3>
 <p>When you install or update Coral Run, it makes a folder called <b>Coral Run</b> plus the version number (for example <code>Coral Run 2.10</code>) in your <b>Documents</b>. Everything in it can be changed: swap in your own files, or use mod code to use them. To open it, press <b>Open my Coral Run folder</b> on the Play page.</p>
 <table><tr><th>Folder</th><th>What's inside</th><th>What you can do</th></tr>
@@ -1328,6 +1460,7 @@ const hbs=ord.slice(30,33).map(i=>blocks[i]);hbs.forEach(b=>b.type='hosp');const
 const nearHosp=()=>{const p=P&&P.store?P.store.door:P||{x:0,y:0};return hosps.reduce((a,b)=>Math.hypot(b.x-p.x,b.y-p.y)<Math.hypot(a.x-p.x,a.y-p.y)?b:a)};
 ord.slice(33,35).forEach(bi=>blocks[bi].type='police');
 ord.slice(35,57).forEach(bi=>blocks[bi].type='park');
+if((()=>{try{return sessionStorage.getItem('coralWorld')==='blank'}catch(e){return false}})()){for(const b of blocks)if(b.type!=='hosp')b.type='park';shops.length=0}
 for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t;
   if(y>=WATERY)t=WATER;else if(y>=SANDY)t=SAND;else if(x%10<2||y%10<2)t=ROAD;
   else{const lx=x%10,ly=y%10;if(lx===2||lx===9||ly===2||ly===9)t=SIDE;else t=blocks[Math.floor(y/10)*BXN+Math.floor(x/10)].type==='park'?PARK:BLD}
@@ -1338,10 +1471,11 @@ for(const f of[.16,.44,.72]){const px=Math.round(f*N);for(let y=WATERY-1;y<WATER
 // ================= ground texture + minimap =================
 const GS=.5,ground=document.createElement('canvas');ground.width=ground.height=W*GS;
 const MP=3,mini=document.createElement('canvas');mini.width=mini.height=N*MP;
+const TEXPAT={};
 function paintGround(){
   const g=ground.getContext('2d');g.scale(GS,GS);
   const TC=['#3b4049','#cfc6b6','#6b6b6b','#6cb85f','#f3d49c','#2b9fd0'];
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const t=map[y*N+x];g.fillStyle=TC[t];g.fillRect(x*T,y*T,T+1,T+1);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const t=map[y*N+x];g.fillStyle=TEXIMG[t]?(TEXPAT[t]=TEXPAT[t]||g.createPattern(TEXIMG[t],'repeat')):TC[t];g.fillRect(x*T,y*T,T+1,T+1);
     if(t===SIDE){g.strokeStyle='rgba(0,0,0,.12)';g.lineWidth=2;g.strokeRect(x*T+1,y*T+1,T-2,T-2)}
     if(t===ROAD){
       if(x%10===0&&y%10>=2){g.fillStyle='#e8c547';g.fillRect(x*T+T-3,y*T+8,6,24)}
@@ -1867,10 +2001,10 @@ function mkTraffic(){for(;;){const i=Math.floor(rnd()*NXn),j=Math.floor(rnd()*NY
 function placeTraffic(c,snap){const a=c.ai,A=node(a.i,a.j),B=node(a.i+DX[a.d],a.j+DY[a.d]),tx=A.x+(B.x-A.x)*a.t-DY[a.d]*20,ty=A.y+(B.y-A.y)*a.t+DX[a.d]*20,ta=Math.atan2(DY[a.d],DX[a.d]);
   if(snap){c.x=tx;c.y=ty;c.ang=ta}else{c.x+=(tx-c.x)*.25;c.y+=(ty-c.y)*.25;c.ang+=wrapA(ta-c.ang)*.15}}
 function findSpot(min,max,ok,o=P){for(let i=0;i<60;i++){const a=rnd()*Math.PI*2,d=min+rnd()*(max-min),x=o.x+Math.cos(a)*d,y=o.y+Math.sin(a)*d;if(ok(x,y))return{x,y}}return null}
-const START_SHOP=()=>shops[0];
+const START_SHOP=()=>shops[0]||{name:'a store',door:{x:W/2,y:W*.42},stype:'mart'};
 function randPickup(){const s=randTile(rnd()<.75?SIDE:rnd()<.5?PARK:SAND);return{x:s.x,y:s.y,kind:pick(GUN_DROP)}}
 function getGun(id,amt){if(modEmit('pickup',{gun:id,ammo:amt})===false)return;const w=WEAP[id];if(!G.guns[id]){G.guns[id]=true;P.weapon=id;toast('You got a '+w.name.toLowerCase()+'! Click or F to shoot. Q or 1–7 to switch.',3200)}else pop(P.x,P.y,'+'+amt+' '+w.name.toUpperCase()+' AMMO','#ffd23f');P.ammo[id]=(P.ammo[id]||0)+amt}
-function reset(d={}){clearInterval(typeof deadTimer!=='undefined'?deadTimer:0);['deadOv','bustOv','pauseOv','shopOv','jobsOv','helpOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
+function reset(d={}){moneyMark=null;if(typeof clearMapLive==='function'&&!ED.on)clearMapLive();clearInterval(typeof deadTimer!=='undefined'?deadTimer:0);['deadOv','bustOv','pauseOv','shopOv','jobsOv','helpOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
   [...peds,...cars,...cops,...coins,...pickups,...targets].forEach(rm);
   const s0=START_SHOP();
   P={x:s0.door.x-170,y:s0.door.y,z:0,vz:0,ang:0,pitch:.25,hp:100,armor:0,money:typeof d.money==='number'?d.money:50,ammo:Object.assign({},d.ammo&&typeof d.ammo==='object'?d.ammo:{}),weapon:'fists',car:null,store:null,punchT:0,cd:0,hurtT:0,regen:0,walk:0,shotT:0};
@@ -2338,7 +2472,7 @@ const TUT=[
   {t:'Press Q (or number keys 1–7) to switch between fists and guns. Hold the right mouse button to aim and zoom. There are 6 kinds of guns hidden around the city!',done:()=>tut.switched},
   {t:'Walk up to the yellow car and press E to get in.',enter(){const s0=START_SHOP();const c=mkCar(s0.door.x-60,(s0.by*10+10)*T+12,0,'car','#ffd23f');cars.push(c);tut.car=c;tut.mark=c},done:()=>P.car===tut.car},
   {t:'Drive with W and S, steer with A and D. Drive a bit, then press E to get out.',enter(){tut.mark=null;tut.drove=0},done:()=>tut.drove>350&&!P.car},
-  {t:'Stores have a glowing ring by the door. Go to '+(()=>shops[0].name)()+' and press E to walk inside.',enter(){tut.mark=START_SHOP().door},done:()=>!!P.store},
+  {t:'Stores have a glowing ring by the door. Go to '+(()=>(shops[0]||{name:'a store'}).name)()+' and press E to walk inside.',enter(){tut.mark=START_SHOP().door},done:()=>!!P.store},
   {t:'Walk to the counter and press B to buy things. Pointing a gun at the cashier robs the store, but the cops will come. If they catch you, you go to jail! Press E at the exit to leave.',enter(){tut.mark=null;tut.left=false},done:()=>tut.left}
 ];
 function startTut(){tut={i:-1,moved:0,turned:0,jumped:false,target:false,switched:false,drove:0,left:false,mark:null};tutEl.style.display='block';tutDots.innerHTML=TUT.map(()=>'<i></i>').join('');nextTut()}
@@ -2576,6 +2710,7 @@ function render(dt){
   if(ACT&&ACT.kind==='fly'){camera.position.copy(ACT.cam.p);camera.lookAt(ACT.cam.t)}
   else if(camera.position.z<60&&!P.store){const cp=camera.position,mx=(cp.x+P.x)/2,mz=(cp.z+P.y)/2,cg=Math.max(gh(cp.x,cp.z),gh(mx,mz),gh(cp.x*.25+P.x*.75,cp.z*.25+P.y*.75))+14;
     if(cp.y<cg){cp.y=cg;camera.lookAt(P.x,Math.max(P.z,gh(P.x,P.y))+28,P.y)}}
+  if(mode==='mapedit'){playerMesh.visible=false;edCam()}
   if(mode==='menu'){const a=time*.04;playerMesh.visible=false;camera.position.set(W/2+Math.cos(a)*1050,420,W*.42+Math.sin(a)*900);camera.lookAt(P.x,0,P.y);if(camera.fov!==baseFov){camera.fov=baseFov;camera.updateProjectionMatrix()}}
   sun.position.set(P.x-260,560,P.y-200);sun.target.position.set(P.x,0,P.y);
   scene.fog.near=P.store?3000:650;scene.fog.far=P.store?4000:1600;
@@ -2866,8 +3001,8 @@ async function loadFolder(){const A=window.coral&&window.coral.assets;if(!A||!TH
       FOLDER.mods.push(folderMod({name:meta('name')||g,author:meta('author'),version:meta('version')||'1.0',description:meta('description'),code:src,lang:/\.py$/i.test(code.path)?'python':/\.(cpp|cc|cxx)$/i.test(code.path)?'cpp':'js',models},'Mods/'+g,off))}
   }catch(e){console.error(e)}}
 function folderMod(o,src,off){const id='folder:'+src;return{id,name:String(o.name||fbase(src)).slice(0,40),author:String(o.author||'').slice(0,30),version:String(o.version||'1.0'),description:String(o.description||'').slice(0,300),code:o.code||'',lang:['js','python','blocks','cpp'].includes(o.lang)?o.lang:'js',blocks:o.blocks||null,models:o.models||{},on:!off.includes(id),folder:src}}
-async function loadSkin(sk){if(HUMAN.tpl['skin:'+sk.name])return true;const sc=await glbParse(await window.coral.assets.read(sk.path));if(sc){HUMAN.tpl['skin:'+sk.name]=sc;return true}return false}
-function fillSkinOptions(){const sel=$('sModel');if(!sel)return;const cur=SET().model||'biker';sel.innerHTML='<option value="biker">Biker (built in)</option><option value="classic">Classic (built in)</option>'+FOLDER.skins.map(s=>`<option value="skin:${esc(s.name)}">${esc(s.name)} (Player Skins folder)</option>`).join('');sel.value=[...sel.options].some(o=>o.value===cur)?cur:'biker'}
+async function loadSkin(sk){if(HUMAN.tpl['skin:'+sk.name])return true;const sc=await glbParse(sk.data?await (await fetch(sk.data)).arrayBuffer():await window.coral.assets.read(sk.path));if(sc){HUMAN.tpl['skin:'+sk.name]=sc;return true}return false}
+function fillSkinOptions(){const sel=$('sModel');if(!sel)return;const cur=SET().model||'biker';sel.innerHTML='<option value="biker">Biker (built in)</option><option value="classic">Classic (built in)</option>'+FOLDER.skins.map(s=>`<option value="skin:${esc(s.name)}">${esc(s.name)} (${s.data?'Mod Community':'Player Skins folder'})</option>`).join('');sel.value=[...sel.options].some(o=>o.value===cur)?cur:'biker'}
 // ---- pictures, panels and held items for mods
 let MODUI=null;function modUI(){if(!MODUI){MODUI=document.createElement('div');MODUI.id='modUI';document.body.appendChild(MODUI)}return MODUI}
 function picSrc(n){if(!n)return'';if(/^data:|^https?:/.test(n))return n;return FOLDER.pics[n]||FOLDER.pics[fbase(String(n))]||''}
@@ -3252,8 +3387,8 @@ $('blkAdd').addEventListener('change',async e=>{const o=await readCodeAndModels(
 function showShell(page){menu.hidden=false;$('auth').hidden=true;$('shell').hidden=false;wrap.classList.add('inmenu');
   $('meName').textContent=USER;$('meAv').textContent=USER[0].toUpperCase();$('meAv').style.background=SET().shirt;goPage(page||'home')}
 let curPage='home',srvTimer=null;
-function goPage(p){curPage=p;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.page===p));document.querySelectorAll('.page').forEach(el=>el.hidden=el.id!=='pg-'+p);
-  clearInterval(srvTimer);if(p==='home')renderHome();if(p==='play')renderPlay();if(p==='multi')renderMulti();if(p==='settings')renderSettings();if(p==='help')fillHelp($('helpPage'));if(p==='docs')prepDocs();if(p==='mods'){renderMods();loadCommunity();if(MODLOG.length)modMsg(MODLOG.slice(-3).join(' · '))}}
+function goPage(p){curPage=p;showCoral();document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.page===p));document.querySelectorAll('.page').forEach(el=>el.hidden=el.id!=='pg-'+p);
+  clearInterval(srvTimer);if(p==='home')renderHome();if(p==='play')renderPlay();if(p==='multi')renderMulti();if(p==='settings')renderSettings();if(p==='help')fillHelp($('helpPage'));if(p==='docs')prepDocs();if(p==='comm')loadCM();if(p==='mods'){renderMods();loadCommunity();if(MODLOG.length)modMsg(MODLOG.slice(-3).join(' · '))}}
 $('modFile').addEventListener('change',e=>{if(e.target.files.length)modsFromFiles(e.target.files);e.target.value=''});
 $('modPack').addEventListener('change',e=>{if(e.target.files.length)packOnly(e.target.files);e.target.value=''});
 $('modRestart').addEventListener('click',()=>location.reload());$('modRefresh').addEventListener('click',loadCommunity);$('modPost').addEventListener('click',async()=>{let online=false;try{online=(await fetch(COMMUNITY_INDEX,{cache:'no-store'})).ok}catch(e){}if(!online){modMsg('The Coral Community isn\'t set up yet, so there\'s nowhere to post. For now, press "Export to share" and send the .coralmod file to friends.');return}modMsg('First press "Export to share" on your mod. Then upload the .coralmod file on the page that opens.');openUrl(COMMUNITY_POST)});
@@ -3277,7 +3412,7 @@ async function playWithMods(o){const sig=modSig(await curFolderFiles());if(LOADE
 function renderPlayMods(){const on=MODS.filter(m=>m.on);$('pModsInfo').innerHTML=(on.length?'<b>Mods on:</b> '+on.map(m=>esc(m.name)).join(', ')+'.':'No mods turned on.')+' Mods and changes to your Coral Run folder are saved and applied automatically when you press Continue or New game.'+(FOLDER.ok?'<br><small>Folder: '+esc(FOLDER.dir)+'</small>':'<br><small>The Coral Run folder is only in the Windows app.</small>');$('pFolderBtn').hidden=!FOLDER.ok}
 $('pModsBtn').addEventListener('click',()=>showShell('mods'));$('pFolderBtn').addEventListener('click',()=>{if(window.coral&&window.coral.assets)window.coral.assets.open('')});
 function autoPlayCheck(){const a=sessionStorage.getItem('coralAuto');if(!a)return;let n=0;const t=setInterval(()=>{if(++n>200){clearInterval(t);return}if(USER&&ACCS[USER]&&mode==='menu'&&!menu.hidden){clearInterval(t);sessionStorage.removeItem('coralAuto');const o=JSON.parse(a);if(o.cont&&!ACCS[USER].save)o.cont=false;begin(o)}},100)}
-function renderPlay(){renderPlayMods();const a=ACCS[USER];$('pCont').disabled=!a.save;$('pContInfo').textContent=a.save?('$'+a.save.money+' · '+GUNS.filter(g=>a.save.G&&a.save.G.guns&&a.save.G.guns[g]).length+' guns · '+((a.save.G&&a.save.G.garage)||[]).length+' cars'):'No saved game yet';$('pTut').checked=!a.stats.games}
+function renderPlay(){renderPlayMods();fillPlayMaps();const a=ACCS[USER];$('pCont').disabled=!a.save;$('pContInfo').textContent=a.save?('$'+a.save.money+' · '+GUNS.filter(g=>a.save.G&&a.save.G.guns&&a.save.G.guns[g]).length+' guns · '+((a.save.G&&a.save.G.garage)||[]).length+' cars'):'No saved game yet';$('pTut').checked=!a.stats.games}
 $('pCont').addEventListener('click',async()=>{const o={cont:true};if(await playWithMods(o))return;begin(o)});
 $('pNew').addEventListener('click',()=>{const a=ACCS[USER];if(a.save&&!confirmBtn($('pNew'),'Tap again to start over'))return;const o={cont:false,tut:$('pTut').checked};playWithMods(o).then(r=>{if(!r)begin(o)})});
 function confirmBtn(b,txt){if(b.dataset.arm){delete b.dataset.arm;b.textContent=b.dataset.orig;return true}b.dataset.orig=b.textContent;b.dataset.arm=1;b.textContent=txt;setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent=b.dataset.orig}},3000);return false}
@@ -3708,11 +3843,12 @@ function animHuman(e,pose,wid){const m=e.mesh,u=m.userData,B=u.bones;m.position.
 // ================= main loop & game start =================
 let last=0,saveT=0;
 function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;time+=dt;
-  try{if(mode==='play'){update(dt);if(MODH.update.length)modTick(dt)}if(P&&P.down&&mode==='play')knockedOut();unstick()}catch(err){console.error(err)}
+  try{if(mode==='play'){update(dt);if(MODH.update.length)modTick(dt);coralTick(dt);mapTick()}if(mode==='mapedit')edTick(dt);if(P&&P.down&&mode==='play')knockedOut();unstick()}catch(err){console.error(err)}
+  try{cmSlideTick(dt)}catch(e){}
   try{
   if(mode==='menu'){const a=time*.04;P.x=W/2+Math.cos(a*1.3)*600;P.y=W*.42+Math.sin(a*1.3)*500;traffic(dt*60)}
   wrap.classList.toggle('playing',mode==='play'&&!chatting);
-  render(dt);if(mode!=='menu')hud();loopsUpdate();musicAuto();netTick(dt);
+  render(dt);if(mode!=='menu'&&mode!=='mapedit')hud();loopsUpdate();musicAuto();netTick(dt);
   if(mode==='play'&&(saveT+=dt)>15){saveT=0;saveGame(false)}
   $('plist').hidden=!(keys.Tab&&NET.ws&&mode==='play');if(!$('plist').hidden)$('plist').innerHTML='<h3>'+esc(NET.server)+'</h3>'+[`<div><b>${esc(USER)}</b> (you)<span>${stars?'★'+stars:''}</span></div>`,...[...NET.peers.values()].map(p=>`<div>${esc(p.name)}<span>${p.s.st?'★'+p.s.st:''}</span></div>`)].join('');
   }catch(err){console.error(err)}
@@ -3720,11 +3856,237 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
 function begin(o={}){const a=ACCS[USER];audioInit();sfx('whoosh');menu.hidden=true;wrap.classList.remove('inmenu');clearInterval(srvTimer);
   reset(o.cont&&a.save?a.save:{});if(!o.cont)a.save=null;a.stats.games++;saveAccs();saveT=0;
   mode='play';if(!isApp)goFull();if(o.tut)startTut();else setTimeout(()=>{if(mode==='play')toast('Press F1 any time for How to play. Press J for jobs.',4500)},1200);lockTried=true;lockMouse()}
+// ================= Coral Money: every new dollar you earn is saved to your account =================
+let moneyMark=null,coralDirty=false,coralSaveT=0;
+function wallet(){const a=USER&&ACCS[USER];return a?Math.floor(a.coral||0):0}
+function addCoral(n){const a=USER&&ACCS[USER];if(!a||!(n>0))return;a.coral=(a.coral||0)+Math.round(n);coralDirty=true;showCoral()}
+function spendCoral(n){const a=USER&&ACCS[USER];if(!a||wallet()<n)return false;a.coral-=n;saveAccs();showCoral();return true}
+function fmtC(n){return Math.floor(n).toLocaleString('en-US')}
+function showCoral(){const v=fmtC(wallet());for(const id of['coralChip','cmWallet'])if($(id))$(id).textContent='🪙 '+v}
+function coralTick(dt){if(mode!=='play'||!P)return;if(moneyMark===null)moneyMark=P.money;if(P.money>moneyMark)addCoral(P.money-moneyMark);moneyMark=P.money;
+  if(coralDirty&&(coralSaveT+=dt)>5){coralSaveT=0;coralDirty=false;saveAccs()}}
+
+// ================= small storage for big things (skins, textures) =================
+const IDB=(()=>{let dbp=null;const open=()=>dbp||(dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('coralrun',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv',m),s=t.objectStore('kv'),q=f(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+  return{get:k=>tx('readonly',s=>s.get(k)).catch(()=>null),set:(k,v)=>tx('readwrite',s=>{s.put(v,k)}).catch(()=>null),del:k=>tx('readwrite',s=>{s.delete(k)}).catch(()=>null)}})();
+const TEXTARGETS={grass:PARK,road:ROAD,sidewalk:SIDE,sand:SAND,water:WATER};
+const TEXIMG={};
+async function loadCommunityStore(){try{
+  const sk=(await IDB.get('skins'))||{};for(const n in sk)if(!FOLDER.skins.some(s=>s.name===n))FOLDER.skins.push({name:n,data:sk[n]});
+  const tp=(await IDB.get('texpacks'))||{};const on=store.get('texOn',{});
+  for(const id in tp){if(on[id]===false)continue;const pk=tp[id];for(const n in pk.images){const src=pk.images[n];if(TEXTARGETS[n]!==undefined){const im=new Image();im.src=src;try{await im.decode()}catch(e){continue}TEXIMG[TEXTARGETS[n]]=im}else FOLDER.pics[n]=src}}
+  const want=String(SET().model||'');const s=FOLDER.skins.find(s=>'skin:'+s.name===want&&s.data);if(s)await loadSkin(s)}catch(e){console.error(e)}}
+
+// ================= maps =================
+const WORLD_BLANK_NOW=(()=>{try{return sessionStorage.getItem('coralWorld')==='blank'}catch(e){return false}})();
+function maps(){return store.get('maps',[])}
+function saveMaps(l){store.set('maps',l)}
+const MOBJ={block:{name:'Building',icon:'🏢',w:120,d:120,h:90,color:'#e8a87c',solid:1},wall:{name:'Wall',icon:'🧱',w:120,d:10,h:40,color:'#b5651d',solid:1},
+  platform:{name:'Ramp block',icon:'⬛',w:80,d:80,h:12,color:'#6c757d',solid:1},rock:{name:'Rock',icon:'🪨',w:40,d:40,h:30,color:'#8d99ae',solid:1},
+  tree:{name:'Tree',icon:'🌳'},gun:{name:'Gun',icon:'🔫',kind:'pistol'},car:{name:'Vehicle',icon:'🚗',kind:'sport'},money:{name:'Money',icon:'💰',value:100},
+  npc:{name:'Person',icon:'🧍',hostile:false},sign:{name:'Sign',icon:'🪧',text:'Welcome!',color:'#ffd23f'},flag:{name:'Finish flag',icon:'🏁',text:'You win!',value:500},
+  lamp:{name:'Light',icon:'💡',color:'#ffd6a0'},model:{name:'Mod model',icon:'🧩',model:'',scale:1,color:''},spawn:{name:'Start point',icon:'📍'}};
+let MAPLIVE=[],MAPFLAGS=[],CURMAP=null;
+function mapMesh(o){const d=MOBJ[o.t]||{},g=new THREE.Group();g.position.set(o.x,gh0(o.x,o.y),o.y);g.rotation.y=o.rot||0;
+  const box=(w,h,dd,col,y=h/2)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),new THREE.MeshLambertMaterial({color:col}));m.position.y=y;m.castShadow=m.receiveShadow=true;g.add(m);return m};
+  if(o.t==='block'){box(o.w,o.h,o.d,o.color);const roof=box(o.w*.92,3,o.d*.92,'#5c5c5c',o.h+1.5);roof.castShadow=false;
+    for(let fy=18;fy<o.h-8;fy+=22)for(const s of[-1,1]){const win=new THREE.Mesh(new THREE.PlaneGeometry(o.w*.8,9),new THREE.MeshBasicMaterial({color:'#9fd3ff'}));win.position.set(0,fy,s*(o.d/2+.3));if(s<0)win.rotation.y=Math.PI;g.add(win)}}
+  else if(o.t==='wall'||o.t==='platform')box(o.w,o.h,o.d,o.color);
+  else if(o.t==='rock'){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,0),new THREE.MeshLambertMaterial({color:o.color}));m.scale.set(o.w/2,o.h/2,o.d/2);m.position.y=o.h/3;m.castShadow=true;g.add(m)}
+  else if(o.t==='sign'){box(3,26,3,'#5a3a22',13);const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');x.fillStyle=o.color||'#ffd23f';x.fillRect(0,0,256,96);x.fillStyle='#1b1b1b';x.font='bold 34px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(o.text||'').slice(0,18),128,48);
+    const p=new THREE.Mesh(new THREE.BoxGeometry(44,16,2),[0,0,0,0,1,1].map(i=>i?new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}):new THREE.MeshLambertMaterial({color:'#5a3a22'})));p.position.y=32;g.add(p)}
+  else if(o.t==='flag'){box(2,50,2,'#dddddd',25);const f=new THREE.Mesh(new THREE.PlaneGeometry(22,14),new THREE.MeshBasicMaterial({color:'#ff2d55',side:THREE.DoubleSide}));f.position.set(11,43,0);g.add(f);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(26,30,32),new THREE.MeshBasicMaterial({color:'#ffd23f',side:THREE.DoubleSide,transparent:true,opacity:.7}));ring.rotation.x=-Math.PI/2;ring.position.y=1;g.add(ring)}
+  else if(o.t==='lamp'){box(2,40,2,'#333',20);const b=new THREE.Mesh(new THREE.SphereGeometry(4,12,8),new THREE.MeshBasicMaterial({color:o.color||'#ffd6a0'}));b.position.y=42;g.add(b);const l=new THREE.PointLight(o.color||'#ffd6a0',1.2,180);l.position.y=40;g.add(l)}
+  else if(o.t==='model'){try{const mo=MODM[o.model]?MODM[o.model].clone():null;if(mo){mo.scale.setScalar(20.5*(o.scale||1));if(o.color)mo.traverse(c=>{if(c.isMesh){c.material=c.material.clone();c.material.color.set(o.color)}});g.add(mo)}else box(20,20,20,'#ff00ff')}catch(e){box(20,20,20,'#ff00ff')}}
+  else{ // markers for things that come alive when you play
+    const col={tree:'#2f8f46',gun:'#2b2b2b',car:'#ff6b4a',money:'#3ccf4e',npc:'#c68642',spawn:'#2f80ed'}[o.t]||'#fff';
+    if(o.t==='tree'){box(3,22,3,'#7a4b2a',11);const m=new THREE.Mesh(new THREE.IcosahedronGeometry(16,1),new THREE.MeshLambertMaterial({color:col}));m.position.y=34;g.add(m)}
+    else if(o.t==='car'){box(44,10,21,col,8);box(22,8,19,'#9fd3ff',17)}
+    else if(o.t==='gun'){box(10,3,3,col,3);const r=new THREE.Mesh(new THREE.RingGeometry(9,11,24),new THREE.MeshBasicMaterial({color:'#ffd23f',side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.y=.5;g.add(r)}
+    else if(o.t==='money'){const c=new THREE.Mesh(new THREE.CylinderGeometry(7,7,2,16),new THREE.MeshLambertMaterial({color:'#ffd23f'}));c.position.y=8;c.rotation.z=Math.PI/2;g.add(c);box(14,2,10,col,1)}
+    else if(o.t==='npc'){box(10,22,6,o.hostile?'#c1121f':'#457b9d',15);const h=new THREE.Mesh(new THREE.SphereGeometry(5,12,8),new THREE.MeshLambertMaterial({color:col}));h.position.y=31;g.add(h)}
+    else if(o.t==='spawn'){const c=new THREE.Mesh(new THREE.ConeGeometry(8,22,16),new THREE.MeshLambertMaterial({color:col}));c.rotation.x=Math.PI;c.position.y=22;g.add(c);const r=new THREE.Mesh(new THREE.RingGeometry(14,18,32),new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.y=.6;g.add(r)}}
+  scene.add(g);return g}
+function gh0(x,y){return y<0?gh(x,y):0}
+function mapSolid(o){if(!(MOBJ[o.t]&&MOBJ[o.t].solid))return null;const c=Math.cos(o.rot||0),s=Math.sin(o.rot||0),hw=Math.abs(c*o.w/2)+Math.abs(s*o.d/2),hd=Math.abs(s*o.w/2)+Math.abs(c*o.d/2);const b=[o.x-hw,o.y-hd,o.x+hw,o.y+hd];MODSOLID.push(b);return b}
+function clearMapLive(){for(const L of MAPLIVE){if(L.g&&L.g.parent)L.g.parent.remove(L.g);if(L.solid){const i=MODSOLID.indexOf(L.solid);if(i>=0)MODSOLID.splice(i,1)}}MAPLIVE=[];MAPFLAGS=[]}
+// put a map into the world for playing
+function applyMap(m,moveP){clearMapLive();CURMAP=m;if(!m)return;
+  for(const o of m.objects||[]){
+    if(o.t==='tree'){tree(o.x,o.y);continue}
+    if(o.t==='gun'){pickups.push({x:o.x,y:o.y,kind:WEAP[o.kind]?o.kind:'pistol'});continue}
+    if(o.t==='car'){const k=SPEC[o.kind]?o.kind:'sport';const c=mkCar(o.x,o.y,o.rot||0,k,carCol(k));cars.push(c);continue}
+    if(o.t==='money'){coins.push({x:o.x,y:o.y,v:Math.max(1,o.value|0)});continue}
+    if(o.t==='npc'){const p=mkPed();p.x=o.x;p.y=o.y;if(o.hostile){p.angry=true;p.calm=0;p.armed=o.kind&&WEAP[o.kind]?o.kind:null}peds.push(p);continue}
+    if(o.t==='spawn')continue;
+    const g=mapMesh(o);MAPLIVE.push({g,solid:mapSolid(o),o});if(o.t==='flag')MAPFLAGS.push({o,done:false})}
+  if(moveP){const sp=(m.objects||[]).find(o=>o.t==='spawn');if(sp){P.x=sp.x;P.y=sp.y;P.ang=sp.rot||0;camYaw=P.ang}
+    if(m.time!==undefined&&m.time!==null&&m.time!=='')dayH=+m.time;if(m.money!==undefined&&m.money!==null&&m.money!=='')P.money=+m.money;moneyMark=P.money}
+  toast('Playing the map "'+m.name+'"'+(m.author?' by '+m.author:''),3500)}
+function mapTick(){if(mode!=='play'||!MAPFLAGS.length)return;for(const f of MAPFLAGS){if(f.done)continue;if(Math.hypot(P.x-f.o.x,P.y-f.o.y)<30){f.done=true;sfx('success');banner('MAP COMPLETE',f.o.text||'You win!','#ffd23f');if(f.o.value>0){P.money+=f.o.value|0;pop(P.x,P.y,'+$'+(f.o.value|0),'#3ccf4e')}}}}
+
+// ---- the Map Maker
+const ED={on:false,map:null,tool:'block',cx:0,cy:0,zoom:700,yaw:-Math.PI/2,ghost:null,list:[],opts:{},mx:-1,my:-1,dirty:false};
+function edOpts(t){return Object.assign({},MOBJ[t],ED.opts[t]||{})}
+function openMapMaker(m){ // m: an existing map, or null for the "new map" box
+  if(!m){$('mapNewOv').hidden=false;$('mnName').value='';$('mnName').focus();return}
+  const need=m.base==='blank';if(need!==WORLD_BLANK_NOW){try{sessionStorage.setItem('coralWorld',need?'blank':'coral');sessionStorage.setItem('coralMapGo',JSON.stringify({id:m.id,edit:true}))}catch(e){}saveMaps(upsertMap(m));location.reload();return}
+  ED.on=true;ED.map=JSON.parse(JSON.stringify(m));ED.dirty=false;mode='mapedit';menu.hidden=true;wrap.classList.remove('inmenu');audioInit();
+  reset({});clearMapLive();peds.forEach(p=>{if(p.mesh)p.mesh.visible=false});
+  const sp=(m.objects||[]).find(o=>o.t==='spawn');ED.cx=sp?sp.x:W/2;ED.cy=sp?sp.y:W*.42;ED.zoom=700;
+  for(const L of ED.list){if(L.g.parent)L.g.parent.remove(L.g)}ED.list=[];for(const o of ED.map.objects)edAdd(o,true);
+  $('mapEd').hidden=false;document.body.classList.add('mapediting');$('edName').value=ED.map.name;$('edTime').value=ED.map.time||'';$('edMoney').value=ED.map.money||'';if(ED.map.time!==''&&ED.map.time!==undefined)dayH=+ED.map.time;edPalette();edTool(ED.tool);edStatus();if(document.pointerLockElement)document.exitPointerLock()}
+function upsertMap(m){const l=maps().filter(x=>x.id!==m.id);l.unshift(m);return l}
+function edAdd(o,quiet){const g=mapMesh(o);const solid=mapSolid(o);ED.list.push({o,g,solid});if(!quiet){ED.dirty=true;sfx('click');edStatus()}}
+function edRemoveAt(x,y){let best=-1,bd=40;ED.list.forEach((L,i)=>{const d=Math.hypot(L.o.x-x,L.o.y-y)-Math.max(L.o.w||0,L.o.d||0)/2;if(d<bd){bd=d;best=i}});if(best<0)return;const L=ED.list.splice(best,1)[0];if(L.g.parent)L.g.parent.remove(L.g);if(L.solid){const i=MODSOLID.indexOf(L.solid);if(i>=0)MODSOLID.splice(i,1)}ED.map.objects=ED.list.map(l=>l.o);ED.dirty=true;sfx('punch');edStatus()}
+function edGround(){if(ED.mx<0)return null;const r=wrap.getBoundingClientRect();const v=new THREE.Vector2((ED.mx-r.left)/r.width*2-1,-(ED.my-r.top)/r.height*2+1);ray.setFromCamera(v,camera);
+  const pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),p=new THREE.Vector3();if(!ray.ray.intersectPlane(pl,p))return null;return{x:Math.round(p.x),y:Math.round(p.z)}}
+function edNewObj(at){const op=edOpts(ED.tool),o={t:ED.tool,x:at.x,y:at.y,rot:+(op.rot||0)};for(const k of['w','d','h','color','kind','value','text','hostile','model','scale'])if(op[k]!==undefined)o[k]=op[k];if(o.w)o.w=+o.w;if(o.d)o.d=+o.d;if(o.h)o.h=+o.h;if(o.value!==undefined)o.value=+o.value;if(o.scale!==undefined)o.scale=+o.scale;return o}
+function edPlace(){const at=edGround();if(!at)return;if(ED.tool==='spawn'){const old=ED.list.findIndex(L=>L.o.t==='spawn');if(old>=0){const L=ED.list.splice(old,1)[0];if(L.g.parent)L.g.parent.remove(L.g)}}
+  const o=edNewObj(at);ED.map.objects.push(o);edAdd(o)}
+function edTick(dt){if(!ED.on)return;const sp=ED.zoom*1.1*dt,f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+  const ca=Math.cos(ED.yaw),sa=Math.sin(ED.yaw);ED.cx+=(ca*f-sa*s)*sp;ED.cy+=(sa*f+ca*s)*sp;ED.cx=clamp(ED.cx,-600,W+600);ED.cy=clamp(ED.cy,-MD,W+600);
+  if(keys.KeyQ)ED.yaw-=1.6*dt;if(keys.KeyE)ED.yaw+=1.6*dt;
+  // ghost preview of what you're about to place
+  const at=edGround();if(ED.ghost&&ED.ghostKey!==ED.tool+JSON.stringify(edOpts(ED.tool))){scene.remove(ED.ghost);ED.ghost=null}
+  if(at&&!ED.ghost&&ED.tool!=='erase'){ED.ghostKey=ED.tool+JSON.stringify(edOpts(ED.tool));ED.ghost=mapMesh(edNewObj(at));ED.ghost.traverse(c=>{if(c.isMesh){c.material=Array.isArray(c.material)?c.material.map(m=>{m=m.clone();m.transparent=true;m.opacity=.55;return m}):(c.material=c.material.clone(),c.material.transparent=true,c.material.opacity=.55,c.material)}})}
+  if(ED.ghost){ED.ghost.visible=!!at&&ED.tool!=='erase';if(at){ED.ghost.position.set(at.x,gh0(at.x,at.y),at.y);ED.ghost.rotation.y=+(edOpts(ED.tool).rot||0)}}}
+function edCam(){const h=ED.zoom,back=ED.zoom*.55;camera.position.set(ED.cx-Math.cos(ED.yaw)*back,h,ED.cy-Math.sin(ED.yaw)*back);camera.lookAt(ED.cx,0,ED.cy);if(camera.fov!==baseFov){camera.fov=baseFov;camera.updateProjectionMatrix()}}
+function edPalette(){$('edTools').innerHTML=Object.keys(MOBJ).map(k=>`<button data-tool="${k}" title="${MOBJ[k].name}"><i>${MOBJ[k].icon}</i><span>${MOBJ[k].name}</span></button>`).join('')+'<button data-tool="erase" title="Delete"><i>🗑️</i><span>Delete</span></button>'}
+function edTool(t){ED.tool=t;document.querySelectorAll('#edTools button').forEach(b=>b.classList.toggle('on',b.dataset.tool===t));
+  const op=edOpts(t),f=[];const num=(k,l,mn,mx,st)=>f.push(`<label>${l}<input type="number" data-op="${k}" value="${op[k]??''}" min="${mn}" max="${mx}" step="${st||1}"></label>`);
+  if(op.w!==undefined){num('w','Width',4,2000);num('d','Depth',4,2000);num('h','Height',2,1200)}
+  if(op.color!==undefined)f.push(`<label>Colour<input type="color" data-op="color" value="${op.color||'#ffffff'}"></label>`);
+  if(t==='gun'||t==='npc')f.push(`<label>${t==='npc'?'Gun (if hostile)':'Gun'}<select data-op="kind">${(t==='npc'?['']:[]).concat(GUNS).map(g=>`<option value="${g}" ${op.kind===g?'selected':''}>${g?WEAP[g].name:'None'}</option>`).join('')}</select></label>`);
+  if(t==='car')f.push(`<label>Vehicle<select data-op="kind">${Object.keys(SPEC).filter(k=>k!=='cop').map(k=>`<option value="${k}" ${op.kind===k?'selected':''}>${SPEC[k].modName||k}</option>`).join('')}</select></label>`);
+  if(t==='npc')f.push(`<label class="chk"><input type="checkbox" data-op="hostile" ${op.hostile?'checked':''}> Hostile (fights you)</label>`);
+  if(op.value!==undefined)num('value',t==='flag'?'Prize $':'Amount $',0,100000);
+  if(op.text!==undefined)f.push(`<label>${t==='flag'?'Message':'Text'}<input data-op="text" maxlength="40" value="${esc(op.text||'')}"></label>`);
+  if(t==='model'){const ms=Object.keys(MODM);f.push(ms.length?`<label>Model<select data-op="model">${ms.map(n=>`<option ${op.model===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:'<p class="note">Add a mod with .glb or .stl models to use them here.</p>');num('scale','Scale',.05,200,.05)}
+  if(t!=='erase'&&t!=='money'&&t!=='gun')f.push(`<label>Turn<input type="range" data-op="rot" min="0" max="6.28" step="0.0873" value="${op.rot||0}"></label>`);
+  $('edOpts').innerHTML=f.join('')||'<p class="note">'+(t==='erase'?'Click things to delete them.':'')+'</p>';if(ED.ghost){scene.remove(ED.ghost);ED.ghost=null}}
+function edStatus(){const n=ED.list.length;$('edStat').textContent=n+' thing'+(n===1?'':'s')+(ED.dirty?' · not saved':' · saved')+' · '+(ED.map.base==='blank'?'Blank world':'Coral Bay')}
+function edSave(){ED.map.name=($('edName').value||'My map').slice(0,40);ED.map.author=ED.map.author||USER||'';ED.map.objects=ED.list.map(L=>L.o);ED.map.updated=Date.now();saveMaps(upsertMap(ED.map));ED.dirty=false;edStatus();toast('Map saved!');sfx('success')}
+function edExit(play){if(ED.dirty&&!play&&!confirm('Leave without saving your changes?'))return;$('mapEd').hidden=true;document.body.classList.remove('mapediting');ED.on=false;if(ED.ghost){scene.remove(ED.ghost);ED.ghost=null}for(const L of ED.list){if(L.g.parent)L.g.parent.remove(L.g);if(L.solid){const i=MODSOLID.indexOf(L.solid);if(i>=0)MODSOLID.splice(i,1)}}ED.list=[];
+  if(play){const m=ED.map;playMap(m);return}mode='menu';showShell('comm')}
+function playMap(m){const need=m.base==='blank';if(need!==WORLD_BLANK_NOW){try{sessionStorage.setItem('coralWorld',need?'blank':'coral');sessionStorage.setItem('coralMapGo',JSON.stringify({id:m.id,edit:false}))}catch(e){}location.reload();return}
+  begin({});applyMap(m,true);const a=ACCS[USER];if(a){a.lastMap=m.id;saveAccs()}}
+function mapBoot(){let go=null;try{go=JSON.parse(sessionStorage.getItem('coralMapGo')||'null');sessionStorage.removeItem('coralMapGo')}catch(e){}if(!go||!USER)return;const m=maps().find(x=>x.id===go.id);if(!m)return;if(go.edit)openMapMaker(m);else playMap(m)}
+function newMapFromBox(){const name=($('mnName').value||'My map').trim().slice(0,40),base=document.querySelector('input[name=mnBase]:checked').value;$('mapNewOv').hidden=true;
+  const m={id:'map-'+Date.now().toString(36),name,author:USER||'',base,time:'',money:'',description:'',objects:[]};saveMaps(upsertMap(m));openMapMaker(m)}
+function exportMap(m){const o={format:'coralmod',kind:'map',name:m.name,author:m.author,description:m.description||'',version:'1.0',map:m};dl(JSON.stringify(o),m.name.replace(/[^A-Za-z0-9 _-]/g,'')+'.coralmap')}
+function dl(text,name,type){const b=new Blob([text],{type:type||'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+// ================= Mod Community =================
+const CM={items:[],kind:'all',q:'',sort:'new',slide:0,slideT:0,loaded:false,err:''};
+const KINDS={mod:{n:'Mods',i:'🧩',c:'#ff6b4a'},map:{n:'Maps',i:'🗺️',c:'#2a9d8f'},skin:{n:'Skins',i:'🧍',c:'#9b5de5'},texture:{n:'Textures',i:'🎨',c:'#f4a261'},other:{n:'Other',i:'📦',c:'#577590'}};
+function owned(){const a=USER&&ACCS[USER];return a?(a.owned=a.owned||{}):{}}
+function installed(){return store.get('cmInstalled',{})}
+function cmCover(it){if(it.picture)return`<img src="${esc(it.picture)}" alt="" loading="lazy">`;const k=KINDS[it.kind]||KINDS.other;return`<div class="cmph" style="--k:${k.c}"><i>${k.i}</i><b>${esc(it.name)}</b></div>`}
+function cmPrice(it){return it.price>0?`<span class="cmp">🪙 ${fmtC(it.price)}</span>`:'<span class="cmp free">FREE</span>'}
+async function loadCM(force){if(CM.loaded&&!force){renderCM();return}$('cmGrid').innerHTML='<p class="note">Loading the Mod Community…</p>';
+  try{const r=await fetch(COMMUNITY_INDEX+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const l=await r.json();CM.items=(Array.isArray(l)?l:l.items||[]).map((x,i)=>Object.assign({kind:'mod',price:0,added:i},x,{price:Math.max(0,Math.round(+x.price||0)),id:x.id||x.url}));CM.loaded=true;CM.err=''}
+  catch(e){CM.err='Couldn\'t reach the Mod Community. Check your internet connection, then press Refresh.'}renderCM()}
+function cmFiltered(){const q=CM.q.trim().toLowerCase();let l=CM.items.filter(it=>(CM.kind==='all'||it.kind===CM.kind)&&(!q||[it.name,it.description,it.author,it.kind].join(' ').toLowerCase().includes(q)));
+  if(CM.sort==='name')l.sort((a,b)=>a.name.localeCompare(b.name));else if(CM.sort==='cheap')l.sort((a,b)=>a.price-b.price);else if(CM.sort==='dear')l.sort((a,b)=>b.price-a.price);else if(CM.sort==='free')l=l.filter(it=>!it.price);else l.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.added-a.added);return l}
+function renderCM(){showCoral();document.querySelectorAll('#cmKinds button').forEach(b=>b.classList.toggle('on',b.dataset.kind===CM.kind));
+  const l=cmFiltered(),feat=CM.items.filter(it=>it.featured).concat(CM.items.filter(it=>!it.featured&&it.picture)).concat(CM.items).filter((v,i,a)=>a.indexOf(v)===i).slice(0,6);
+  $('cmSlides').innerHTML=feat.map((it,i)=>`<div class="cmslide" data-cm="${esc(it.id)}" style="transform:translateX(${(i-CM.slide)*100}%)">${cmCover(it)}<div class="cmsl"><small>${(KINDS[it.kind]||KINDS.other).i} ${(KINDS[it.kind]||KINDS.other).n.replace(/s$/,'')}${it.author?' · by '+esc(it.author):''}</small><h2>${esc(it.name)}</h2><p>${esc((it.description||'').slice(0,140))}</p>${cmPrice(it)}</div></div>`).join('')||'';
+  $('cmDots').innerHTML=feat.map((_,i)=>`<span class="cmdot ${i===CM.slide?'on':''}" data-dot="${i}"></span>`).join('');$('cmSlider').hidden=!feat.length||!!CM.q||CM.kind!=='all';
+  $('cmCount').textContent=CM.err?'':l.length+' '+(CM.kind==='all'?'items':(KINDS[CM.kind].n.toLowerCase()));
+  $('cmGrid').innerHTML=CM.err?`<p class="note">${CM.err}</p>`:l.length?l.map(it=>`<button class="cmcard" data-cm="${esc(it.id)}"><div class="cmimg">${cmCover(it)}<em style="background:${(KINDS[it.kind]||KINDS.other).c}">${(KINDS[it.kind]||KINDS.other).i} ${(KINDS[it.kind]||KINDS.other).n.replace(/s$/,'')}</em>${owned()[it.id]||installed()[it.id]?'<u>✓ Yours</u>':''}</div><div class="cmtx"><b>${esc(it.name)}</b><small>${it.author?'by '+esc(it.author):'&nbsp;'}</small>${cmPrice(it)}</div></button>`).join(''):`<p class="note">${CM.items.length?'Nothing matches "'+esc(CM.q)+'". Try another word.':'Nothing posted yet. Be the first: press Post!'}</p>`}
+function cmSlideTick(dt){if(curPage!=='comm'||$('cmSlider').hidden)return;if((CM.slideT+=dt)>5){CM.slideT=0;cmGo(CM.slide+1)}}
+function cmGo(i){const n=$('cmSlides').children.length;if(!n)return;CM.slide=(i+n)%n;CM.slideT=0;[...$('cmSlides').children].forEach((el,k)=>el.style.transform=`translateX(${(k-CM.slide)*100}%)`);[...$('cmDots').children].forEach((el,k)=>el.classList.toggle('on',k===CM.slide))}
+function cmOpen(id){const it=CM.items.find(x=>x.id===id);if(!it)return;const k=KINDS[it.kind]||KINDS.other,mine=owned()[it.id]||!it.price,inst=installed()[it.id];
+  $('cmdBody').innerHTML=`<div class="cmdpic">${cmCover(it)}</div><div class="cmdinfo"><small style="color:${k.c}">${k.i} ${k.n.replace(/s$/,'')}</small><h2>${esc(it.name)}</h2><p class="by">${it.author?'by <b>'+esc(it.author)+'</b>':''}${it.version?' · version '+esc(it.version):''}${it.size?' · '+(it.size/1048576>=1?(it.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(it.size/1024))+' KB'):''}</p>
+    <div class="cmdprice">${it.price>0?'🪙 '+fmtC(it.price):'FREE'}</div><p class="desc">${esc(it.description||'No description.')}</p>
+    <div class="cmdbtns"><button class="mega" id="cmdGo">${inst?'✓ Installed · Install again':mine?(it.price>0?'Install':'Get it free'):'Buy for 🪙 '+fmtC(it.price)}</button>${it.kind==='map'&&inst?'<button class="mega alt" id="cmdPlay">Play this map</button>':''}</div>
+    <p class="note" id="cmdMsg">${!mine&&wallet()<it.price?'You have 🪙 '+fmtC(wallet())+'. Earn '+fmtC(it.price-wallet())+' more Coral Money by playing: every new dollar you earn in the game is added.':it.kind==='mod'?'Mods are code. Only install mods from people you trust.':''}</p></div>`;
+  $('cmDetail').hidden=false;$('cmdGo').onclick=()=>cmGet(it);if($('cmdPlay'))$('cmdPlay').onclick=()=>{const m=maps().find(m=>m.cmId===it.id);if(m){$('cmDetail').hidden=true;playMap(m)}}}
+async function cmGet(it){const msg=$('cmdMsg');if(it.price>0&&!owned()[it.id]){if(!spendCoral(it.price)){msg.textContent='Not enough Coral Money yet. You need 🪙 '+fmtC(it.price-wallet())+' more.';sfx('error');return}owned()[it.id]=true;saveAccs();sfx('coin')}
+  msg.textContent='Downloading…';try{const r=await fetch(it.url,{cache:'no-store'});if(!r.ok)throw new Error('download failed');const o=JSON.parse(await r.text());await cmInstall(o,it);const ins=installed();ins[it.id]=true;store.set('cmInstalled',ins);sfx('success');renderCM();if((o.kind||it.kind)==='map')cmOpen(it.id);$('cmdMsg').textContent=cmDoneMsg(o.kind||it.kind)}
+  catch(e){msg.textContent='Something went wrong: '+(e.message||e)+'. Press the button to try again.'}}
+function cmDoneMsg(k){return{mod:'Installed! Press Play → New game or Continue and the mod is on.',map:'Installed! Press "Play this map", or find it on the Play page.',skin:'Installed! Pick it in Settings → Player model.',texture:'Installed! Restart Coral Run (Mods → Apply now) to see the new look.',other:'Saved! Check your Downloads folder.'}[k]||'Done!'}
+async function cmInstall(o,it){const kind=o.kind||it.kind||'mod';
+  if(kind==='mod'){modInstall(o);return}
+  if(kind==='map'){const m=Object.assign({},o.map||{},{id:'cm-'+String(it.id).replace(/[^a-z0-9]/gi,'').slice(-40),cmId:it.id,name:o.name||it.name,author:o.author||it.author||''});saveMaps(upsertMap(m));return}
+  if(kind==='skin'){if(!o.glb)throw new Error('this skin has no model');const sk=(await IDB.get('skins'))||{};const n=String(o.name||it.name).slice(0,30);sk[n]=o.glb;await IDB.set('skins',sk);if(!FOLDER.skins.some(s=>s.name===n))FOLDER.skins.push({name:n,data:o.glb});fillSkinOptions();return}
+  if(kind==='texture'){if(!o.images)throw new Error('this texture pack has no pictures');const tp=(await IDB.get('texpacks'))||{};tp[it.id]={name:o.name||it.name,images:o.images};await IDB.set('texpacks',tp);for(const n in o.images)if(TEXTARGETS[n]===undefined)FOLDER.pics[n]=o.images[n];return}
+  const files=o.files||{};for(const n in files){const a=document.createElement('a');a.href=files[n];a.download=n;document.body.appendChild(a);a.click();a.remove()}}
+
+// ---- posting
+const POST={kind:'mod',pic:'',file:null};
+function openPost(){$('cmPost').hidden=false;$('cpMsg').textContent='';POST.pic='';POST.file=null;$('cpPic').innerHTML='<span>No picture yet</span>';$('cpPrice').value=0;cpKind('mod')}
+function cpKind(k){POST.kind=k;POST.file=null;document.querySelectorAll('#cpKinds button').forEach(b=>b.classList.toggle('on',b.dataset.kind===k));
+  const src={mod:()=>{const l=MODS.filter(m=>!m.folder);return l.length?`<label>Which mod<select id="cpSrc">${l.map((m,i)=>`<option value="${MODS.indexOf(m)}">${esc(m.name)}</option>`).join('')}</select></label>`:'<p class="note">Add or make a mod in the Mods tab first.</p>'},
+    map:()=>{const l=maps();return l.length?`<label>Which map<select id="cpSrc">${l.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}</select></label>`:'<p class="note">Make a map first with Create a map.</p>'},
+    skin:()=>'<label>Skin model (.glb)<input type="file" id="cpFile" accept=".glb"></label><p class="note">A character from Blender, exported as glTF Binary, like the ones in your Player Skins folder.</p>',
+    texture:()=>'<label>Pictures (.png or .jpg)<input type="file" id="cpFile" accept=".png,.jpg,.jpeg,.webp" multiple></label><p class="note">Name each picture after what it replaces: <b>grass</b>, <b>road</b>, <b>sidewalk</b>, <b>sand</b> or <b>water</b> for the ground (tiling pictures, like 64×64), or the name of a picture or button, like <b>Welcome</b> or <b>OK</b>.</p>',
+    other:()=>'<label>Files<input type="file" id="cpFile" multiple></label><p class="note">Anything else, like pictures or sounds. People who get it download the files.</p>'}[k]();
+  $('cpSrcBox').innerHTML=src;const m=k==='mod'&&$('cpSrc')?MODS[+$('cpSrc').value]:k==='map'&&$('cpSrc')?maps().find(x=>x.id===$('cpSrc').value):null;$('cpName').value=m?m.name:'';$('cpDesc').value=m?m.description||'':''}
+async function cpBuild(){const name=$('cpName').value.trim(),desc=$('cpDesc').value.trim(),price=Math.max(0,Math.min(1000000,Math.round(+$('cpPrice').value||0)));if(!name){$('cpMsg').textContent='Give it a name first.';return null}
+  const base={format:'coralmod',kind:POST.kind,name,author:USER||'',description:desc,version:'1.0',price,picture:POST.pic||undefined};const files=$('cpFile')?[...$('cpFile').files]:[];
+  if(POST.kind==='mod'){const m=MODS[+($('cpSrc')||{}).value];if(!m){$('cpMsg').textContent='Pick a mod.';return null}return Object.assign(base,{lang:m.lang||'js',code:m.code,blocks:m.blocks||undefined,models:m.models})}
+  if(POST.kind==='map'){const m=maps().find(x=>x.id===($('cpSrc')||{}).value);if(!m){$('cpMsg').textContent='Pick a map.';return null}return Object.assign(base,{map:Object.assign({},m,{name,description:desc})})}
+  if(!files.length){$('cpMsg').textContent='Pick the file'+(POST.kind==='skin'?'':'s')+' first.';return null}
+  if(POST.kind==='skin')return Object.assign(base,{glb:await readFile(files[0])});
+  if(POST.kind==='texture'){const images={};for(const f of files)images[f.name.replace(/\.[^.]+$/,'')]=await readFile(f);return Object.assign(base,{images})}
+  const fo={};for(const f of files)fo[f.name]=await readFile(f);return Object.assign(base,{files:fo})}
+async function cpPicFrom(file){const src=await readFile(file);POST.pic=await shrinkPic(src);$('cpPic').innerHTML=`<img src="${POST.pic}" alt="">`}
+function shrinkPic(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const W2=640,H2=360,c=document.createElement('canvas');c.width=W2;c.height=H2;const x=c.getContext('2d'),s=Math.max(W2/im.width,H2/im.height);x.drawImage(im,(W2-im.width*s)/2,(H2-im.height*s)/2,im.width*s,im.height*s);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>res('');im.src=src})}
+function shotPic(){try{render(0);const src=renderer.domElement.toDataURL('image/jpeg',.85);shrinkPic(src).then(p=>{POST.pic=p;$('cpPic').innerHTML=`<img src="${p}" alt="">`})}catch(e){$('cpMsg').textContent='Couldn\'t take a picture. Upload one instead.'}}
+async function cpSave(){const o=await cpBuild();if(!o)return;const fn=o.name.replace(/[^A-Za-z0-9 _-]/g,'').trim()||'post';dl(JSON.stringify(o),fn+'.coralmod');
+  $('cpMsg').innerHTML=`Saved <b>${esc(fn)}.coralmod</b> to your Downloads. Now press <b>Upload to the Mod Community</b>, sign in to GitHub if it asks, drag the file in, then press <b>Propose changes</b> (or <b>Commit changes</b>). It shows up here once it's added.`;$('cpUp').hidden=false}
+
+// ---- Mod Community and Map Maker buttons
+$('coralChip').addEventListener('click',()=>{if(!$('shell').hidden)goPage('comm')});
+$('modToComm').addEventListener('click',()=>goPage('comm'));
+$('cmKinds').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(!b)return;CM.kind=b.dataset.kind;sfx('click');renderCM()});
+$('cmQ').addEventListener('input',e=>{CM.q=e.target.value;renderCM()});
+$('cmSort').addEventListener('change',e=>{CM.sort=e.target.value;renderCM()});
+$('cmRefresh').addEventListener('click',()=>loadCM(true));
+$('cmPrev').addEventListener('click',e=>{e.stopPropagation();cmGo(CM.slide-1)});$('cmNext').addEventListener('click',e=>{e.stopPropagation();cmGo(CM.slide+1)});
+$('cmDots').addEventListener('click',e=>{const d=e.target.closest('[data-dot]');if(d){e.stopPropagation();cmGo(+d.dataset.dot)}});
+for(const id of['cmSlides','cmGrid'])$(id).addEventListener('click',e=>{const c=e.target.closest('[data-cm]');if(c){sfx('click');cmOpen(c.dataset.cm)}});
+$('cmdClose').addEventListener('click',()=>$('cmDetail').hidden=true);
+for(const id of['cmDetail','cmPost','mapNewOv'])$(id).addEventListener('mousedown',e=>{if(e.target.id===id)$(id).hidden=true});
+$('cmPostBtn').addEventListener('click',openPost);$('cpClose').addEventListener('click',()=>$('cmPost').hidden=true);
+$('cpKinds').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(b)cpKind(b.dataset.kind)});
+$('cpSrcBox').addEventListener('change',e=>{if(e.target.id==='cpSrc'){if(POST.kind==='mod'){const m=MODS[+e.target.value];if(m){$('cpName').value=m.name;$('cpDesc').value=m.description||''}}else if(POST.kind==='map'){const m=maps().find(x=>x.id===e.target.value);if(m){$('cpName').value=m.name;$('cpDesc').value=m.description||''}}}
+  if(e.target.id==='cpFile'&&e.target.files[0]&&!$('cpName').value)$('cpName').value=e.target.files[0].name.replace(/\.[^.]+$/,'')});
+$('cpPicFile').addEventListener('change',e=>{if(e.target.files[0])cpPicFrom(e.target.files[0]);e.target.value=''});
+$('cpShot').addEventListener('click',shotPic);$('cpSave').addEventListener('click',cpSave);$('cpUp').addEventListener('click',()=>openUrl(COMMUNITY_POST));
+function openMapBox(){openMapMaker(null);const l=maps();$('mnList').innerHTML=l.length?'<p class="lbl" style="margin-top:14px">Your maps</p>'+l.map(m=>`<div class="mrow"><div><b>${esc(m.name)}</b> <small>${m.base==='blank'?'Blank world':'Coral Bay'} · ${(m.objects||[]).length} things${m.cmId?' · from the Mod Community':''}</small></div><div class="mbtns"><button data-medit="${esc(m.id)}">Edit</button><button data-mplay="${esc(m.id)}">Play</button><button data-mexp="${esc(m.id)}">Export</button><button data-mdel="${esc(m.id)}">Delete</button></div></div>`).join(''):''}
+$('cmMap').addEventListener('click',openMapBox);$('pMapMake').addEventListener('click',openMapBox);
+$('mnClose').addEventListener('click',()=>$('mapNewOv').hidden=true);$('mnGo').addEventListener('click',newMapFromBox);
+$('mnName').addEventListener('keydown',e=>{if(e.key==='Enter')newMapFromBox()});
+$('mnList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.medit||b.dataset.mplay||b.dataset.mexp||b.dataset.mdel,m=maps().find(x=>x.id===id);if(!m)return;
+  if(b.dataset.medit){$('mapNewOv').hidden=true;openMapMaker(m)}else if(b.dataset.mplay){$('mapNewOv').hidden=true;playMap(m)}else if(b.dataset.mexp)exportMap(m);
+  else if(confirmBtn(b,'Tap again to delete')){saveMaps(maps().filter(x=>x.id!==id));openMapBox()}});
+$('edTools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b){sfx('click');edTool(b.dataset.tool)}});
+$('edOpts').addEventListener('input',e=>{const k=e.target.dataset.op;if(!k)return;const t=ED.tool;ED.opts[t]=ED.opts[t]||{};ED.opts[t][k]=e.target.type==='checkbox'?e.target.checked:e.target.type==='number'||e.target.type==='range'?+e.target.value:e.target.value});
+$('edName').addEventListener('input',()=>{ED.dirty=true;edStatus()});$('edName').addEventListener('keydown',e=>e.stopPropagation());
+$('edTime').addEventListener('change',e=>{ED.map.time=e.target.value;dayH=e.target.value===''?10:+e.target.value;ED.dirty=true;edStatus()});
+$('edMoney').addEventListener('input',e=>{ED.map.money=e.target.value;ED.dirty=true;edStatus()});$('edMoney').addEventListener('keydown',e=>e.stopPropagation());
+$('edSave').addEventListener('click',edSave);$('edTest').addEventListener('click',()=>{edSave();edExit(true)});$('edExport').addEventListener('click',()=>{edSave();exportMap(ED.map)});$('edExit').addEventListener('click',()=>edExit(false));
+glCv.addEventListener('mousemove',e=>{ED.mx=e.clientX;ED.my=e.clientY});
+glCv.addEventListener('mousedown',e=>{if(mode!=='mapedit')return;e.preventDefault();ED.mx=e.clientX;ED.my=e.clientY;if(e.button===2||ED.tool==='erase'){const at=edGround();if(at)edRemoveAt(at.x,at.y)}else if(e.button===0)edPlace()});
+glCv.addEventListener('contextmenu',e=>{if(mode==='mapedit')e.preventDefault()});
+glCv.addEventListener('wheel',e=>{if(mode!=='mapedit')return;e.preventDefault();ED.zoom=clamp(ED.zoom*(e.deltaY>0?1.15:.87),90,3200)},{passive:false});
+addEventListener('keydown',e=>{if(mode!=='mapedit')return;if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')return;
+  if(e.code==='KeyR'){const t=ED.tool;ED.opts[t]=ED.opts[t]||{};ED.opts[t].rot=((+(edOpts(t).rot||0))+Math.PI/12)%(Math.PI*2);const r=document.querySelector('#edOpts [data-op=rot]');if(r)r.value=ED.opts[t].rot}
+  if((e.ctrlKey||e.metaKey)&&e.code==='KeyS'){e.preventDefault();edSave()}},true);
+// a map picked on the Play page
+function fillPlayMaps(){const sel=$('pMap');if(!sel)return;const cur=sel.value;sel.innerHTML='<option value="">Coral Bay (normal game)</option>'+maps().map(m=>`<option value="${esc(m.id)}">🗺️ ${esc(m.name)}${m.base==='blank'?' (blank world)':''}</option>`).join('');sel.value=[...sel.options].some(o=>o.value===cur)?cur:''}
+$('pNew').addEventListener('click',e=>{const id=$('pMap').value;if(!id)return;e.stopImmediatePropagation();const m=maps().find(x=>x.id===id);if(m)playMap(m)},true);
+
 function start(){
   const go=()=>{paintGround();buildCity();buildMountains();buildAirport();buildRooms();buildHomeRooms();buildLampPools();placeShells();locs();reset({});runMods();curFolderFiles().then(f=>{LOADED_SIG=modSig(f);autoPlayCheck()});mode='menu';$('loading').hidden=true;
-    const sess=store.get('session',null);if(sess&&ACCS[sess]){setUser(sess,true);showShell('home')}else showAuth();
+    const sess=store.get('session',null);if(sess&&ACCS[sess]){setUser(sess,true);showShell('home');setTimeout(mapBoot,200)}else showAuth();
     requestAnimationFrame(loop)};
-  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(()=>loadHumans()).then(()=>loadFolder()).then(()=>{fillSkinOptions();return loadModModels()}).then(()=>setTimeout(go,30));
+  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(()=>loadHumans()).then(()=>loadFolder()).then(()=>loadCommunityStore()).then(()=>{fillSkinOptions();return loadModModels()}).then(()=>setTimeout(go,30));
 }
 $('againBtn').addEventListener('click',()=>{$('bustOv').hidden=true;reset({});mode='play';lockMouse()});
 $('bustMenu').addEventListener('click',()=>{$('bustOv').hidden=true;quitToMenu()});

@@ -54,7 +54,13 @@ h3{font:22px Bungee,sans-serif;margin:24px 0 8px}
 @media(max-width:820px){.dlbox{grid-template-columns:1fr}}
 .steps{line-height:1.75;opacity:.92;padding-left:22px}.steps code,p code{background:rgba(255,255,255,.1);padding:2px 7px;border-radius:6px}
 .note{font-size:14px;opacity:.7}
-.mods{display:grid;gap:10px;margin-top:14px}.mod{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mpic{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 30% 20%,#fff3,var(--k) 50%,#0a0d12);display:flex;align-items:center;justify-content:center}.mpic img{width:100%;height:100%;object-fit:cover}.mpic i{font-style:normal;font-size:56px}
+.mpic em{position:absolute;left:10px;top:10px;font-style:normal;font-weight:900;font-size:12px;padding:4px 9px;border-radius:999px;color:#fff}
+.mbody{padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}.mbody b{font-size:18px}.mbody small{opacity:.7}.mbody p{margin:4px 0 8px;opacity:.85;font-size:15px;flex:1}
+.mfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.mprice{font:30px Bungee,sans-serif;color:var(--sun)}.mprice.free{color:#7dff8a}
+.mod{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
 .mod p{margin:3px 0 0;opacity:.8}.tag{display:inline-block;font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.14);margin-left:6px}
 .up{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0}
 .up div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.up div b{display:block;font:18px Bungee,sans-serif;margin-bottom:6px;color:var(--sun)}.up div span{opacity:.85;line-height:1.5}
@@ -94,7 +100,7 @@ footer{text-align:center;opacity:.55;padding:30px 20px 40px;font-size:14px}
     <div><b>🪵 Craft and climb</b><span>Chop trees for wood, craft ladders and barricades, and smash windows to get in.</span></div>
     <div><b>📱 Phone and apps</b><span>Over 20 apps to install, from a taxi app to a police scanner.</span></div>
     <div><b>👥 Multiplayer</b><span>Join your friends on a server and take on the cops together.</span></div>
-    <div><b>🧩 Mods</b><span>Code any mod you can imagine in C++: new items, recipes, vehicles, guns, apps and rules, with your own 3D models.</span></div>
+    <div><b>🧩 Mods and maps</b><span>Code any mod in C++, build your own maps in the Map Maker, and share them in the Mod Community.</span></div>
   </div>
   <div class="shots"><img src="img/play.jpg" alt="Coral Run gameplay"><img src="img/police.jpg" alt="A police officer climbing a ladder"><img src="img/ladder.jpg" alt="Climbing a ladder up a building"><img src="img/multi.jpg" alt="The multiplayer page"></div>
 </section>
@@ -118,18 +124,18 @@ footer{text-align:center;opacity:.55;padding:30px 20px 40px;font-size:14px}
 </section>
 
 <section class="s" id="mods">
-  <h2>Community <em>mods</em></h2>
-  <p class="lead">Mods made by Coral Run players. Download a <code>.coralmod</code> file, then in Coral Run open <b>Mods → Add mod files…</b>. You can also install them straight from the Coral Community in the game. Mods are code, so only install ones you trust.</p>
+  <h2>Mod <em>Community</em></h2>
+  <p class="lead">Mods, maps, skins and texture packs made by Coral Run players. Open the <b>Mod Community</b> page in the game to install them in one click, and buy paid ones with 🪙 Coral Money, which you earn by playing. Mods are code, so only install ones you trust.</p>
   <div class="mods" id="modList"><p class="note">Loading mods…</p></div>
 </section>
 
 <section class="s" id="upload">
   <h2>Upload <em>your mod</em></h2>
-  <p class="lead">Made something cool? Share it so every Coral Run player can add it to their game.</p>
+  <p class="lead">Made a mod, map, skin or texture pack? Share it, for free or for a price in Coral Money.</p>
   <div class="up">
-    <div><b>1 · Export</b><span>In Coral Run, open <b>Mods</b> and press <b>Export to share</b> next to your mod. This saves one <code>.coralmod</code> file with your code and models.</span></div>
+    <div><b>1 · Make the post</b><span>In Coral Run, open <b>Mod Community</b> and press <b>＋ Post</b>. Pick what you're sharing, set a price, add a cover picture, and press <b>Save the post file</b>.</span></div>
     <div><b>2 · Upload</b><span>Press the button below. You need a free GitHub account. Drop your <code>.coralmod</code> file in, then press <b>Propose changes</b>.</span></div>
-    <div><b>3 · Play</b><span>Once it's checked and accepted, it shows up here and in the Coral Community in everyone's game.</span></div>
+    <div><b>3 · Play</b><span>Once it's added, it shows up here and in the Mod Community in everyone's game.</span></div>
   </div>
   <div class="row"><a class="btn" href="https://github.com/alanz-cyber/coral-run-mods/upload/main/mods">⬆ Upload a mod</a><a class="btn alt" href="https://github.com/alanz-cyber/coral-run-mods">See all mod files</a></div>
   <p class="note">New to modding? Read the <a href="docs/#mg-start"><b>C++ modding guide</b></a> for step-by-step help and examples. It's also in the game.</p>
@@ -144,7 +150,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)documen
 secs.forEach(s=>io.observe(s));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 fetch('https://raw.githubusercontent.com/alanz-cyber/coral-run-mods/main/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(list=>{
-  document.getElementById('modList').innerHTML=list.length?list.map(m=>`<div class="mod"><div><b>${esc(m.name)}</b><span class="tag">${esc(m.lang||'mod')}</span><p>${esc(m.description||'')}${m.author?' · by '+esc(m.author):''}</p></div><a class="btn alt getmod" href="${esc(m.url)}" data-name="${esc(m.name)}">⬇ Get mod</a></div>`).join(''):'<p class="note">No mods posted yet. Be the first!</p>'}).catch(()=>{document.getElementById('modList').innerHTML='<p class="note">Couldn\'t load the mod list right now.</p>'});
+  const K={mod:['🧩','Mod','#ff6b4a'],map:['🗺️','Map','#2a9d8f'],skin:['🧍','Skin','#9b5de5'],texture:['🎨','Texture pack','#f4a261'],other:['📦','Other','#577590']};document.getElementById('modList').innerHTML=list.length?list.map(m=>{const k=K[m.kind]||K.mod;return`<div class="mcard"><div class="mpic" style="--k:${k[2]}">${m.picture?`<img src="${esc(m.picture)}" alt="" loading="lazy">`:`<i>${k[0]}</i>`}<em style="background:${k[2]}">${k[0]} ${k[1]}</em></div><div class="mbody"><b>${esc(m.name)}</b><small>${m.author?'by '+esc(m.author):''}</small><p>${esc((m.description||'').slice(0,140))}</p><div class="mfoot"><span class="mprice${m.price>0?'':' free'}">${m.price>0?'🪙 '+Number(m.price).toLocaleString():'FREE'}</span>${m.price>0?'<span class="note">Buy it in the game with Coral Money</span>':`<a class="btn alt getmod" href="${esc(m.url)}" data-name="${esc(m.name)}">⬇ Get</a>`}</div></div></div>`}).join(''):'<p class="note">Nothing posted yet. Be the first!</p>'}).catch(()=>{document.getElementById('modList').innerHTML='<p class="note">Couldn\'t load the mod list right now.</p>'});
 // GitHub sends .coralmod files as plain text, so the browser would just show them. Fetch the file and save it instead.
 document.addEventListener('click',e=>{const a=e.target.closest('.getmod');if(!a)return;e.preventDefault();const old=a.textContent;a.textContent='Downloading…';
   fetch(a.href,{cache:'no-store'}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{const u=URL.createObjectURL(new Blob([b],{type:'application/octet-stream'})),l=document.createElement('a');l.href=u;l.download=a.dataset.name.replace(/[^\w\- ]+/g,'')+'.coralmod';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);a.textContent='✓ Downloaded'}).catch(()=>{a.textContent=old;location.href=a.href})});

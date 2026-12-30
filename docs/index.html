@@ -39,7 +39,7 @@ body{margin:0;background:#0a0d12;color:#eef6f8;font-family:Nunito,system-ui,sans
 <header class="top"><a class="logo" href="../"><img src="../img/icon.png" alt="">Coral Run</a>
 <nav><a href="../play/">▶ Play</a><a href="../#about">About</a><a href="../#download">Download</a><a href="../#mods">Mods</a><a href="../#upload">Upload</a><a class="on" href="./">Docs</a></nav></header>
 <div class="mgwrap">
-    <nav class="mgnav"><h2>Documentation</h2><b class="mgcat">Playing</b><a data-mg="dc-start">Getting started</a><a data-mg="dc-controls">Controls</a><a data-mg="dc-money">Money, stores, guns</a><a data-mg="dc-police">Police and hiding</a><a data-mg="dc-travel">Vehicles and flying</a><a data-mg="dc-devices">Phone, laptop, apps</a><a data-mg="dc-craft">Wood, crafting, ladders</a><a data-mg="dc-homes">Apartments</a><a data-mg="dc-missions">Missions and shells</a><a data-mg="dc-multi">Multiplayer</a><b class="mgcat">Your Coral Run folder</b><a data-mg="dc-folder">Skins, materials, models</a><b class="mgcat">Modding in C++</b>
+    <nav class="mgnav"><h2>Documentation</h2><b class="mgcat">Playing</b><a data-mg="dc-start">Getting started</a><a data-mg="dc-controls">Controls</a><a data-mg="dc-money">Money, stores, guns</a><a data-mg="dc-police">Police and hiding</a><a data-mg="dc-travel">Vehicles and flying</a><a data-mg="dc-devices">Phone, laptop, apps</a><a data-mg="dc-craft">Wood, crafting, ladders</a><a data-mg="dc-homes">Apartments</a><a data-mg="dc-missions">Missions and shells</a><a data-mg="dc-multi">Multiplayer</a><a data-mg="dc-comm">Mod Community and Coral Money</a><a data-mg="dc-maps">Making maps</a><b class="mgcat">Your Coral Run folder</b><a data-mg="dc-folder">Skins, materials, models</a><b class="mgcat">Modding in C++</b>
       <a data-mg="mg-start">1. What you need</a><a data-mg="mg-first">2. Your first C++ mod</a><a data-mg="mg-cpp">3. C++ in Coral Run</a><a data-mg="mg-map">4. Map and units</a><a data-mg="mg-api">5. Every game command</a><a data-mg="mg-keys">6. Key codes</a><a data-mg="mg-lists">7. Sounds, cars, guns, apps</a><a data-mg="mg-blender">8. Models (Blender, STL)</a><a data-mg="mg-ex">9. Examples</a><a data-mg="mg-fix">10. Errors, sharing, safety</a><a data-mg="mg-any">11. Make any mod</a><b class="mgcat">Other ways to mod</b><a data-mg="mg-blocks">Coral Blocks (no typing)</a><a data-mg="mg-py">Python mods</a><a data-mg="mg-js">JavaScript mods</a>
       </nav>
     <div class="mgbody" id="mgBody">
@@ -111,6 +111,27 @@ body{margin:0;background:#0a0d12;color:#eef6f8;font-family:Nunito,system-ui,sans
 <section id="dc-multi"><h3>Multiplayer</h3>
 <p>On the Multiplayer page, click <b>Start server</b> to host, or <b>Join</b> a server in the list. It works with friends on the same Wi-Fi. Over the internet, the host forwards TCP port 47777 on their router and friends type the host's public IP address into "Join by address". Press <b>T</b> to chat and hold <b>Tab</b> to see who's playing. Mods only change your own game, so other players don't see them.</p></section>
 
+<section id="dc-comm"><h3>Mod Community and Coral Money</h3>
+<p>The <b>Mod Community</b> page is where players share what they make: <b>mods</b>, <b>maps</b>, <b>skins</b> (player characters), <b>texture packs</b> (new looks for the ground, pictures and buttons) and <b>other</b> files.</p>
+<ul><li>Scroll through everything, or use the slider at the top to see featured posts. The arrows and dots move it.</li>
+<li>Type in the search box to find something, pick a type (Mods, Maps, Skins, Textures, Other), or sort by newest, name or price.</li>
+<li>Click anything to see its big picture, description, author and price. Then press <b>Get it free</b> or <b>Buy</b>, and it installs. Skins appear in <b>Settings → Player model</b>, maps on the <b>Play</b> page, and texture packs after you restart.</li></ul>
+<h4>Coral Money 🪙</h4>
+<p>Coral Money is the game's own pretend money, saved in your account. Every <b>new</b> dollar you earn while playing (robbing, jobs, missions, picking up cash, map prizes) is also added to your Coral Money. Spending money in the game doesn't take any away. Your balance shows at the top of every page. Spend it on posts that have a price.</p>
+<h4>Posting</h4>
+<ol><li>On the Mod Community page, press <b>＋ Post</b>.</li>
+<li>Pick the type, then the mod or map (or pick the files for a skin, texture pack or other).</li>
+<li>Give it a name, a description, and a price in Coral Money (0 makes it free). The price shows in big text.</li>
+<li>Add a cover picture: upload one, or press <b>Use the game screen</b>.</li>
+<li>Press <b>Save the post file</b>, then <b>Upload to the Mod Community</b>. Sign in to GitHub, drag the file in and press <b>Propose changes</b>. It appears once it's added.</li></ol>
+<p>Texture packs: name each picture after what it replaces. <b>grass</b>, <b>road</b>, <b>sidewalk</b>, <b>sand</b> and <b>water</b> change the ground (use small tiling pictures, like 64×64). Any other name replaces the picture or button with that name, like <b>Welcome</b> or <b>OK</b>.</p></section>
+<section id="dc-maps"><h3>Making maps</h3>
+<p>Press <b>🗺️ Create a map</b> on the Mod Community or Play page. Name your map and choose to build on <b>Coral Bay</b> (the whole city) or a <b>Blank world</b> (just grass and roads).</p>
+<table><tr><th>Control</th><th>What it does</th></tr>
+<tr><td>Click</td><td>Place the selected thing</td></tr><tr><td>Right-click</td><td>Delete the thing under the mouse (or use the 🗑️ Delete tool)</td></tr>
+<tr><td>W A S D / arrows</td><td>Move around</td></tr><tr><td>Q / E</td><td>Turn the view</td></tr><tr><td>Mouse wheel</td><td>Zoom in and out</td></tr><tr><td>R</td><td>Turn the thing you're placing</td></tr><tr><td>Ctrl + S</td><td>Save</td></tr></table>
+<p>Things you can place: buildings, walls, ramp blocks and rocks (all solid, with any size and colour), trees you can chop, guns, vehicles, money, people (friendly or hostile), signs with your own text, lights, finish flags (with a message and a cash prize), models from your mods, and the start point where players begin.</p>
+<p>At the top, choose the time of day and how much money players start with. <b>▶ Play it</b> saves and starts your map. <b>⬇ Export</b> saves it as a file, and <b>＋ Post</b> on the Mod Community page shares it. To play a map later, pick it in the <b>Map</b> list on the Play page, then press <b>New game</b>.</p></section>
 <section id="dc-folder"><h3>Your Coral Run folder</h3>
 <p>When you install or update Coral Run, it makes a folder called <b>Coral Run</b> plus the version number (for example <code>Coral Run 2.10</code>) in your <b>Documents</b>. Everything in it can be changed: swap in your own files, or use mod code to use them. To open it, press <b>Open my Coral Run folder</b> on the Play page.</p>
 <table><tr><th>Folder</th><th>What's inside</th><th>What you can do</th></tr>
