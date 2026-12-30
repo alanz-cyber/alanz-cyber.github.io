@@ -375,7 +375,7 @@ header p{margin:0;color:var(--sand);font-weight:700}
       <div class="page" id="pg-docs" hidden>
 <div class="mgwrap">
     <nav class="mgnav"><h2>Documentation</h2><b class="mgcat">Playing</b><a data-mg="dc-start">Getting started</a><a data-mg="dc-controls">Controls</a><a data-mg="dc-money">Money, stores, guns</a><a data-mg="dc-police">Police and hiding</a><a data-mg="dc-travel">Vehicles and flying</a><a data-mg="dc-devices">Phone, laptop, apps</a><a data-mg="dc-craft">Wood, crafting, ladders</a><a data-mg="dc-homes">Apartments</a><a data-mg="dc-missions">Missions and shells</a><a data-mg="dc-multi">Multiplayer</a><b class="mgcat">Your Coral Run folder</b><a data-mg="dc-folder">Skins, materials, models</a><b class="mgcat">Modding in C++</b>
-      <a data-mg="mg-start">1. What you need</a><a data-mg="mg-first">2. Your first C++ mod</a><a data-mg="mg-cpp">3. C++ in Coral Run</a><a data-mg="mg-map">4. Map and units</a><a data-mg="mg-api">5. Every game command</a><a data-mg="mg-keys">6. Key codes</a><a data-mg="mg-lists">7. Sounds, cars, guns, apps</a><a data-mg="mg-blender">8. Models (Blender, STL)</a><a data-mg="mg-ex">9. Examples</a><a data-mg="mg-fix">10. Errors, sharing, safety</a><b class="mgcat">Other ways to mod</b><a data-mg="mg-blocks">Coral Blocks (no typing)</a><a data-mg="mg-py">Python mods</a><a data-mg="mg-js">JavaScript mods</a>
+      <a data-mg="mg-start">1. What you need</a><a data-mg="mg-first">2. Your first C++ mod</a><a data-mg="mg-cpp">3. C++ in Coral Run</a><a data-mg="mg-map">4. Map and units</a><a data-mg="mg-api">5. Every game command</a><a data-mg="mg-keys">6. Key codes</a><a data-mg="mg-lists">7. Sounds, cars, guns, apps</a><a data-mg="mg-blender">8. Models (Blender, STL)</a><a data-mg="mg-ex">9. Examples</a><a data-mg="mg-fix">10. Errors, sharing, safety</a><a data-mg="mg-any">11. Make any mod</a><b class="mgcat">Other ways to mod</b><a data-mg="mg-blocks">Coral Blocks (no typing)</a><a data-mg="mg-py">Python mods</a><a data-mg="mg-js">JavaScript mods</a>
       </nav>
     <div class="mgbody" id="mgBody">
 <section id="dc-start"><h3>Getting started</h3>
@@ -874,6 +874,97 @@ void onKey(string key) {
 <h4>Sharing</h4><ol><li>Make the .coralmod file in one of the two ways above.</li><li>Send it to a friend.</li><li>They click <b>Add mod files…</b>, pick it, and press Play.</li></ol>
 <p>To share with everyone, post it to the Coral Community: press <b>Post</b> in the Mods tab, or use <b>Upload</b> on alanz-cyber.github.io.</p>
 <h4>Staying safe</h4><ul><li>A mod is real code and can do anything the game can. Only add mods from people you trust.</li><li>Read a mod's code before adding it. Don't use one with long lines of jumbled letters you can't read.</li><li>Never put passwords or personal details in a mod.</li><li>If the game breaks after adding a mod, untick it here and restart.</li></ul></section>
+<section id="mg-any"><h3>11. Make any mod you can think of</h3>
+<p>Coral Run mods work like big game mods: your code can react to anything that happens, stop it from happening, add brand new things, and reach inside the game to change how it works.</p>
+<h4>Events: react to anything</h4>
+<p>Use <code>api.on("event", [](auto e) { ... });</code> to run code when something happens. <code>e</code> holds the details. For events marked <b>can stop</b>, <code>return false;</code> stops it from happening, and changing a value in <code>e</code> changes what happens.</p>
+<table><tr><th>Event</th><th>When</th><th>What's in <code>e</code></th><th>Can stop?</th></tr>
+<tr><td><code>"start"</code></td><td>Once, after every mod has loaded</td><td></td><td></td></tr>
+<tr><td><code>"update"</code></td><td>About 60 times a second</td><td><code>e.dt</code> seconds since last time</td><td></td></tr>
+<tr><td><code>"key"</code></td><td>A key is pressed</td><td><code>e.key</code>, like <code>"KeyG"</code></td><td>Yes</td></tr>
+<tr><td><code>"attack"</code></td><td>The player punches, shoots or uses an item</td><td><code>e.weapon</code></td><td>Yes</td></tr>
+<tr><td><code>"hit"</code></td><td>The player hits a person, cop or vehicle</td><td><code>e.type</code> (person, cop, clerk, vehicle, player), <code>e.damage</code> (change it!), <code>e.health</code>, <code>e.x</code>, <code>e.y</code>, <code>e.ref</code></td><td>Yes</td></tr>
+<tr><td><code>"kill"</code></td><td>Someone the player hit goes down</td><td><code>e.type</code>, <code>e.x</code>, <code>e.y</code>, <code>e.weapon</code></td><td></td></tr>
+<tr><td><code>"hurt"</code></td><td>The player gets hurt</td><td><code>e.amount</code> (change it!)</td><td>Yes</td></tr>
+<tr><td><code>"death"</code> / <code>"respawn"</code></td><td>The player goes down / comes back</td><td></td><td></td></tr>
+<tr><td><code>"crime"</code></td><td>The player is about to get wanted stars</td><td><code>e.stars</code> (change it!), <code>e.current</code></td><td>Yes</td></tr>
+<tr><td><code>"enterCar"</code> / <code>"exitCar"</code></td><td>Getting in or out of a vehicle</td><td><code>e.kind</code>, <code>e.ref</code></td><td>Yes</td></tr>
+<tr><td><code>"enterBuilding"</code> / <code>"exitBuilding"</code></td><td>Going into or out of a store, lobby or apartment</td><td><code>e.name</code>, <code>e.type</code></td><td>Yes</td></tr>
+<tr><td><code>"chop"</code> / <code>"treeDown"</code></td><td>Hitting a tree / a tree falling</td><td><code>e.hitsLeft</code> / <code>e.wood</code> (change it!)</td><td>chop: yes</td></tr>
+<tr><td><code>"craft"</code></td><td>Making something in the crafting menu</td><td><code>e.item</code>, <code>e.needs</code></td><td>Yes</td></tr>
+<tr><td><code>"pickup"</code></td><td>Picking up a gun or ammo</td><td><code>e.gun</code>, <code>e.ammo</code></td><td>Yes</td></tr>
+<tr><td><code>"buy"</code></td><td>Buying something in a store</td><td><code>e.item</code>, <code>e.name</code>, <code>e.price</code></td><td>Yes</td></tr></table>
+<h4>Add your own things</h4>
+<table><tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>api.addItem({id, name, icon, picture, onUse, cooldown})</code></td><td>A new item for the hotbar and crafting. <code>icon</code> is an emoji, or use <code>picture</code> for a picture from your Coral Run folder. <code>onUse</code> runs when you press F while holding it. Return <code>true</code> to use one up</td></tr>
+<tr><td><code>api.addRecipe({item, needs: {wood: 2, rock: 1}, makes, description})</code></td><td>A new crafting recipe. <code>needs</code> can use any items, even ones from your mod</td></tr>
+<tr><td><code>api.giveItem("rock", 3)</code>, <code>api.count("rock")</code></td><td>Give items, or check how many the player has</td></tr>
+<tr><td><code>api.addVehicle({id, name, base, speed, health, size, color})</code></td><td>A new vehicle type. <code>base</code> is <code>"car"</code>, <code>"sport"</code>, <code>"truck"</code> or <code>"cruiser"</code>. Spawn it with <code>spawnCar("yourid")</code></td></tr>
+<tr><td><code>api.spawnPerson({x, y, health, hostile, gun, name})</code></td><td>Add a person to the world. <code>hostile: true</code> makes them fight you</td></tr>
+<tr><td><code>api.addGun</code>, <code>api.addApp</code>, <code>api.place</code></td><td>New guns, phone apps and models (section 5)</td></tr></table>
+<h4>Change the world</h4>
+<table><tr><td><code>api.stars = 0;</code></td><td>Set the wanted level (0 to 5). 0 makes the police give up</td></tr>
+<tr><td><code>api.teleport(x, y);</code></td><td>Move the player (and their car)</td></tr>
+<tr><td><code>api.damage(10);</code></td><td>Hurt the player</td></tr>
+<tr><td><code>api.people</code>, <code>api.cops</code>, <code>api.vehicles</code></td><td>Lists of everyone and everything nearby. Each has <code>x</code>, <code>y</code> and <code>hp</code> you can change</td></tr></table>
+<h4>The whole game: <code>api.game</code></h4>
+<p>For mods that need to change anything at all, <code>api.game</code> gives you the game itself: <code>player</code>, <code>people</code>, <code>cops</code>, <code>vehicles</code>, <code>shops</code>, <code>homes</code>, <code>buildings</code>, <code>trees</code>, <code>ladders</code>, <code>weapons</code>, <code>items</code>, <code>recipes</code>, <code>vehicleTypes</code>, <code>scene</code> and <code>camera</code>, plus game functions like <code>breakGlass(x, y, height)</code>, <code>spawnCar(kind)</code>, <code>addStars(n)</code>, <code>getGun(id, ammo)</code> and <code>pop(x, y, "TEXT")</code>. For example, <code>api.game.weapons["pistol"].dmg = 10;</code> makes the pistol much stronger, and <code>api.game.player.armor = 100;</code> gives you full armour. These are the game's real insides, so a mistake here can break your game until you turn the mod off.</p>
+<h4>Example: Survival Pack</h4>
+<pre>// name: Survival Pack
+// author: Alan
+// description: Rocks from trees, a smoke bomb you can craft, a rocket car, and tougher skin
+
+#include &lt;string&gt;
+using namespace std;
+
+int crimes = 0;
+
+void onStart() {
+    // new items
+    api.addItem({id: "rock", name: "Rock", icon: "🪨"});
+    api.addItem({id: "bomb", name: "Smoke Bomb", icon: "💣",
+        onUse: [](auto e) {
+            api.stars = 0;
+            sound("crash");
+            toast("Poof! The police lost you.");
+            return true;   // uses up one bomb
+        }});
+
+    // a crafting recipe using your new item
+    api.addRecipe({item: "bomb", needs: {wood: 1, rock: 2},
+                   description: "Throw it to make the police lose you"});
+
+    // a new vehicle: press K to spawn it
+    api.addVehicle({id: "rocketcar", name: "Rocket Car", base: "sport", speed: 16, color: "#ff2d55"});
+
+    // events
+    api.on("chop", [](auto e) {
+        if (rand() % 2 == 0) {
+            api.giveItem("rock", 1);
+            toast("You found a rock!");
+        }
+    });
+    api.on("hurt", [](auto e) {
+        e.amount = e.amount / 2;   // take half damage
+    });
+    api.on("crime", [](auto e) {
+        crimes++;
+        cout &lt;&lt; "Crimes so far: " &lt;&lt; crimes &lt;&lt; endl;
+    });
+    api.on("enterBuilding", [](auto e) {
+        if (e.type == "guns" &amp;&amp; stars() &gt; 0) {
+            toast("The gun store won't let you in while you're wanted!");
+            return false;  // stops you going in
+        }
+        return true;
+    });
+}
+
+void onKey(string key) {
+    if (key == "KeyK") spawnCar("rocketcar");
+}</pre>
+<p>Chop trees to collect wood and rocks, press <b>C</b> to craft a smoke bomb, hold it with <b>Q</b>, and press <b>F</b> to use it.</p>
+</section>
 <section id="mg-blocks"><h3>Coral Blocks: make a mod with no typing</h3>
 <p>Coral Blocks lets you build mods by dragging blocks together, like a puzzle. Click <b>Make a mod with blocks</b> in the Mods tab.</p>
 <ol><li>Drag an orange <b>Events</b> block onto the grid, such as "when key G is pressed". Events decide <i>when</i> things happen.</li>
@@ -1712,7 +1803,7 @@ function placeTraffic(c,snap){const a=c.ai,A=node(a.i,a.j),B=node(a.i+DX[a.d],a.
 function findSpot(min,max,ok,o=P){for(let i=0;i<60;i++){const a=rnd()*Math.PI*2,d=min+rnd()*(max-min),x=o.x+Math.cos(a)*d,y=o.y+Math.sin(a)*d;if(ok(x,y))return{x,y}}return null}
 const START_SHOP=()=>shops[0];
 function randPickup(){const s=randTile(rnd()<.75?SIDE:rnd()<.5?PARK:SAND);return{x:s.x,y:s.y,kind:pick(GUN_DROP)}}
-function getGun(id,amt){const w=WEAP[id];if(!G.guns[id]){G.guns[id]=true;P.weapon=id;toast('You got a '+w.name.toLowerCase()+'! Click or F to shoot. Q or 1–7 to switch.',3200)}else pop(P.x,P.y,'+'+amt+' '+w.name.toUpperCase()+' AMMO','#ffd23f');P.ammo[id]=(P.ammo[id]||0)+amt}
+function getGun(id,amt){if(modEmit('pickup',{gun:id,ammo:amt})===false)return;const w=WEAP[id];if(!G.guns[id]){G.guns[id]=true;P.weapon=id;toast('You got a '+w.name.toLowerCase()+'! Click or F to shoot. Q or 1–7 to switch.',3200)}else pop(P.x,P.y,'+'+amt+' '+w.name.toUpperCase()+' AMMO','#ffd23f');P.ammo[id]=(P.ammo[id]||0)+amt}
 function reset(d={}){clearInterval(typeof deadTimer!=='undefined'?deadTimer:0);['deadOv','bustOv','pauseOv','shopOv','jobsOv','helpOv'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
   [...peds,...cars,...cops,...coins,...pickups,...targets].forEach(rm);
   const s0=START_SHOP();
@@ -1742,18 +1833,18 @@ function reset(d={}){clearInterval(typeof deadTimer!=='undefined'?deadTimer:0);[
 const toastEl=document.getElementById('toast');let toastTimer;
 function toast(m,ms=2800){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('on'),ms)}
 function pop(x,y,txt,col='#fff',h=40){pops.push({x,y,txt,col,t:.8,h})}
-function addStars(n){if(stars<5)sfx('star');const b=stars;stars=Math.min(5,stars+n);if(stats)stats.maxStars=Math.max(stats.maxStars||0,stars);seen=0;lastSeen={x:P.x,y:P.y};if(stars>b)flashStars=3;if(P.hidden){P.hidden=null}}
+function addStars(n){{const ev={stars:n,current:stars};if(modEmit('crime',ev)===false)return;n=ev.stars}if(stars<5)sfx('star');const b=stars;stars=Math.min(5,stars+n);if(stats)stats.maxStars=Math.max(stats.maxStars||0,stars);seen=0;lastSeen={x:P.x,y:P.y};if(stars>b)flashStars=3;if(P.hidden){P.hidden=null}}
 const nearHide=()=>hides.find(h=>Math.hypot(h.x-P.x,h.y-P.y)<38)||null;
-function hurt(n){if(mode==='menu'||mode==='busted')return;sfx('hurt',.6);if(P.armor>0){const a=Math.min(P.armor,n*.7);P.armor-=a;n-=a}P.hp-=n;P.hurtT=.3;P.regen=0;if(P.hp<=0&&!P.down)P.down=true}
+function hurt(n){if(mode==='menu'||mode==='busted')return;{const ev={amount:n};if(modEmit('hurt',ev)===false)return;n=ev.amount}sfx('hurt',.6);if(P.armor>0){const a=Math.min(P.armor,n*.7);P.armor-=a;n-=a}P.hp-=n;P.hurtT=.3;P.regen=0;if(P.hp<=0&&!P.down){P.down=true;modEmit('death',{})}}
 function knockedOut(){if(mode!=='play'&&mode!=='paused')return;P.down=true;mode='dead';closeDev();closeChat();['shopOv','jobsOv','helpOv','pauseOv'].forEach(id=>$(id).hidden=true);shopOpen=null;
   if(MIS)misFail('You passed out.');if(lastHitBy&&time-lastHitBy.t<3)netSend({t:'ko',by:lastHitBy.id});lastHitBy=null;sfx('busted');unlock();
   $('deadOv').hidden=false;let n=5;$('deadCount').textContent=n;clearInterval(deadTimer);deadTimer=setInterval(()=>{n--;$('deadCount').textContent=n;if(n<=0)respawn()},1000)}
 let deadTimer=null;
 function unstick(){if(mode!=='play'||!P||P.car||P.store)return;if(free(P.x,P.y,6))return;
   const s=findSpot(10,400,(x,y)=>free(x,y,9))||(DOCKS.length?{x:nearestDock().x,y:nearestDock().y}:nearHosp());P.x=s.x;P.y=s.y;P.z=0}
-function respawn(){clearInterval(deadTimer);if(mode!=='dead')return;$('deadOv').hidden=true;P.down=false;if(lastHitBy&&time-lastHitBy.t<3)netSend({t:'ko',by:lastHitBy.id});lastHitBy=null;sfx('busted');P.money=Math.floor(P.money/2);P.hp=100;P.armor=0;if(P.car)P.car=null;P.store=null;{const h=nearHosp();P.x=h.x;P.y=h.y;}P.ang=Math.PI/2;P.weapon='fists';G.guns={};P.ammo={};P.hidden=null;P.z=0;P.vz=0;P.roof=null;P.winBack=null;selfie=false;bust=0;camYaw=P.ang;clearCops();peds.forEach(p=>p.angry=false);mode='play';lockMouse();toast('You woke up at the hospital. They kept half your cash and your guns.',3500)}
+function respawn(){clearInterval(deadTimer);if(mode!=='dead')return;setTimeout(()=>modEmit('respawn',{}),0);$('deadOv').hidden=true;P.down=false;if(lastHitBy&&time-lastHitBy.t<3)netSend({t:'ko',by:lastHitBy.id});lastHitBy=null;sfx('busted');P.money=Math.floor(P.money/2);P.hp=100;P.armor=0;if(P.car)P.car=null;P.store=null;{const h=nearHosp();P.x=h.x;P.y=h.y;}P.ang=Math.PI/2;P.weapon='fists';G.guns={};P.ammo={};P.hidden=null;P.z=0;P.vz=0;P.roof=null;P.winBack=null;selfie=false;bust=0;camYaw=P.ang;clearCops();peds.forEach(p=>p.angry=false);mode='play';lockMouse();toast('You woke up at the hospital. They kept half your cash and your guns.',3500)}
 function clearCops(){const pw=!!(NET.ws&&NET.hostOn&&[...NET.peers.values()].some(p=>p.s.st>0&&time-p.last<3));stars=0;if(pw)return;cops.forEach(rm);cops=[];cars=cars.filter(c=>{if(c.kind==='cop'&&c!==P.car){rm(c);return false}return true});if(HELI)heliRemove()}
-function exitCar(forced){const c=P.car;if(!c)return;let ok=false;
+function exitCar(forced){const c=P.car;if(!c)return;if(!forced&&modEmit('exitCar',{kind:c.kind,ref:c})===false)return;let ok=false;
   for(const s of[-1,1,0,2])for(const r of[32,48,64]){if(ok)break;const a=c.ang+s*Math.PI/2,x=c.x+Math.cos(a)*r,y=c.y+Math.sin(a)*r;if(free(x,y,9)){P.x=x;P.y=y;ok=true}}
   if(!ok&&SPEC[c.kind].water&&c.hp>0){toast('Get closer to land (like a dock) to get off.');return}
   if(!ok&&SPEC[c.kind].water){const d=nearestDock(c);P.x=d.x;P.y=d.y;toast('You swam back to the dock!')}
@@ -1890,6 +1981,8 @@ document.addEventListener('fullscreenchange',()=>{document.getElementById('fsBtn
 // ================= combat =================
 function attack(){
   if(P.car||P.cd>0)return;
+  if(P.item&&ITEMS[P.item]&&ITEMS[P.item].use&&!P.climb){P.cd=ITEMS[P.item].cooldown??.4;const it=ITEMS[P.item];try{if(it.use({item:P.item,x:P.x,y:P.y,angle:P.ang})===true){inv()[P.item]=Math.max(0,inv()[P.item]-1);if(!inv()[P.item])P.item=null;refreshHot()}}catch(e){toast('Mod item crashed: '+e.message)}return}
+  if(modEmit('attack',{weapon:P.item||P.weapon})===false){P.cd=.3;return}
   if(P.item==='ladder'&&!P.climb){P.cd=.5;placeLadder();return}
   if(P.item==='barricade'&&!P.climb){P.cd=.5;placeBarricade();return}
   if(P.item&&!P.climb){return punch()}
@@ -1922,7 +2015,9 @@ function punch(){
   if(tgt.cop){tgt.stun=1.5;if(tgt.hp<=0)tgt.ko=6;addStars(1);toast('You punched a cop!')}
   else{tgt.angry=true;tgt.calm=0;tgt.flee=0;if(tgt.hp<=0){tgt.ko=7;stats.kills++;coins.push({x:tgt.x+12,y:tgt.y+4,v:5+Math.floor(rnd()*16)});if(tgt.armed){dropGun(tgt,tgt.armed);tgt.armed=null}}}
 }
-function hitEntity(e,dmg){
+function hitEntity(e,dmg){{const ev=Object.assign(entInfo(e),{damage:dmg,weapon:P.weapon});if(modEmit('hit',ev)===false)return;dmg=ev.damage}
+  const __alive=!e.dead;try{return hitEntity0(e,dmg)}finally{if(__alive&&e.dead)modEmit('kill',Object.assign(entInfo(e),{weapon:P.weapon}))}}
+function hitEntity0(e,dmg){
   if(e.veh){const c=e.veh;c.hp-=dmg*3;pop(e.x,e.y,'CLANK','#cfd6dc',24);if(c.ai&&rnd()<.4){c.ai=null}if(c.kind==='cop')addStars(rnd()<.3?1:0);return}
   if(e.heli){if(HELI){HELI.hp-=dmg;pop(e.x,e.y,'CLANK','#cfd6dc',150);if(HELI.hp<=0){HELI.down=true;banner('HELICOPTER DOWN','','#ffd23f')}}return}
   if(e.netheli){netSend({t:'hitcop',id:0,dmg});return}
@@ -1945,11 +2040,11 @@ function addTracer(x1,y1,z1,x2,y2,z2,col){const g=new THREE.BufferGeometry().set
 // ================= stores =================
 function nearDoor(){if(P.car||P.store)return null;return shops.find(s=>Math.hypot(P.x-s.door.x,P.y-s.door.y)<46)||RES.find(s=>Math.hypot(P.x-s.door.x,P.y-s.door.y)<40)||null}
 function nearCar(){if(P.store)return null;let best=null,bd=46;for(const c of cars){if(c.kind==='cop'||c.hp<=0)continue;const d=dist(c,P);if(d<bd){bd=d;best=c}}return best}
-function enterStore(s){sfx('door');P.roof=null;const r=roomOf(s);P.store=s;P.x=r.door.x;P.y=r.door.y-12;P.ang=-Math.PI/2;camYaw=P.ang;P.z=0;rob=0;alarm=0;
+function enterStore(s){if(modEmit('enterBuilding',{name:s.name,type:s.stype,ref:s})===false)return;sfx('door');P.roof=null;const r=roomOf(s);P.store=s;P.x=r.door.x;P.y=r.door.y-12;P.ang=-Math.PI/2;camYaw=P.ang;P.z=0;rob=0;alarm=0;
   const c=r.clerk;c.gone=s.cd>0||!!ST[s.stype].noClerk;c.dead=false;c.hp=3;c.hands=0;c.mesh.visible=!c.gone;
   coins=coins.filter(k=>{if(k.x>W){rm(k);return false}return true});
   toast(s.cd>0?s.name+' is closed after the robbery.':'Welcome to '+s.name+'!')}
-function exitStore(){sfx('door');const s=P.store;P.store=null;P.x=s.door.x;P.y=s.door.y+16;P.ang=Math.PI/2;if(P.winBack){P.x=P.winBack.x;P.y=P.winBack.y;P.winBack=null}camYaw=P.ang;rob=0;
+function exitStore(){const s=P.store;if(modEmit('exitBuilding',{name:s.name,type:s.stype,ref:s})===false)return;sfx('door');P.store=null;P.x=s.door.x;P.y=s.door.y+16;P.ang=Math.PI/2;if(P.winBack){P.x=P.winBack.x;P.y=P.winBack.y;P.winBack=null}camYaw=P.ang;rob=0;
   cops=cops.filter(c=>{if(c.x>W){rm(c);return false}return true});if(tut)tut.left=true}
 function openShop(){
   if(dayH<5&&dayH>=0.5){toast('Closed for the night. Opens at 5 AM. (Robberies pay 50% more at night!)');return}
@@ -1968,8 +2063,8 @@ function renderShop(){
 document.getElementById('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   const it=ST[shopOpen.stype].items.find(i=>i.id===b.dataset.id);buyItem(it,false);renderShop()});
 const carCol=k=>({sport:'#ff6b4a',truck:'#2a9d8f',super:'#ff8fab',moto:'#e63946',bike:'#06d6a0',boat:'#118ab2',jetski:'#ffbe0b'})[k]||'#457b9d';
-function spawnCarNear(kind){if(SPEC[kind]&&SPEC[kind].water)return spawnAtDock(kind,nearestDock(P.store?P.store.door:P));const base=P.store?P.store.door:P;const s=findSpot(40,200,(x,y)=>tAt(x,y)===ROAD&&free(x,y,16),base)||findSpot(30,120,(x,y)=>free(x,y,16),base)||{x:base.x+40,y:base.y};const c=mkCar(s.x,s.y,0,kind,carCol(kind));cars.push(c);return c}
-function buyItem(it,deliver){
+function spawnCarNear(kind){if(SPEC[kind]&&SPEC[kind].water)return spawnAtDock(kind,nearestDock(P.store?P.store.door:P));const base=P.store?P.store.door:P;const s=findSpot(40,200,(x,y)=>tAt(x,y)===ROAD&&free(x,y,16),base)||findSpot(30,120,(x,y)=>free(x,y,16),base)||{x:base.x+40,y:base.y};const c=mkCar(s.x,s.y,0,kind,(SPEC[kind]&&SPEC[kind].modCol)||carCol(kind));cars.push(c);return c}
+function buyItem(it,deliver){if(modEmit('buy',{item:it.id||it.name,name:it.name,price:it.price})===false)return;
   const cost=it.price+(deliver?10:0);if(P.money<cost)return false;P.money-=cost;sfx('coin');
   if(it.hp)P.hp=Math.min(100,P.hp+it.hp);
   else if(it.id==='lotto'){const r=rnd(),w=r<.05?200:r<.2?40:r<.45?10:0;P.money+=w;toast(w?'You won $'+w+'!':'No luck this time.')}
@@ -2256,7 +2351,7 @@ function update(dt){
     else if(P.store){if(nearElevator()){openElevator();return}else if(nearBed())sleep();else if(P.store.stype!=='apt'&&Math.hypot(P.x-roomOf(P.store).door.x,P.y-roomOf(P.store).door.y)<60)exitStore()}
     else if(nearGate()){openFlight();return}
     else if(P.roof){toast('Walk to the ladder to climb down, or jump off the edge!')}
-    else{const d=nearDoor();if(d){enterStore(d);P.winBack=null}else{const c=nearCar();if(c){if(c.ai){const dp={x:c.x+Math.cos(c.ang+Math.PI/2)*30,y:c.y+Math.sin(c.ang+Math.PI/2)*30};const p=mkPed();p.x=dp.x;p.y=dp.y;if(!free(p.x,p.y,9)){p.x=P.x+10;p.y=P.y}p.angry=true;peds.push(p);c.ai=null;toast('You took the car! The driver is mad.')}P.car=c;c.v=0;camOff=0}}}
+    else{const d=nearDoor();if(d){enterStore(d);P.winBack=null}else{const c=nearCar();if(c){if(c.ai){const dp={x:c.x+Math.cos(c.ang+Math.PI/2)*30,y:c.y+Math.sin(c.ang+Math.PI/2)*30};const p=mkPed();p.x=dp.x;p.y=dp.y;if(!free(p.x,p.y,9)){p.x=P.x+10;p.y=P.y}p.angry=true;peds.push(p);c.ai=null;toast('You took the car! The driver is mad.')}if(modEmit('enterCar',{kind:c.kind,ref:c})===false)return;P.car=c;c.v=0;camOff=0}}}
   }
   if(hit.has(KB('chat'))&&NET.ws){openChat();return}
   if(hit.has(KB('phone'))){if(G.phone){openPhone();return}toast('You don\'t have a phone yet. Buy a NovaPhone at Nova Tech!')}
@@ -2620,10 +2715,29 @@ function modApi(m){const UNIT=20.5;
     spawnGun(id,x,y){const p={x:x??P.x+40,y:y??P.y,kind:id};pickups.push(p);return p},
     get player(){return{x:P.x,y:P.y,z:P.z,angle:P.ang,money:P.money,health:P.hp,stars,inCar:!!P.car}},
     get time(){return dayH},set time(v){dayH=((+v%24)+24)%24},
-    log(s){MODLOG.push(m.name+': '+s)}}}
-function runMods(){for(const m of MODS){if(!m.on)continue;try{if(m.lang==='python'){if(typeof __BRYTHON__==='undefined')throw new Error('Python is not available right now');runPython(m)}else if(m.lang==='cpp')runCpp(m);else new Function('api','THREE',m.code)(modApi(m),THREE);m.err=''}catch(e){m.err=m.lang==='python'?pyErr(e):String(e.message||e);MODLOG.push(m.name+': '+m.err);console.error(e)}}}
-function modTick(dt){for(const h of MODH.update)try{h.f(dt)}catch(e){if(!h.m.err){h.m.err=String(e.message||e);toast('Mod "'+h.m.name+'" crashed: '+h.m.err)}}}
-function modKey(code){for(const h of MODH.key)if(h.code===code||h.code==='*')try{h.code==='*'?h.f(code):h.f()}catch(e){toast('Mod "'+h.m.name+'" crashed: '+e.message)}}
+    log(s){MODLOG.push(m.name+': '+s)},
+    // ---- Minecraft-style modding: events, your own items, recipes, vehicles and people, and the whole game
+    on(ev,f){(MODEV[ev]=MODEV[ev]||[]).push({m,f});return f},off(ev,f){if(MODEV[ev])MODEV[ev]=MODEV[ev].filter(h=>h.f!==f)},
+    addItem(o){const id=String(o.id||o.name).toLowerCase().replace(/[^a-z0-9]/g,'');ITEMS[id]={name:o.name||id,icon:o.icon||'📦',col:o.color||'#888',pic:o.picture||null,use:o.onUse||o.use||null,cooldown:o.cooldown,mod:m.name};if(inv()[id]===undefined)inv()[id]=0;return id},
+    addRecipe(o){const id=String(o.item).toLowerCase().replace(/[^a-z0-9]/g,'');if(!ITEMS[id])throw new Error('Add the item "'+o.item+'" with api.addItem first');const needs=o.needs||{wood:o.wood||1};for(const k in needs)if(!ITEMS[k])throw new Error('"'+k+'" isn\'t an item');RECIPES.push({id,needs,makes:o.makes||1,desc:o.description||''});return id},
+    count(n){return inv()[String(n).toLowerCase()]||0},
+    addVehicle(o){const id=String(o.id||o.name).toLowerCase().replace(/[^a-z0-9]/g,'');const b=SPEC[o.base||'sport']||SPEC.sport;SPEC[id]=Object.assign({},b,{max:o.speed??b.max,hp:o.health??b.hp,L:b.L*(o.size||1),Wd:b.Wd*(o.size||1),H:b.H*(o.size||1),cab:b.cab.map(v=>v*(o.size||1)),modName:o.name||id,modCol:o.color||null});return id},
+    spawnPerson(o={}){const p=mkPed();p.x=o.x??P.x+60;p.y=o.y??P.y;if(o.health)p.hp=o.health;if(o.hostile){p.angry=true;p.calm=0}if(o.gun)p.armed=o.gun;if(o.name)p.modName=o.name;peds.push(p);return p},
+    get people(){return peds.filter(p=>!p.dead)},get cops(){return cops.filter(c=>!c.dead)},get vehicles(){return cars},
+    get stars(){return stars},set stars(v){stars=Math.max(0,Math.min(5,Math.round(v)));if(!stars)clearCops()},
+    teleport(x,y){if(P.car){P.car.x=x;P.car.y=y}P.x=x;P.y=y},
+    damage(n){hurt(n)},
+    // everything inside the game, for mods that want to change anything
+    get game(){return{player:P,people:peds,cops,vehicles:cars,shops,homes:RES,buildings:BLDR,trees:TREES,ladders:LADDERS,weapons:WEAP,guns:GUNS,items:ITEMS,recipes:RECIPES,vehicleTypes:SPEC,scene,camera,THREE,
+      get stars(){return stars},set stars(v){stars=v},get time(){return dayH},set time(v){dayH=v},
+      toast,sfx,addStars,hurt,spawnCar:spawnCarNear,breakGlass,enterStore,exitStore,placeLadder,getGun,pop:(x,y,t,c)=>pop(x,y,t,c||'#ffd23f')}}}}
+// ---- mod events: api.on('hurt', e => ...). A handler that returns false cancels what was about to happen
+const MODEV={};
+function modEmit(name,data){const hs=MODEV[name];if(!hs||!hs.length)return true;let ok=true;for(const h of hs.slice()){try{if(h.f(data)===false)ok=false}catch(e){if(!h.m.err){h.m.err=String(e.message||e);toast('Mod "'+h.m.name+'" crashed: '+h.m.err)}}}return ok}
+function entInfo(e){return{type:e.cop?'cop':e.clerk?'clerk':e.veh?'vehicle':e.target?'target':e.peer?'player':'person',x:Math.round(e.x),y:Math.round(e.y),health:e.hp,ref:e}}
+function runMods(){for(const k in MODEV)delete MODEV[k];for(const m of MODS){if(!m.on)continue;try{if(m.lang==='python'){if(typeof __BRYTHON__==='undefined')throw new Error('Python is not available right now');runPython(m)}else if(m.lang==='cpp')runCpp(m);else new Function('api','THREE',m.code)(modApi(m),THREE);m.err=''}catch(e){m.err=m.lang==='python'?pyErr(e):String(e.message||e);MODLOG.push(m.name+': '+m.err);console.error(e)}}modEmit('start',{})}
+function modTick(dt){modEmit('update',{dt});for(const h of MODH.update)try{h.f(dt)}catch(e){if(!h.m.err){h.m.err=String(e.message||e);toast('Mod "'+h.m.name+'" crashed: '+h.m.err)}}}
+function modKey(code){if(modEmit('key',{key:code})===false)return;for(const h of MODH.key)if(h.code===code||h.code==='*')try{h.code==='*'?h.f(code):h.f()}catch(e){toast('Mod "'+h.m.name+'" crashed: '+e.message)}}
 function modGunModel(w,g){const t=MODM[w.modModel];if(!t)return false;const mo=t.clone(),piv=new THREE.Group(),box=new THREE.Box3().setFromObject(mo),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());mo.position.sub(c);piv.add(mo);
   const L=Math.max(sz.x,sz.y,sz.z)||1;if(L===sz.x)piv.rotation.z=Math.PI/2;else if(L===sz.z)piv.rotation.x=Math.PI/2;if(w.flip)piv.rotation.z+=Math.PI;const o=new THREE.Group();o.add(piv);o.scale.setScalar(w.len/L);o.position.y=-w.len/2+2;g.add(o);return true}
 // ---- the Mods page
@@ -2722,7 +2836,7 @@ function bldAt(x,y,m=0){for(const r of BLDR)if(x>r.x0-m&&x<r.x1+m&&y>r.z0-m&&y<r
 function face(r,x,y){const d=[[x-r.x0,-1,0],[r.x1-x,1,0],[y-r.z0,0,-1],[r.z1-y,0,1]].sort((a,b)=>Math.abs(a[0])-Math.abs(b[0]))[0];return{nx:d[1],ny:d[2]}}
 // ---- trees: chop for wood, they fall over and grow back
 function treeAt(x,y,rad){let b=null,bd=rad;for(const t of TREES){if(t.state!=='up'&&!(t.state==='growing'&&t.s>.6))continue;const d=Math.hypot(t.x-x,t.y-y);if(d<bd){bd=d;b=t}}return b}
-function chopTree(t){t.hp--;t.shake=.3;sfx('punch');pop(t.x,t.y,'CHOP','#c9a227');if(t.hp>0)return;t.state='falling';t.t=0;t.fall=Math.atan2(t.y-P.y,t.x-P.x);const n=3;inv().wood+=n;sfx('crash');toast('+'+n+' wood 🪵  (C to craft)');refreshHot()}
+function chopTree(t){if(modEmit('chop',{x:Math.round(t.x),y:Math.round(t.y),hitsLeft:t.hp-1,ref:t})===false)return;t.hp--;t.shake=.3;sfx('punch');pop(t.x,t.y,'CHOP','#c9a227');if(t.hp>0)return;t.state='falling';t.t=0;t.fall=Math.atan2(t.y-P.y,t.x-P.x);const ev={wood:3};modEmit('treeDown',ev);const n=ev.wood;inv().wood+=n;sfx('crash');toast('+'+n+' wood 🪵  (C to craft)');refreshHot()}
 function treesTick(dt){for(const t of TREES){if(t.shake>0){t.shake-=dt;t.g.rotation.x=Math.sin(t.shake*60)*.04}
   if(t.state==='falling'){t.t+=dt;const k=Math.min(1,t.t/.9);const ax=new THREE.Vector3(Math.sin(t.fall),0,-Math.cos(t.fall));t.g.quaternion.setFromAxisAngle(ax,-k*k*Math.PI/2);if(t.t>2.2){t.g.visible=false;t.state='gone';t.t=0;t.g.quaternion.identity()}}
   else if(t.state==='gone'){t.t+=dt;if(t.t>45&&Math.hypot(P.x-t.x,P.y-t.y)>40){t.state='growing';t.s=.12;t.hp=3;t.g.visible=true;t.g.scale.setScalar(t.s)}}
@@ -2895,10 +3009,11 @@ function refreshHot(){const el=$('hotbar');if(!el||!P)return;if(P.item&&!(P.item
   const h=curHot(),cnt=h.w&&h.w!=='fists'?(P.ammo[h.w]||0):h.i&&ITEMS[h.i]?inv()[h.i]:'';const key=hotIcon(h)+'|'+cnt+'|'+hotName(h)+'|'+inv().wood;if(key===HOTKEY)return;HOTKEY=key;
   el.innerHTML=`<div class="hcirc">${hotIcon(h)}${cnt!==''?`<i>${cnt}</i>`:''}</div><b>${esc(hotName(h))}</b><small>🪵 ${inv().wood} · Q switch · C craft</small>`}
 // ---- crafting window
-$('craftClose').addEventListener('click',closeCraft);$('craftList').addEventListener('click',e=>{const b=e.target.closest('[data-craft]');if(!b||b.disabled)return;const r=RECIPES.find(x=>x.id===b.dataset.craft);if(inv().wood<r.wood)return;inv().wood-=r.wood;inv()[r.id]++;sfx('coin');toast('Made a '+ITEMS[r.id].name.toLowerCase()+'! Press Q to hold it, then F to place it.');selectHot({i:r.id});renderCraft()});
+$('craftClose').addEventListener('click',closeCraft);$('craftList').addEventListener('click',e=>{const b=e.target.closest('[data-craft]');if(!b||b.disabled)return;const r=RECIPES.find(x=>x.id===b.dataset.craft);const need=r.needs||{wood:r.wood};for(const k in need)if((inv()[k]||0)<need[k])return;if(modEmit('craft',{item:r.id,needs:need})===false)return;for(const k in need)inv()[k]-=need[k];inv()[r.id]=(inv()[r.id]||0)+(r.makes||1);sfx('coin');toast('Made a '+ITEMS[r.id].name.toLowerCase()+'! Press Q to hold it, then F to place it.');selectHot({i:r.id});renderCraft()});
 function openCraft(){mode='craft';freeInput();$('craftOv').hidden=false;renderCraft()}
 function closeCraft(){$('craftOv').hidden=true;if(mode==='craft'){mode='play';lockMouse()}}
-function renderCraft(){$('craftWood').textContent=inv().wood;$('craftList').innerHTML=RECIPES.map(r=>`<div class="crow"><span class="cic">${ITEMS[r.id].icon}</span><div><b>${ITEMS[r.id].name}</b> <small>you have ${inv()[r.id]}</small><p>${r.desc}</p></div><button class="xbtn" data-craft="${r.id}" ${inv().wood<r.wood?'disabled':''}>Make (${r.wood} 🪵)</button></div>`).join('')}
+function renderCraft(){$('craftWood').textContent=inv().wood;$('craftList').innerHTML=RECIPES.map(r=>{const need=r.needs||{wood:r.wood},can=Object.keys(need).every(k=>(inv()[k]||0)>=need[k]),cost=Object.keys(need).map(k=>need[k]+' '+(ITEMS[k]?ITEMS[k].icon:k)).join(' + ');return`<div class="crow"><span class="cic">${itemIcon(r.id)}</span><div><b>${esc(ITEMS[r.id].name)}</b> <small>you have ${inv()[r.id]||0}</small><p>${esc(r.desc||'')}</p></div><button class="xbtn" data-craft="${r.id}" ${can?'':'disabled'}>Make (${cost})</button></div>`}).join('')}
+function itemIcon(id){const it=ITEMS[id];if(it&&it.pic){const src=picSrc(it.pic);if(src)return'<img src="'+src+'" style="width:1.4em;height:1.4em;object-fit:contain;vertical-align:middle">'}return it?it.icon:'?'}
 
 // ---- C++ mods: a translator for everyday C++ (variables, functions, if/for/while, vector, map, string, struct, cout)
 function cppToJs(src){const keep=[];let o='',i=0;
