@@ -881,6 +881,7 @@ void onKey(string key) {
 <table><tr><th>Event</th><th>When</th><th>What's in <code>e</code></th><th>Can stop?</th></tr>
 <tr><td><code>"start"</code></td><td>Once, after every mod has loaded</td><td></td><td></td></tr>
 <tr><td><code>"update"</code></td><td>About 60 times a second</td><td><code>e.dt</code> seconds since last time</td><td></td></tr>
+<tr><td><code>"camera"</code></td><td>Every frame, just before the picture is drawn</td><td><code>e.camera</code> (move it with <code>e.camera.position.set(x, height, y)</code> and <code>e.camera.lookAt(x, height, y)</code>), <code>e.player</code></td><td></td></tr>
 <tr><td><code>"key"</code></td><td>A key is pressed</td><td><code>e.key</code>, like <code>"KeyG"</code></td><td>Yes</td></tr>
 <tr><td><code>"attack"</code></td><td>The player punches, shoots or uses an item</td><td><code>e.weapon</code></td><td>Yes</td></tr>
 <tr><td><code>"hit"</code></td><td>The player hits a person, cop or vehicle</td><td><code>e.type</code> (person, cop, clerk, vehicle, player), <code>e.damage</code> (change it!), <code>e.health</code>, <code>e.x</code>, <code>e.y</code>, <code>e.ref</code></td><td>Yes</td></tr>
@@ -2514,6 +2515,7 @@ function render(dt){
   sun.position.set(P.x-260,560,P.y-200);sun.target.position.set(P.x,0,P.y);
   scene.fog.near=P.store?3000:650;scene.fog.far=P.store?4000:1600;
   flashTick();holdTick();treesTick(dt);laddersTick(dt);shardsTick(dt);barrTick(dt);refreshHot();
+  if(mode==='play'&&MODEV.camera&&MODEV.camera.length)modEmit('camera',{camera,player:P});
   if(MS.scene&&!P.store){MS.cam.fov=camera.fov;MS.cam.aspect=camera.aspect;MS.cam.position.copy(camera.position);MS.cam.quaternion.copy(camera.quaternion);MS.cam.updateProjectionMatrix();
     MS.hemi.color.copy(hemi.color);MS.hemi.groundColor.copy(hemi.groundColor);MS.hemi.intensity=hemi.intensity;MS.sun.color.copy(sun.color);MS.sun.intensity=sun.intensity;MS.sun.position.copy(sun.position);MS.sun.target.position.copy(sun.target.position);
     MS.scene.background=scene.background;renderer.autoClear=false;renderer.clear();renderer.render(MS.scene,MS.cam);renderer.clearDepth();const bg=scene.background;scene.background=null;renderer.render(scene,camera);scene.background=bg;renderer.autoClear=true}
