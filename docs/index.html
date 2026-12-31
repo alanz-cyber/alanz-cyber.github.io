@@ -74,7 +74,7 @@ body{margin:0;background:#0a0d12;color:#eef6f8;font-family:Nunito,system-ui,sans
 <table><tr><th>Stars</th><th>What happens</th></tr>
 <tr><td>1–2</td><td>Cops on foot and in cars chase you</td></tr><tr><td>3</td><td>Cops start shooting</td></tr><tr><td>4</td><td>Roadblocks appear ahead of your car</td></tr><tr><td>5</td><td>A police helicopter with a searchlight follows you. You can shoot it down</td></tr></table>
 <p>You get stars for robbing stores, hurting people or attacking cops. If a cop touches you for about a second while you're on foot, you're <b>busted</b>: jail, game over.</p>
-<p>Stars fade when no cop can see you. Run around corners, or press <b>H</b> next to a green dumpster or a park bush: your player opens the lid, climbs in and closes it, and your stars fade more than twice as fast. You can't hide while a cop is watching. The NovaWatch shows how far away the nearest cop is, and mods can read this too with <code>api.police</code>.</p></section>
+<p>Stars fade when no cop can see you. Run around corners, or press <b>H</b> next to a green dumpster or a park bush: your player opens the lid, climbs in and closes it, and your stars fade more than twice as fast. You can't hide while a cop is watching. The NovaWatch shows how far away the nearest cop is, and mods can read this too with <code>coral::police()</code>.</p></section>
 
 <section id="dc-travel"><h3>Vehicles, taxis and flying</h3>
 <p>Walk up to any vehicle and press <b>E</b>. There are cars, trucks, sports cars, the Coral Supercar, motorbikes and bicycles on the roads, and speedboats and jet skis at the 3 docks. Vehicles get darker as they're damaged, then smoke, catch fire and explode, so get out fast.</p>
@@ -137,14 +137,14 @@ body{margin:0;background:#0a0d12;color:#eef6f8;font-family:Nunito,system-ui,sans
 <p>Things you can place: buildings, walls, ramp blocks and rocks (all solid, with any size and colour), trees you can chop, guns, vehicles, money, people (friendly or hostile), signs with your own text, lights, finish flags (with a message and a cash prize), models from your mods, and the start point where players begin.</p>
 <p>At the top, choose the time of day and how much money players start with. <b>▶ Play it</b> saves and starts your map. <b>⬇ Export</b> saves it as a file, and <b>＋ Post</b> on the Mod Community page shares it. To play a map later, pick it in the <b>Map</b> list on the Play page, then press <b>New game</b>.</p></section>
 <section id="dc-folder"><h3>Your Coral Run folder</h3>
-<p>When you install or update Coral Run, it makes a folder called <b>Coral Run</b> plus the version number (for example <code>Coral Run 2.10</code>) in your <b>Documents</b>. Everything in it can be changed: swap in your own files, or use mod code to use them. To open it, press <b>Open my Coral Run folder</b> on the Play page.</p>
+<p>When you install or update Coral Run, it makes a folder called <b>Coral Run</b> plus the version number (for example <code>Coral Run 2.12</code>) in your <b>Documents</b>. Everything in it can be changed: swap in your own files, or use mod code to use them. To open it, press <b>Open my Coral Run folder</b> on the Play page.</p>
 <table><tr><th>Folder</th><th>What's inside</th><th>What you can do</th></tr>
 <tr><td><code>Characters</code></td><td><code>man.glb</code>, <code>woman.glb</code>, <code>biker.glb</code>: the people in the city</td><td>Replace a file with your own model (same file name) to change how everyone looks</td></tr>
 <tr><td><code>Player Skins</code></td><td>Skins for your own character (<code>Biker.glb</code>, <code>Classic.glb</code>)</td><td>Add a .glb and pick it in <b>Settings → Your character</b></td></tr>
-<tr><td><code>Materials/Held Items</code></td><td>Things your player can hold: Coffee Cup, Ice Cream, Umbrella, Balloon</td><td>Add .glb or .stl files, then hold one with <code>api.hold('Coffee Cup')</code></td></tr>
-<tr><td><code>Materials/Pictures</code></td><td>Pictures that can pop up on screen: Welcome, Wanted, Police Nearby, Mission Complete, Big Sale</td><td>Add .png, .jpg or .gif files, then show one with <code>api.showImage('Welcome')</code></td></tr>
-<tr><td><code>Materials/Buttons</code></td><td>Button pictures: OK, Yes, No, Shop, Play, Close</td><td>Use them on pop-up panels with <code>api.showPanel(...)</code></td></tr>
-<tr><td><code>Models</code></td><td>3D models: the Coral One tower, the rubber duck, the blaster</td><td>Add .glb or .stl files and place them with <code>api.place('name')</code></td></tr>
+<tr><td><code>Materials/Held Items</code></td><td>Things your player can hold: Coffee Cup, Ice Cream, Umbrella, Balloon</td><td>Add .glb or .stl files, then hold one with <code>coral::hold("Coffee Cup")</code></td></tr>
+<tr><td><code>Materials/Pictures</code></td><td>Pictures that can pop up on screen: Welcome, Wanted, Police Nearby, Mission Complete, Big Sale</td><td>Add .png, .jpg or .gif files, then show one with <code>coral::showImage("Welcome")</code></td></tr>
+<tr><td><code>Materials/Buttons</code></td><td>Button pictures: OK, Yes, No, Shop, Play, Close</td><td>Use them on pop-up panels with <code>coral::showPanel(...)</code></td></tr>
+<tr><td><code>Models</code></td><td>3D models: the Coral One tower, the rubber duck, the blaster</td><td>Add .glb or .stl files and place them with <code>coral::place("name")</code></td></tr>
 <tr><td><code>Mods</code></td><td>Mods that load by themselves, like Party Pack and Police Radar</td><td>Drop in a <code>.coralmod</code> file, or a folder holding your code file (.js, .py or .cpp) with its models and pictures</td></tr></table>
 <p>Files are found by name without the ending, so <code>Materials/Pictures/Welcome.png</code> is <code>'Welcome'</code> in code. Changes are saved as soon as you save the file, and they're applied when you next press <b>Continue</b> or <b>New game</b>. When a new version of Coral Run makes a new folder, your skins, materials, models and mods are copied across.</p>
 <h4>Making a player skin</h4>
@@ -273,7 +273,7 @@ coral::time = coral::time + 2;        // two hours later
 coral::inventory["wood"] += 5;
 coral::playerX += 100;                // move 5 m east
 cout &lt;&lt; "You have $" &lt;&lt; coral::money &lt;&lt; endl;</pre>
-<p>Money your mod adds is real cash to spend in the game, but it doesn't count as Coral Money (see <b>Mod Community and Coral Money</b>). With <code>using namespace coral;</code> you can write just <code>money += 100;</code>. If you make your own variable with the same name, like <code>int time = 5;</code>, yours is used, and <code>coral::time</code> still means the game's time. The older style <code>coral::money()</code> still works for reading.</p>
+<p>Money your mod adds is real cash to spend in the game, but it doesn't count as Coral Money (see <b>Mod Community and Coral Money</b>). With <code>using namespace coral;</code> you can write just <code>money += 100;</code>. If you make your own variable with the same name, like <code>int time = 5;</code>, yours is used, and <code>coral::time</code> still means the game's time.</p>
 <h4>Options with designated initializers</h4>
 <p>Some commands take named options. Write them with C++20 designated initializers, a dot before each name: <code>coral::place("rocket", {.x = 3440, .y = 3300, .scale = 50});</code>. Leave out any option you don't need. A list goes in braces too: <code>.needs = {{"wood", 2}, {"rock", 1}}</code>.</p>
 <h4>The most used commands</h4>
@@ -284,8 +284,7 @@ cout &lt;&lt; "You have $" &lt;&lt; coral::money &lt;&lt; endl;</pre>
 <tr><td><code>coral::sound("coin")</code></td><td>Play a sound (names in section 7)</td></tr>
 <tr><td><code>coral::spawnCar("super")</code></td><td>Put a vehicle on the nearest road</td></tr>
 <tr><td><code>coral::giveGun("laser", 30)</code></td><td>Give the player a gun and ammo</td></tr>
-<tr><td><code>coral::money()</code>, <code>coral::health()</code>, <code>coral::stars()</code>, <code>coral::playerX()</code>, <code>coral::playerY()</code>, <code>coral::inCar()</code></td><td>Read the player's info</td></tr>
-<tr><td><code>coral::time()</code>, <code>coral::setTime(22)</code></td><td>Read or set the time of day (0 to 24)</td></tr>
+<tr><td><code>coral::money</code>, <code>coral::health</code>, <code>coral::stars</code>, <code>coral::time</code> and more</td><td>Game variables you can read and change, like <code>coral::money += 100;</code> (see Game variables, above)</td></tr>
 <tr><td><code>coral::place("model", {.x, .y, .scale, .color, .solid})</code></td><td>Put one of your .glb or .stl models in the world</td></tr></table>
 <p>Section 5 lists every command, and section 11 has events and adding your own items, recipes and vehicles.</p>
 <h4>Game types</h4>
@@ -327,7 +326,7 @@ int main() {
     });
     coral::onKey("V", []() { coral::spawnCar("super"); });
     coral::every(1, []() {
-        if (coral::health() &lt; 100) coral::heal(1);
+        if (coral::health &lt; 100) coral::health += 1;
     });
     return 0;
 }</pre>
@@ -343,7 +342,7 @@ int main() {
 <tr><td>Mountains</td><td>North of the city, y from 0 to −4400</td></tr>
 <tr><td>Airport</td><td>x about 410–2890, y about −1150 to −140</td></tr>
 <tr><td>1 metre</td><td>20.5 game units. A person is about 37 units tall</td></tr>
-<tr><td>Time</td><td><code>coral::time()</code> from 0 to 24. 13.5 means 1:30 PM</td></tr></table>
+<tr><td>Time</td><td><code>coral::time</code> from 0 to 24. 13.5 means 1:30 PM</td></tr></table>
 <p>Angles are in radians. 0 points east, <code>M_PI / 2</code> south, <code>M_PI</code> west and <code>-M_PI / 2</code> north (from <code>&lt;cmath&gt;</code>). Use <code>coral::near(distance)</code> for a spot in front of the player, or <code>coral::parks()</code> for open spaces. Spots inside building blocks end up hidden inside the buildings.</p></section>
 <section id="mg-api"><h3>5. Every game command</h3>
 <p>All the game commands are in the <code>coral::</code> namespace from <code>#include &lt;coral.run&gt;</code>. Options use designated initializers, like <code>{.x = 3400, .y = 3400, .scale = 2}</code> (section 3). Code in <code>main()</code> runs once when the game starts. Code inside lambdas you pass to <code>coral::onKey</code>, <code>coral::onUpdate</code>, <code>coral::every</code> or <code>coral::on</code> runs later.</p>
@@ -367,11 +366,11 @@ int main() {
 <tr><td><code>coral::onUpdate([](double dt) { ... })</code></td><td>Runs the lambda about 60 times a second. dt is the seconds since the last frame</td></tr>
 <tr><td><code>coral::every(seconds, []() { ... })</code></td><td>Runs the lambda every so many seconds</td></tr></table>
 <h4>Player and world</h4><table>
-<tr><td><code>coral::player()</code></td><td>Read-only: <code>.x</code>, <code>.y</code>, <code>.z</code>, <code>.angle</code>, <code>.money</code>, <code>.health</code> (0–100), <code>.stars</code> (0–5), <code>.inCar</code>. Shortcuts: <code>coral::money()</code>, <code>coral::health()</code>, <code>coral::stars()</code>, <code>coral::playerX()</code>, <code>coral::playerY()</code>, <code>coral::inCar()</code></td></tr>
+<tr><td><code>coral::player()</code></td><td>Read-only: <code>.x</code>, <code>.y</code>, <code>.z</code>, <code>.angle</code>, <code>.money</code>, <code>.health</code> (0–100), <code>.stars</code> (0–5), <code>.inCar</code>. To change them, use the game variables: <code>coral::money</code>, <code>coral::health</code>, <code>coral::armor</code>, <code>coral::stars</code>, <code>coral::playerX</code>, <code>coral::playerY</code>, <code>coral::angle</code>, <code>coral::weapon</code>, <code>coral::ammo</code> and <code>coral::inCar</code> (section 3)</td></tr>
 <tr><td><code>coral::giveMoney(n)</code></td><td>Adds money. A negative number takes money away</td></tr>
 <tr><td><code>coral::heal(n)</code></td><td>Adds health, up to 100</td></tr>
 <tr><td><code>coral::spawnCar(kind)</code></td><td>Puts a vehicle on the nearest road (see section 7)</td></tr>
-<tr><td><code>coral::time()</code>, <code>coral::setTime(h)</code></td><td>Read or set the time of day: <code>coral::setTime(22)</code> makes it night</td></tr></table>
+<tr><td><code>coral::time</code></td><td>The time of day as a variable: <code>coral::time = 22;</code> makes it night</td></tr></table>
 <h4>Police and things nearby</h4><table>
 <tr><td><code>coral::police()</code></td><td>Everything about the police right now: <code>.nearest</code> (metres to the closest cop or police car, or <code>nullptr</code> if none), <code>nearestX</code> and <code>nearestY</code>, <code>onFoot</code> (cops on foot), <code>cars</code> (police cars), <code>helicopter</code> (true or false), <code>stars</code>, <code>chasing</code> (true when you're wanted) and <code>canSeeYou</code></td></tr>
 <tr><td><code>coral::nearestShop()</code></td><td>The closest store: <code>name</code>, <code>type</code>, <code>x</code>, <code>y</code> and <code>distance</code> in metres</td></tr>
@@ -388,10 +387,10 @@ int main() {
 <tr><td><code>coral::drop()</code></td><td>Puts the item away</td></tr>
 <tr><td><code>coral::holding()</code></td><td>The name of what you're holding, or <code>nullptr</code></td></tr>
 <tr><td><code>coral::selected()</code></td><td>The name shown in the item circle, like "Fists", "Pistol" or "Ladder"</td></tr>
-<tr><td><code>coral::inventory()</code></td><td>How many of each item you have, like <code>coral::inventory().wood</code>. Or use <code>coral::count("wood")</code></td></tr>
+<tr><td><code>coral::inventory["wood"]</code></td><td>How many of an item you have, as a variable: <code>coral::inventory["wood"] += 5;</code></td></tr>
 <tr><td><code>coral::giveItem(name, count)</code></td><td>Gives (or with a negative count, takes) <code>"wood"</code>, <code>"ladder"</code>, <code>"barricade"</code> or an item from a mod</td></tr></table>
 <h4>Your Coral Run folder</h4><table>
-<tr><td><code>coral::folder()</code></td><td><code>name</code> (like "Coral Run 2.10"), plus lists of <code>files</code>, <code>pictures</code>, <code>items</code> and <code>models</code>. It's <code>nullptr</code> outside the Windows app</td></tr></table>
+<tr><td><code>coral::folder()</code></td><td><code>name</code> (like "Coral Run 2.12"), plus lists of <code>files</code>, <code>pictures</code>, <code>items</code> and <code>models</code>. It's <code>nullptr</code> outside the Windows app</td></tr></table>
 <h4>Messages and tools</h4><table>
 <tr><td><code>coral::toast(text)</code></td><td>Shows a message on screen</td></tr>
 <tr><td><code>coral::sound(name)</code></td><td>Plays a game sound (see section 7)</td></tr>
@@ -495,11 +494,11 @@ using namespace coral;
 
 int main() {
     coral::onKey("N", []() {
-        if (coral::time() &gt; 6 &amp;&amp; coral::time() &lt; 19) {
-            coral::setTime(22);
+        if (coral::time &gt; 6 &amp;&amp; coral::time &lt; 19) {
+            coral::time = 22;
             cout &lt;&lt; "Night time" &lt;&lt; endl;
         } else {
-            coral::setTime(9);
+            coral::time = 9;
             cout &lt;&lt; "Good morning" &lt;&lt; endl;
         }
     });
@@ -522,7 +521,7 @@ int main() {
         cout &lt;&lt; "Your supercar is on the nearest road" &lt;&lt; endl;
     });
     coral::every(10, []() {
-        if (coral::health() &lt; 100) coral::heal(5);
+        if (coral::health &lt; 100) coral::health += 5;
     });
     return 0;
 }</pre>
@@ -563,16 +562,16 @@ int found = 0;
 
 void hideTreasure() {
     spot = parks[rand() % parks.size()];
-    double far = hypot(spot.x - coral::playerX(), spot.y - coral::playerY());
+    double far = hypot(spot.x - coral::playerX, spot.y - coral::playerY);
     cout &lt;&lt; "Treasure hidden " &lt;&lt; (int)(far / 20) &lt;&lt; " m away!" &lt;&lt; endl;
 }
 
 int main() {
     hideTreasure();
     coral::every(1, []() {
-        if (hypot(coral::playerX() - spot.x, coral::playerY() - spot.y) &lt; 60) {
+        if (hypot(coral::playerX - spot.x, coral::playerY - spot.y) &lt; 60) {
             found++;
-            coral::giveMoney(200);
+            coral::money += 200;
             coral::sound("coin");
             cout &lt;&lt; "Found it! Treasures: " &lt;&lt; found &lt;&lt; endl;
             hideTreasure();
@@ -603,7 +602,7 @@ int main() {
                 clicks++;
                 el.querySelector("#n").textContent = clicks;
                 if (clicks % 50 == 0) {
-                    coral::giveMoney(10);
+                    coral::money += 10;
                     cout &lt;&lt; "+$10" &lt;&lt; endl;
                 }
             };
@@ -695,7 +694,7 @@ int main() {
 <li><b>Install, then export:</b> click <b>Add mod files…</b> and select the same files together. The mod is installed. Then press <b>Export to share</b> next to it to save the .coralmod file.</li></ol>
 <p>Both ways give the same file. Only one code file (.cpp, .js or .py) goes into each mod, so put all your code in one file. You can add as many .glb and .stl models as you like.</p>
 <h4>Sharing</h4><ol><li>Make the .coralmod file in one of the two ways above.</li><li>Send it to a friend.</li><li>They click <b>Add mod files…</b>, pick it, and press Play.</li></ol>
-<p>To share with everyone, post it to the Coral Community: press <b>Post</b> in the Mods tab, or use <b>Upload</b> on alanz-cyber.github.io.</p>
+<p>To share with everyone, post it to the Mod Community: open the <b>Mod Community</b> page and press <b>＋ Post</b>.</p>
 <h4>Staying safe</h4><ul><li>A mod is real code and can do anything the game can. Only add mods from people you trust.</li><li>Read a mod's code before adding it. Don't use one with long lines of jumbled letters you can't read.</li><li>Never put passwords or personal details in a mod.</li><li>If the game breaks after adding a mod, untick it here and restart.</li></ul></section>
 <section id="mg-any"><h3>11. Make any mod you can think of</h3>
 <p>Coral Run mods work like big game mods: your code can react to anything that happens, stop it from happening, add brand new things, and reach inside the game to change how it works.</p>
@@ -727,7 +726,7 @@ int main() {
 <tr><td><code>coral::spawnPerson({.x, .y, .health, .hostile, .gun, .name})</code></td><td>Add a person to the world. <code>.hostile = true</code> makes them fight you</td></tr>
 <tr><td><code>coral::addGun</code>, <code>coral::addApp</code>, <code>coral::place</code></td><td>New guns, phone apps and models (section 5)</td></tr></table>
 <h4>Change the world</h4>
-<table><tr><td><code>coral::setStars(0);</code></td><td>Set the wanted level (0 to 5). 0 makes the police give up</td></tr>
+<table><tr><td><code>coral::stars = 0;</code></td><td>Set the wanted level (0 to 5). 0 makes the police give up</td></tr>
 <tr><td><code>coral::teleport(x, y);</code></td><td>Move the player (and their car)</td></tr>
 <tr><td><code>coral::damage(10);</code></td><td>Hurt the player</td></tr>
 <tr><td><code>coral::people()</code>, <code>coral::cops()</code>, <code>coral::vehicles()</code></td><td>Lists of everyone and everything nearby. Each has <code>x</code>, <code>y</code> and <code>hp</code> you can change. Loop over them with <code>for (auto p : coral::people())</code></td></tr></table>
@@ -752,7 +751,7 @@ int main() {
     coral::addItem({.id = "rock", .name = "Rock", .icon = "🪨"});
     coral::addItem({.id = "bomb", .name = "Smoke Bomb", .icon = "💣",
         .onUse = [](coral::Event&amp; e) {
-            coral::setStars(0);
+            coral::stars = 0;
             coral::sound("crash");
             cout &lt;&lt; "Poof! The police lost you." &lt;&lt; endl;
             return true;   // uses up one bomb
@@ -782,7 +781,7 @@ int main() {
         cout &lt;&lt; "Crimes so far: " &lt;&lt; crimes &lt;&lt; endl;
     });
     coral::on("enterBuilding", [](coral::Event&amp; e) {
-        if (e.type == "guns" &amp;&amp; coral::stars() &gt; 0) {
+        if (e.type == "guns" &amp;&amp; coral::stars &gt; 0) {
             cout &lt;&lt; "The gun store won't let you in while you're wanted!" &lt;&lt; endl;
             return false;  // stops you going in
         }
@@ -814,7 +813,7 @@ def press():
     api.sound("coin")
     api.toast("+$100 from Python!")
 
-api.onKey("KeyG", press)
+api.onKey("G", press)
 
 spot = api.near(200)
 api.place("cube", {"x": spot.x, "y": spot.y, "color": "#ff6b4a", "solid": True})
@@ -825,26 +824,25 @@ def tick(dt):
 
 api.onUpdate(tick)</pre>
 <table><tr><th>JavaScript</th><th>Python</th></tr>
-<tr><td><code>api.onKey('KeyG', () =&gt; { ... });</code></td><td>Write <code>def press():</code> with the code indented under it, then <code>api.onKey("KeyG", press)</code></td></tr>
+<tr><td><code>api.onKey('G', () =&gt; { ... });</code></td><td>Write <code>def press():</code> with the code indented under it, then <code>api.onKey("G", press)</code></td></tr>
 <tr><td><code>{ x: 10, solid: true }</code></td><td><code>{"x": 10, "solid": True}</code> (keys in quotes, and <code>True</code> / <code>False</code> with capitals)</td></tr>
 <tr><td><code>// comment</code></td><td><code># comment</code></td></tr>
 <tr><td><code>if (a &amp;&amp; b) { }</code></td><td><code>if a and b:</code> with the code indented under it</td></tr>
 <tr><td><code>api.time = 22;</code></td><td><code>api.time = 22</code></td></tr></table>
 <p>The game runs Python with Brython, which supports normal Python 3 (functions, lists, dictionaries, loops, classes and <code>import random</code> or <code>math</code>). Packages from pip, like numpy, don't work. Python mods take a moment longer to load than JavaScript ones. Indentation matters in Python, so use 4 spaces and keep them the same everywhere.</p></section>
 <section id="mg-js"><h3>JavaScript mods</h3>
-<p>You can also write mods in <b>JavaScript</b> (<code>.js</code> files). JavaScript looks a lot like C++, and every command in section 5 works the same way. The differences:</p>
+<p>You can also write mods in <b>JavaScript</b> (<code>.js</code> files). JavaScript looks a lot like C++, and the commands in section 5 start with <code>api.</code> instead of <code>coral::</code>. The differences:</p>
 <table><tr><th>C++</th><th>JavaScript</th></tr>
 <tr><td><code>int score = 0;</code></td><td><code>let score = 0;</code></td></tr>
 <tr><td><code>const int PRICE = 50;</code></td><td><code>const price = 50;</code></td></tr>
-<tr><td><code>void onKey(string key) { ... }</code></td><td><code>api.onAnyKey(key =&gt; { ... });</code></td></tr>
-<tr><td><code>onKeyPress("KeyG", []() { ... });</code></td><td><code>api.onKey('KeyG', () =&gt; { ... });</code></td></tr>
-<tr><td><code>void onUpdate(double dt) { ... }</code></td><td><code>api.onUpdate(dt =&gt; { ... });</code></td></tr>
-<tr><td><code>giveMoney(100);</code></td><td><code>api.giveMoney(100);</code></td></tr>
+<tr><td><code>coral::onKey("G", []() { ... });</code></td><td><code>api.onKey('G', () =&gt; { ... });</code></td></tr>
+<tr><td><code>coral::onUpdate([](double dt) { ... });</code></td><td><code>api.onUpdate(dt =&gt; { ... });</code></td></tr>
+<tr><td><code>coral::money += 100;</code></td><td><code>api.giveMoney(100);</code></td></tr>
 <tr><td><code>cout &lt;&lt; "Hi" &lt;&lt; endl;</code></td><td><code>api.toast('Hi');</code></td></tr>
 <tr><td><code>vector&lt;int&gt; v; v.push_back(3);</code></td><td><code>const v = []; v.push(3);</code></td></tr>
 <tr><td><code>rand() % 10</code></td><td><code>Math.floor(Math.random() * 10)</code></td></tr></table>
 <pre>// name: Money Key (JavaScript)
-api.onKey('KeyG', () =&gt; {
+api.onKey('G', () =&gt; {
   api.giveMoney(100);
   api.sound('coin');
   api.toast('+$100!');
