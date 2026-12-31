@@ -2849,7 +2849,7 @@ function render(dt){
   if(mode==='play'&&MODEV.camera&&MODEV.camera.length)modEmit('camera',{camera,player:P});
   if(MS.scene&&!P.store){MS.cam.fov=camera.fov;MS.cam.aspect=camera.aspect;MS.cam.position.copy(camera.position);MS.cam.quaternion.copy(camera.quaternion);MS.cam.updateProjectionMatrix();
     MS.hemi.color.copy(hemi.color);MS.hemi.groundColor.copy(hemi.groundColor);MS.hemi.intensity=hemi.intensity;MS.sun.color.copy(sun.color);MS.sun.intensity=sun.intensity;MS.sun.position.copy(sun.position);MS.sun.target.position.copy(sun.target.position);
-    MS.scene.background=scene.background;renderer.autoClear=false;renderer.clear();renderer.render(MS.scene,MS.cam);renderer.clearDepth();const bg=scene.background;scene.background=null;renderer.render(scene,camera);scene.background=bg;renderer.autoClear=true}
+    MS.scene.background=scene.background;renderer.autoClear=false;renderer.clear();renderer.render(MS.scene,MS.cam);renderer.clearDepth();const bg=scene.background;scene.background=null;try{renderer.render(scene,camera)}finally{scene.background=bg;renderer.autoClear=true}}
   else renderer.render(scene,camera);
   // 2D overlay
   if(mode==='menu'){fc.setTransform(dpr,0,0,dpr,0,0);fc.clearRect(0,0,cssW,cssH);return}
@@ -3464,7 +3464,10 @@ const coral=(()=>{const A=api,Pl=()=>A.game.player,obj=o=>o||{},pairs=n=>Array.i
 api.onAnyKey(c=>{S.pressed[c]=S.frame+1;S.anyKey=[S.frame+1,keyName(c)]});
 for(const ev of['attack','hit','kill','hurt','death','respawn','crime','enterCar','exitCar','enterBuilding','exitBuilding','chop','treeDown','craft','pickup','buy'])api.on(ev,e=>{S.ev[ev]={frame:S.frame+1,e}});
 api.onUpdate(dt=>{S.frame++;S.dt=dt;S.everyI=0;if(S.loop)S.loop(dt)});`;
-function runCpp(m){cppCheck(m.code);const js=cppToJs(m.code);m.js=js;new Function('api','THREE',CORAL_LIB+CPP_PRELUDE+js+CPP_EPILOGUE)(modApi(m),THREE)}
+function runCpp(m){cppCheck(m.code);const js=cppToJs(m.code);m.js=js;// only hook up functions the mod itself wrote (the game has its own loop() and it must never be picked up)
+  const own=n=>new RegExp('\\bfunction\\s+'+n+'\\s*\\(').test(js)||new RegExp('\\b(?:let|const|var)\\s+'+n+'\\s*=').test(js);
+  const ep=CPP_EPILOGUE.replace(/typeof (loop|main|onStart|onUpdate|everySecond|onKey)==='function'/g,(x,n)=>own(n)?x:'false');
+  new Function('api','THREE',CORAL_LIB+CPP_PRELUDE+js+ep)(modApi(m),THREE)}
 
 // ---- more ways to make mods: Python files, Coral Blocks, STL models
 const LIBCDN={brython:['https://cdn.jsdelivr.net/npm/brython@3.15.1/brython.min.js','https://cdn.jsdelivr.net/npm/brython@3.15.1/brython_stdlib.js'],blockly:['https://cdn.jsdelivr.net/npm/blockly@11.2.2/blockly_compressed.js','https://cdn.jsdelivr.net/npm/blockly@11.2.2/blocks_compressed.js','https://cdn.jsdelivr.net/npm/blockly@11.2.2/javascript_compressed.js','https://cdn.jsdelivr.net/npm/blockly@11.2.2/msg/en.js']};
@@ -3560,7 +3563,7 @@ const TIPS=['Hide in a green dumpster or a park bush to lose the cops.','Hold ri
 function renderHome(){const a=ACCS[USER],s=a.stats;$('hName').textContent=USER;
   $('hStats').innerHTML=[['$'+(a.save?a.save.money:0),'cash saved'],['$'+s.best,'best cash'],[s.robs,'stores robbed'],[s.kills,'knockdowns'],[fmtT(s.time),'time played'],[fmtT(s.longest||0),'longest run'],[(s.maxStars||0)+' ★','most wanted'],[s.games,'games']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${l}</span></div>`).join('');
   $('hTip').textContent=pick(TIPS);$('hCont').textContent=a.save?'Continue':'Play now'}
-$('hPlay').addEventListener('click',()=>{const a=ACCS[USER];if(a.save)begin({cont:true});else goPage('play')});
+$('hPlay').addEventListener('click',async()=>{const a=ACCS[USER];if(!a.save){goPage('play');return}const o={cont:true};if(await playWithMods(o))return;safeBegin(o)});
 $('hMulti').addEventListener('click',()=>goPage('multi'));
 
 // ---- mods and folder changes are applied automatically when you press Continue or New game
@@ -3788,7 +3791,7 @@ function skyAt(h){for(let i=0;i<SKY.length-1;i++)if(h>=SKY[i][0]&&h<=SKY[i+1][0]
 let lastWin=-1;
 function dayNight(dt){if(mode==='play'||mode==='menu')dayH=(dayH+dt*24/720)%24;
   const inside=P&&P.store,h=inside?12:dayH,day=clamp(Math.sin((h-5.5)/14*Math.PI)*1.4,0,1);nightAmt=1-day;
-  const sky=skyAt(h);scene.background.copy(sky);scene.fog.color.copy(sky);
+  const sky=skyAt(h);if(!scene.background||!scene.background.isColor)scene.background=new THREE.Color();if(!scene.fog)scene.fog=new THREE.Fog('#a8def5',650,1600);scene.background.copy(sky);scene.fog.color.copy(sky);
   sun.intensity=.12+.95*day;sun.color.setHSL(.09,.6,.6+.3*day);hemi.intensity=.3+.6*day;
   const wi=Math.round(nightAmt*20)/20;if(wi!==lastWin){lastWin=wi;for(const m of winMats)m.emissiveIntensity=wi*.95}
   if(lampPools)lampPools.material.opacity=nightAmt*.55;
@@ -4005,8 +4008,13 @@ function animHuman(e,pose,wid){const m=e.mesh,u=m.userData,B=u.bones;m.position.
 
 // ================= main loop & game start =================
 let last=0,saveT=0;
+let ERRN=0,ERRMSG='',ERRSHOWN=false;
+function gameError(err,where){const m=(err&&err.message)||String(err);const st=((err&&err.stack)||'').split('\n').slice(0,4).join('\n');if(m===ERRMSG)ERRN++;else{ERRMSG=m;ERRN=1}console.error(where,err);(window.__ERRS=window.__ERRS||[]).length<20&&window.__ERRS.push(where+': '+m+' | '+st.replace(/\n/g,' / '));
+  if(ERRN>=20&&!ERRSHOWN){ERRSHOWN=true;try{unlock();mode='menu';showShell('home');const b=document.getElementById('errBox')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'errBox'}));b.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99999;background:#2a0f12;color:#fff;border:3px solid #ff5c5c;border-radius:14px;padding:18px 22px;max-width:640px;font:15px system-ui;box-shadow:0 10px 40px #000a';
+    b.innerHTML='<b style="font-size:20px">Coral Run hit a problem starting your game</b><p>Take a screenshot of this box and send it to the person who made the game. Turning off your mods (Mods tab) may fix it for now.</p><pre style="white-space:pre-wrap;background:#0006;padding:10px;border-radius:8px;font-size:12px;max-height:200px;overflow:auto"></pre><button style="font:inherit;padding:8px 18px;border-radius:9px;border:0;background:#ff5c5c;color:#fff;cursor:pointer">OK</button>';
+    b.querySelector('pre').textContent=where+': '+m+'\n'+st;b.querySelector('button').onclick=()=>{b.remove();ERRSHOWN=false;ERRN=0}}catch(e){}}}
 function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;time+=dt;
-  try{if(mode==='play'){update(dt);if(MODH.update.length)modTick(dt);coralTick(dt);mapTick()}if(mode==='mapedit')edTick(dt);if(P&&P.down&&mode==='play')knockedOut();unstick()}catch(err){console.error(err)}
+  try{if(mode==='play'){update(dt);if(MODH.update.length)modTick(dt);coralTick(dt);mapTick()}if(mode==='mapedit')edTick(dt);if(P&&P.down&&mode==='play')knockedOut();unstick()}catch(err){gameError(err,'update')}
   try{cmSlideTick(dt)}catch(e){}
   try{
   if(mode==='menu'){const a=time*.04;P.x=W/2+Math.cos(a*1.3)*600;P.y=W*.42+Math.sin(a*1.3)*500;traffic(dt*60)}
@@ -4014,7 +4022,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000
   render(dt);if(mode!=='menu'&&mode!=='mapedit')hud();loopsUpdate();musicAuto();netTick(dt);
   if(mode==='play'&&(saveT+=dt)>15){saveT=0;saveGame(false)}
   $('plist').hidden=!(keys.Tab&&NET.ws&&mode==='play');if(!$('plist').hidden)$('plist').innerHTML='<h3>'+esc(NET.server)+'</h3>'+[`<div><b>${esc(USER)}</b> (you)<span>${stars?'★'+stars:''}</span></div>`,...[...NET.peers.values()].map(p=>`<div>${esc(p.name)}<span>${p.s.st?'★'+p.s.st:''}</span></div>`)].join('');
-  }catch(err){console.error(err)}
+  }catch(err){gameError(err,'draw')}
   hit.clear()}
 function begin(o={}){const a=ACCS[USER];audioInit();sfx('whoosh');menu.hidden=true;wrap.classList.remove('inmenu');clearInterval(srvTimer);
   reset(o.cont&&a.save?a.save:{});if(!o.cont)a.save=null;a.stats.games++;saveAccs();saveT=0;
