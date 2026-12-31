@@ -394,7 +394,9 @@ void loop() {
 <tr><td><code>coral::onAnyKey([](string key) { ... })</code></td><td>Runs for every key press. <code>key</code> is the name, like <code>"G"</code></td></tr>
 <tr><td><code>coral::key("W")</code></td><td><code>true</code> while that key is held down</td></tr>
 <tr><td><code>coral::onUpdate([](double dt) { ... })</code></td><td>Runs the lambda about 60 times a second. dt is the seconds since the last frame</td></tr>
-<tr><td><code>coral::every(seconds, []() { ... })</code></td><td>Runs the lambda every so many seconds</td></tr></table>
+<tr><td><code>coral::every(seconds, []() { ... })</code></td><td>Runs the lambda every so many seconds</td></tr>
+<tr><td><code>coral::after(2, []() { ... })</code></td><td>Runs the lambda once, 2 seconds from now. It works even while the phone or laptop is open</td></tr>
+<tr><td><code>coral::seconds()</code></td><td>How many seconds have passed since the game opened. Take two readings and subtract them to time something</td></tr></table>
 <h4>Player and world</h4><table>
 <tr><td><code>coral::player()</code></td><td>Read-only: <code>.x</code>, <code>.y</code>, <code>.z</code>, <code>.angle</code>, <code>.money</code>, <code>.health</code> (0–100), <code>.stars</code> (0–5), <code>.inCar</code>. To change them, use the game variables: <code>coral::money</code>, <code>coral::health</code>, <code>coral::armor</code>, <code>coral::stars</code>, <code>coral::playerX</code>, <code>coral::playerY</code>, <code>coral::angle</code>, <code>coral::weapon</code>, <code>coral::ammo</code> and <code>coral::inCar</code> (section 3)</td></tr>
 <tr><td><code>coral::giveMoney(n)</code></td><td>Adds money. A negative number takes money away</td></tr>

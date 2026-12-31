@@ -840,7 +840,9 @@ void loop() {
 <tr><td><code>coral::onAnyKey([](string key) { ... })</code></td><td>Runs for every key press. <code>key</code> is the name, like <code>"G"</code></td></tr>
 <tr><td><code>coral::key("W")</code></td><td><code>true</code> while that key is held down</td></tr>
 <tr><td><code>coral::onUpdate([](double dt) { ... })</code></td><td>Runs the lambda about 60 times a second. dt is the seconds since the last frame</td></tr>
-<tr><td><code>coral::every(seconds, []() { ... })</code></td><td>Runs the lambda every so many seconds</td></tr></table>
+<tr><td><code>coral::every(seconds, []() { ... })</code></td><td>Runs the lambda every so many seconds</td></tr>
+<tr><td><code>coral::after(2, []() { ... })</code></td><td>Runs the lambda once, 2 seconds from now. It works even while the phone or laptop is open</td></tr>
+<tr><td><code>coral::seconds()</code></td><td>How many seconds have passed since the game opened. Take two readings and subtract them to time something</td></tr></table>
 <h4>Player and world</h4><table>
 <tr><td><code>coral::player()</code></td><td>Read-only: <code>.x</code>, <code>.y</code>, <code>.z</code>, <code>.angle</code>, <code>.money</code>, <code>.health</code> (0–100), <code>.stars</code> (0–5), <code>.inCar</code>. To change them, use the game variables: <code>coral::money</code>, <code>coral::health</code>, <code>coral::armor</code>, <code>coral::stars</code>, <code>coral::playerX</code>, <code>coral::playerY</code>, <code>coral::angle</code>, <code>coral::weapon</code>, <code>coral::ammo</code> and <code>coral::inCar</code> (section 3)</td></tr>
 <tr><td><code>coral::giveMoney(n)</code></td><td>Adds money. A negative number takes money away</td></tr>
@@ -3373,7 +3375,7 @@ function cppToJs(src){const keep=[];let o='',i=0;
   o=o.replace(new RegExp('\\b((?:'+TY+')|\\w+(?:<[^(){};]*>)?)\\s*[&*]?\\s+(\\w+)\\s*\\(([^()]*)\\)\\s*(?:const\\s*)?\\{','g'),(m,ty,name,params)=>{if(KW.has(ty)||KW.has(name)||ty==='let')return m;
     const ps=params.trim()===''||params.trim()==='void'?'':params.split(',').map(p=>{const r=p.trim().match(/(\w+)\s*(?:\[\s*\])?\s*(=\s*.+)?$/);return r?r[1]+(r[2]?' '+r[2]:''):p}).join(', ');return `function ${name}(${ps}) {`});
   // containers
-  o=o.replace(/\b(?:vector|list|deque|array)\s*<[^;=]*?>\s+(\w+)\s*(?:=\s*)?\{([^{};]*)\}\s*;/g,'let $1 = [$2];').replace(/\b(?:vector|list|deque)\s*<[^;=]*?>\s+(\w+)\s*\(\s*([^,)]+)\s*(?:,\s*([^)]+))?\)\s*;/g,(m,n,c,v)=>`let ${n} = new Array(${c}).fill(${v||0});`).replace(/\b(?:vector|list|deque)\s*<[^;=]*?>\s+(\w+)\s*;/g,'let $1 = [];')
+  o=o.replace(/(?<![<,]\s*)\b(?:vector|list|deque|array)\s*<[^;=]*?>\s+(\w+)\s*(?:=\s*)?\{([^{};]*)\}\s*;/g,'let $1 = [$2];').replace(/(?<![<,]\s*)\b(?:vector|list|deque)\s*<[^;=]*?>\s+(\w+)\s*\(\s*([^,)]+)\s*(?:,\s*([^)]+))?\)\s*;/g,(m,n,c,v)=>`let ${n} = new Array(${c}).fill(${v||0});`).replace(/(?<![<,]\s*)\b(?:vector|list|deque)\s*<[^;=]*?>\s+(\w+)\s*;/g,'let $1 = [];')
    .replace(/\b(?:unordered_)?map\s*<\s*[^,;<>]+\s*,\s*([^;]*?)>\s+(\w+)\s*;/g,(m,v,n)=>`let ${n} = __map(${/string|char/.test(v)?'""':/bool/.test(v)?'false':/vector|list/.test(v)?'[]':'0'});`).replace(/\b(?:unordered_)?set\s*<[^;]*?>\s+(\w+)\s*;/g,'let $1 = new Set();');
   // C arrays
   o=o.replace(new RegExp('\\b'+TY+'\\s+(\\w+)\\s*\\[[^\\]]*\\]\\s*=\\s*\\{([^{};]*)\\}\\s*;','g'),'let $1 = [$2];').replace(new RegExp('\\b'+TY+'\\s+(\\w+)\\s*\\[([^\\]]+)\\]\\s*;','g'),'let $1 = new Array($2).fill(0);');
@@ -3396,6 +3398,8 @@ function cppToJs(src){const keep=[];let o='',i=0;
   if(useCoral){const raw=String(src).replace(/"(?:[^"\\]|\\.)*"/g,'""'),decl=n=>new RegExp('\\b(?:int|long|short|double|float|bool|char|string|auto|unsigned|size_t|vector<[^>]*>|map<[^>]*>)[\\s&*]+'+n+'\\s*(?:[=;,)\\[]|$)','m').test(raw);
     for(const n of CORAL_VARS)if(!decl(n))o=o.replace(new RegExp('(^|[^\\w.])'+n+'\\b(?!\\s*[:(])','g'),'$1coral.'+n)}
   o=o.replace(/([{,]\s*)\.([A-Za-z_]\w*)\s*=(?!=)/g,'$1$2:');
+  // any container of any type, like vector<AppDef> apps = {...} or deque<int> q;
+  o=o.replace(/(?<![<,]\s*)\b(?:vector|array|deque|list|set|unordered_set|queue|stack|unordered_map|map|pair|tuple)\s*<[^;=(){}]*?>\s+(\w+)\s*=/g,'let $1 =').replace(/(?<![<,]\s*)\b(?:vector|array|deque|list|queue|stack)\s*<[^;=(){}]*?>\s+(\w+)\s*;/g,'let $1 = [];');
   o=cppBraces(o);
   o=o.replace(/\u0001(\d+)\u0002/g,(m,k)=>keep[+k]);
   return o}
@@ -3426,7 +3430,7 @@ const CPP_PRELUDE="const __map=d=>new Proxy({},{get:(t,k)=>typeof k!=='string'||
  "place=(m,x,y,s,c)=>api.place(m,{x,y,scale:s||1,color:c,solid:true}),placeHere=(m,s,c)=>{const p=api.near(120);return api.place(m,{x:p.x,y:p.y,scale:s||1,color:c,solid:true})},every=(s,f)=>api.every(s,f),onKeyPress=(k,f)=>api.onKey(k,f),addGun=(name,dmg,laser,color,price)=>api.addGun({name,damage:dmg,laser:!!laser,color,price});";
 const CPP_EPILOGUE="\n;if(typeof loop==='function')S.loop=loop;if(typeof main==='function')main();if(typeof onStart==='function')onStart();if(typeof onUpdate==='function')api.onUpdate(onUpdate);if(typeof everySecond==='function')api.every(1,everySecond);if(typeof onKey==='function')coral.onAnyKey(onKey);";
 const CORAL_VARS=['money','health','armor','stars','time','playerX','playerY','angle','inCar','weapon','ammo','inventory'];
-const CORAL_NAMES='key toast log sound giveMoney heal damage player money health playerX playerY inCar stars setStars time setTime teleport place placeHere model add remove near parks addGun giveGun spawnGun spawnCar addApp showImage hideImage clearImages showPanel closePanel picture hold drop holding selected inventory giveItem count addItem addRecipe addVehicle spawnPerson people cops vehicles police nearestShop nearestCar nearestPerson folder on off onKey onAnyKey onUpdate every game'.split(' ');
+const CORAL_NAMES='seconds after key toast log sound giveMoney heal damage player money health playerX playerY inCar stars setStars time setTime teleport place placeHere model add remove near parks addGun giveGun spawnGun spawnCar addApp showImage hideImage clearImages showPanel closePanel picture hold drop holding selected inventory giveItem count addItem addRecipe addVehicle spawnPerson people cops vehicles police nearestShop nearestCar nearestPerson folder on off onKey onAnyKey onUpdate every game'.split(' ');
 const CORAL_LIB=`const KEYALIAS={space:'Space',enter:'Enter',return:'Enter',tab:'Tab',esc:'Escape',escape:'Escape',backspace:'Backspace',delete:'Delete',up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',shift:['ShiftLeft','ShiftRight'],ctrl:['ControlLeft','ControlRight'],control:['ControlLeft','ControlRight'],alt:['AltLeft','AltRight'],capslock:'CapsLock',minus:'Minus','-':'Minus',plus:'Equal','=':'Equal',comma:'Comma',',':'Comma',period:'Period','.':'Period',slash:'Slash','/':'Slash',semicolon:'Semicolon',';':'Semicolon',quote:'Quote',backquote:'Backquote','[':'BracketLeft',']':'BracketRight'};
 const keyCodes=k=>{k=String(k).trim();const l=k.toLowerCase();if(/^[a-z]$/.test(l))return['Key'+l.toUpperCase()];if(/^[0-9]$/.test(k))return['Digit'+k];let m=l.match(/^num(?:pad)?\\s*([0-9])$/);if(m)return['Numpad'+m[1]];m=l.match(/^f([0-9]{1,2})$/);if(m)return['F'+m[1]];const a=KEYALIAS[l];return a?[].concat(a):[k]};
 const keyName=c=>{let m;if((m=/^Key([A-Z])$/.exec(c)))return m[1];if((m=/^Digit([0-9])$/.exec(c)))return m[1];if((m=/^Numpad([0-9])$/.exec(c)))return'Num'+m[1];if(/^Shift/.test(c))return'Shift';if(/^Control/.test(c))return'Ctrl';if(/^Alt/.test(c))return'Alt';if((m=/^Arrow(\\w+)$/.exec(c)))return m[1];return c};
@@ -3456,7 +3460,7 @@ const coral=(()=>{const A=api,Pl=()=>A.game.player,obj=o=>o||{},pairs=n=>Array.i
   addItem:o=>A.addItem(obj(o)),addRecipe:o=>{o=obj(o);if(o.needs)o.needs=pairs(o.needs);return A.addRecipe(o)},addVehicle:o=>A.addVehicle(obj(o)),spawnPerson:o=>A.spawnPerson(obj(o)),
   people:()=>A.people,cops:()=>A.cops,vehicles:()=>A.vehicles,police:()=>A.police,nearestShop:()=>A.nearestShop(),nearestCar:()=>A.nearestCar(),nearestPerson:()=>A.nearestPerson(),folder:()=>A.folder,
   on:(e,f)=>{if(typeof f!=='function'){const r=S.ev[e];return r&&r.frame===S.frame?r.e:null}return A.on(e,f)},off:(e,f)=>A.off(e,f),onKey:(k,f)=>{if(typeof f!=='function')return keyCodes(k).some(c=>S.pressed[c]===S.frame)?1:0;for(const c of keyCodes(k))A.onKey(c,f)},onAnyKey:f=>{if(typeof f!=='function')return S.anyKey[0]===S.frame?S.anyKey[1]:'';A.onAnyKey(c=>f(keyName(c)))},key:k=>keyCodes(k).some(c=>!!A.game.keys[c]),keyName:c=>keyName(c),onUpdate:f=>{if(typeof f!=='function')return S.dt;A.onUpdate(f)},every:(s,f)=>{if(typeof f!=='function'){const i=S.everyI++;S.timers[i]=(S.timers[i]||0)+S.dt;if(S.timers[i]>=s){S.timers[i]-=s;return 1}return 0}A.every(s,f)},
-  game:()=>A.game,name:A.name,UNIT:A.UNIT,THREE}})();
+  seconds:()=>performance.now()/1000,after:(t,f)=>{setTimeout(()=>{try{f()}catch(e){A.log('after: '+e.message)}},Math.max(0,+t||0)*1000)},game:()=>A.game,name:A.name,UNIT:A.UNIT,THREE}})();
 api.onAnyKey(c=>{S.pressed[c]=S.frame+1;S.anyKey=[S.frame+1,keyName(c)]});
 for(const ev of['attack','hit','kill','hurt','death','respawn','crime','enterCar','exitCar','enterBuilding','exitBuilding','chop','treeDown','craft','pickup','buy'])api.on(ev,e=>{S.ev[ev]={frame:S.frame+1,e}});
 api.onUpdate(dt=>{S.frame++;S.dt=dt;S.everyI=0;if(S.loop)S.loop(dt)});`;
