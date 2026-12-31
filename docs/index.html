@@ -118,6 +118,10 @@ body{margin:0;background:#0a0d12;color:#eef6f8;font-family:Nunito,system-ui,sans
 <li>Click anything to see its big picture, description, author and price. Then press <b>Get it free</b> or <b>Buy</b>, and it installs. Skins appear in <b>Settings → Player model</b>, maps on the <b>Play</b> page, and texture packs after you restart.</li></ul>
 <h4>Coral Money 🪙</h4>
 <p>Coral Money is the game's own pretend money, saved in your account. Every <b>new</b> dollar you earn while playing (robbing, jobs, missions, picking up cash, map prizes) is also added to your Coral Money. Spending money in the game doesn't take any away. Your balance shows at the top of every page. Spend it on posts that have a price.</p>
+<p><b>Fair play:</b> so nobody can make free Coral Money, these don't count:</p>
+<ul><li>Money a mod gives you, like <code>coral::money += 1000;</code> or <code>coral::giveMoney(500);</code>. Your mod still gives you the cash to spend in the game, but not Coral Money.</li>
+<li>Anything you earn while playing a custom map, including money pickups and finish-flag prizes.</li>
+<li>Anything you earn while a mod that uses <code>coral::game()</code> is turned on, because it can change money directly. Turn it off in the Mods tab to earn again.</li></ul>
 <h4>Posting</h4>
 <ol><li>On the Mod Community page, press <b>＋ Post</b>.</li>
 <li>Pick the type, then the mod or map (or pick the files for a skin, texture pack or other).</li>
@@ -269,7 +273,7 @@ coral::time = coral::time + 2;        // two hours later
 coral::inventory["wood"] += 5;
 coral::playerX += 100;                // move 5 m east
 cout &lt;&lt; "You have $" &lt;&lt; coral::money &lt;&lt; endl;</pre>
-<p>With <code>using namespace coral;</code> you can write just <code>money += 100;</code>. If you make your own variable with the same name, like <code>int time = 5;</code>, yours is used, and <code>coral::time</code> still means the game's time. The older style <code>coral::money()</code> still works for reading.</p>
+<p>Money your mod adds is real cash to spend in the game, but it doesn't count as Coral Money (see <b>Mod Community and Coral Money</b>). With <code>using namespace coral;</code> you can write just <code>money += 100;</code>. If you make your own variable with the same name, like <code>int time = 5;</code>, yours is used, and <code>coral::time</code> still means the game's time. The older style <code>coral::money()</code> still works for reading.</p>
 <h4>Options with designated initializers</h4>
 <p>Some commands take named options. Write them with C++20 designated initializers, a dot before each name: <code>coral::place("rocket", {.x = 3440, .y = 3300, .scale = 50});</code>. Leave out any option you don't need. A list goes in braces too: <code>.needs = {{"wood", 2}, {"rock", 1}}</code>.</p>
 <h4>The most used commands</h4>

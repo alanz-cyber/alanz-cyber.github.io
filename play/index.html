@@ -564,6 +564,10 @@ header p{margin:0;color:var(--sand);font-weight:700}
 <li>Click anything to see its big picture, description, author and price. Then press <b>Get it free</b> or <b>Buy</b>, and it installs. Skins appear in <b>Settings → Player model</b>, maps on the <b>Play</b> page, and texture packs after you restart.</li></ul>
 <h4>Coral Money 🪙</h4>
 <p>Coral Money is the game's own pretend money, saved in your account. Every <b>new</b> dollar you earn while playing (robbing, jobs, missions, picking up cash, map prizes) is also added to your Coral Money. Spending money in the game doesn't take any away. Your balance shows at the top of every page. Spend it on posts that have a price.</p>
+<p><b>Fair play:</b> so nobody can make free Coral Money, these don't count:</p>
+<ul><li>Money a mod gives you, like <code>coral::money += 1000;</code> or <code>coral::giveMoney(500);</code>. Your mod still gives you the cash to spend in the game, but not Coral Money.</li>
+<li>Anything you earn while playing a custom map, including money pickups and finish-flag prizes.</li>
+<li>Anything you earn while a mod that uses <code>coral::game()</code> is turned on, because it can change money directly. Turn it off in the Mods tab to earn again.</li></ul>
 <h4>Posting</h4>
 <ol><li>On the Mod Community page, press <b>＋ Post</b>.</li>
 <li>Pick the type, then the mod or map (or pick the files for a skin, texture pack or other).</li>
@@ -715,7 +719,7 @@ coral::time = coral::time + 2;        // two hours later
 coral::inventory["wood"] += 5;
 coral::playerX += 100;                // move 5 m east
 cout &lt;&lt; "You have $" &lt;&lt; coral::money &lt;&lt; endl;</pre>
-<p>With <code>using namespace coral;</code> you can write just <code>money += 100;</code>. If you make your own variable with the same name, like <code>int time = 5;</code>, yours is used, and <code>coral::time</code> still means the game's time. The older style <code>coral::money()</code> still works for reading.</p>
+<p>Money your mod adds is real cash to spend in the game, but it doesn't count as Coral Money (see <b>Mod Community and Coral Money</b>). With <code>using namespace coral;</code> you can write just <code>money += 100;</code>. If you make your own variable with the same name, like <code>int time = 5;</code>, yours is used, and <code>coral::time</code> still means the game's time. The older style <code>coral::money()</code> still works for reading.</p>
 <h4>Options with designated initializers</h4>
 <p>Some commands take named options. Write them with C++20 designated initializers, a dot before each name: <code>coral::place("rocket", {.x = 3440, .y = 3300, .scale = 50});</code>. Leave out any option you don't need. A list goes in braces too: <code>.needs = {{"wood", 2}, {"rock", 1}}</code>.</p>
 <h4>The most used commands</h4>
@@ -2983,7 +2987,7 @@ function modApi(m){const UNIT=20.5;
     giveGun(id,ammo){getGun(id,ammo||WEAP[id].pick)},
     addApp(o){const id='mod_'+String(o.id||o.name).toLowerCase().replace(/[^a-z0-9]/g,'');if(!XA(id))XAPPS.push({id,name:o.name||'Mod app',col:o.color||'#555',l:(o.icon||'★').slice(0,2),mb:o.size||1,desc:(o.description||'')+' · '+m.name+' mod',modOpen:o.open,mod:m});return id},
     onUpdate(f){MODH.update.push({m,f})},onKey(code,f){MODH.key.push({m,code,f})},onAnyKey(f){MODH.key.push({m,code:'*',f})},every(sec,f){let t=0;MODH.update.push({m,f:dt=>{t+=dt;if(t>=sec){t=0;f()}}})},
-    toast(s){toast(String(s))},sound(n){sfx(n)},giveMoney(n){P.money+=Math.round(n)},heal(n){P.hp=Math.min(100,P.hp+n)},spawnCar(kind){spawnCarNear(kind||'sport')},
+    toast(s){toast(String(s))},sound(n){sfx(n)},giveMoney(n){const v=Math.round(+n||0);P.money=Math.max(0,P.money+v);modMoneyMade(v)},setMoney(v){const o=P.money;P.money=Math.max(0,Math.round(+v||0));modMoneyMade(P.money-o)},heal(n){P.hp=Math.min(100,P.hp+n)},spawnCar(kind){spawnCarNear(kind||'sport')},
     spawnGun(id,x,y){const p={x:x??P.x+40,y:y??P.y,kind:id};pickups.push(p);return p},
     get player(){return{x:P.x,y:P.y,z:P.z,angle:P.ang,money:P.money,health:P.hp,stars,inCar:!!P.car}},
     get time(){return dayH},set time(v){dayH=((+v%24)+24)%24},
@@ -3007,7 +3011,7 @@ function modApi(m){const UNIT=20.5;
 const MODEV={};
 function modEmit(name,data){const hs=MODEV[name];if(!hs||!hs.length)return true;let ok=true;for(const h of hs.slice()){try{if(h.f(data)===false)ok=false}catch(e){if(!h.m.err){h.m.err=String(e.message||e);toast('Mod "'+h.m.name+'" crashed: '+h.m.err)}}}return ok}
 function entInfo(e){return{type:e.cop?'cop':e.clerk?'clerk':e.veh?'vehicle':e.target?'target':e.peer?'player':'person',x:Math.round(e.x),y:Math.round(e.y),health:e.hp,ref:e}}
-function runMods(){for(const k in MODEV)delete MODEV[k];for(const m of MODS){if(!m.on)continue;try{if(m.lang==='python'){if(typeof __BRYTHON__==='undefined')throw new Error('Python is not available right now');runPython(m)}else if(m.lang==='cpp')runCpp(m);else new Function('api','THREE',m.code)(modApi(m),THREE);m.err=''}catch(e){m.err=m.lang==='python'?pyErr(e):String(e.message||e);MODLOG.push(m.name+': '+m.err);console.error(e)}}modEmit('start',{})}
+function runMods(){for(const k in MODEV)delete MODEV[k];MOD_RAW=MODS.some(m=>m.on&&/\bgame\s*\(|\bapi\s*\.\s*game\b|__t|\bP\s*\.\s*money/.test(String(m.code||'')+String(m.js||'')));for(const m of MODS){if(!m.on)continue;try{if(m.lang==='python'){if(typeof __BRYTHON__==='undefined')throw new Error('Python is not available right now');runPython(m)}else if(m.lang==='cpp')runCpp(m);else new Function('api','THREE',m.code)(modApi(m),THREE);m.err=''}catch(e){m.err=m.lang==='python'?pyErr(e):String(e.message||e);MODLOG.push(m.name+': '+m.err);console.error(e)}}modEmit('start',{})}
 function modTick(dt){modEmit('update',{dt});for(const h of MODH.update)try{h.f(dt)}catch(e){if(!h.m.err){h.m.err=String(e.message||e);toast('Mod "'+h.m.name+'" crashed: '+h.m.err)}}}
 function modKey(code){if(modEmit('key',{key:code})===false)return;for(const h of MODH.key)if(h.code===code||h.code==='*')try{h.code==='*'?h.f(code):h.f()}catch(e){toast('Mod "'+h.m.name+'" crashed: '+e.message)}}
 function modGunModel(w,g){const t=MODM[w.modModel];if(!t)return false;const mo=t.clone(),piv=new THREE.Group(),box=new THREE.Box3().setFromObject(mo),sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());mo.position.sub(c);piv.add(mo);
@@ -3372,7 +3376,7 @@ const coral=(()=>{const A=api,Pl=()=>A.game.player,obj=o=>o||{},pairs=n=>Array.i
   toast:s=>A.toast(s),log:s=>A.log(s),sound:s=>A.sound(s),giveMoney:n=>A.giveMoney(n),heal:n=>A.heal(n),damage:n=>A.damage(n),
   player:()=>A.player,
   // game values you can read, change and do maths with: coral::money += 100;
-  get money(){return Pl().money},set money(v){Pl().money=Math.max(0,Math.round(+v||0))},
+  get money(){return Pl().money},set money(v){A.setMoney(v)},
   get health(){return Math.round(Pl().hp)},set health(v){const p=Pl();v=Math.max(0,Math.min(100,+v||0));if(v<=0&&p.hp>0){p.hp=1;A.damage(5)}else p.hp=v},
   get armor(){return Math.round(Pl().armor||0)},set armor(v){Pl().armor=Math.max(0,Math.min(100,+v||0))},
   get stars(){return A.stars},set stars(v){A.stars=v},
@@ -3952,7 +3956,12 @@ function addCoral(n){const a=USER&&ACCS[USER];if(!a||!(n>0))return;a.coral=(a.co
 function spendCoral(n){const a=USER&&ACCS[USER];if(!a||wallet()<n)return false;a.coral-=n;saveAccs();showCoral();return true}
 function fmtC(n){return Math.floor(n).toLocaleString('en-US')}
 function showCoral(){const v=fmtC(wallet());for(const id of['coralChip','cmWallet'])if($(id))$(id).textContent='🪙 '+v}
-function coralTick(dt){if(mode!=='play'||!P)return;if(moneyMark===null)moneyMark=P.money;if(P.money>moneyMark)addCoral(P.money-moneyMark);moneyMark=P.money;
+function modMoneyMade(d){if(d>0&&moneyMark!==null)moneyMark+=d}
+// mods that use the game's insides (coral::game() / api.game) could change money directly, so Coral Money pauses while one is on
+let MOD_RAW=false;
+function coralBlocked(){return CURMAP?'map':MOD_RAW?'mod':''}
+let coralWhy='';
+function coralTick(dt){if(mode!=='play'||!P)return;const why=coralBlocked();if(why){moneyMark=P.money;if(why!==coralWhy){coralWhy=why;toast(why==='map'?'Custom maps don\'t earn Coral Money. Play the normal game to earn it.':'A mod that changes the game\'s insides is on, so you won\'t earn Coral Money until you turn it off.',5000)}return}coralWhy='';if(moneyMark===null)moneyMark=P.money;if(P.money>moneyMark)addCoral(P.money-moneyMark);moneyMark=P.money;
   if(coralDirty&&(coralSaveT+=dt)>5){coralSaveT=0;coralDirty=false;saveAccs()}}
 
 // ================= small storage for big things (skins, textures) =================
