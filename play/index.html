@@ -629,12 +629,16 @@ using namespace std;
 using namespace coral;
 
 int main() {
-    coral::onKey("G", []() {
-        coral::giveMoney(100);
+    cout &lt;&lt; "Money Key is on!" &lt;&lt; endl;
+    return 0;
+}
+
+void loop() {
+    if (coral::onKey("G")) {
+        coral::money += 100;
         coral::sound("coin");
         cout &lt;&lt; "+$100!" &lt;&lt; endl;
-    });
-    return 0;
+    }
 }</pre>
 <ol start="5"><li>In the Mods tab, click <b>Add mod files…</b> and pick <code>moneykey.cpp</code>. It appears in the list with <b>On</b> ticked.</li>
 <li>Go to <b>Play</b> and press <b>Continue</b> or <b>New game</b>. Your mod is applied automatically.</li>
@@ -644,8 +648,9 @@ int main() {
 <tr><td><code>#include &lt;iostream&gt;</code>, <code>#include &lt;string&gt;</code></td><td>The normal C++ headers. <code>cout</code> needs <code>&lt;iostream&gt;</code>, <code>vector</code> needs <code>&lt;vector&gt;</code> and so on, just like real C++. <code>#include &lt;bits/stdc++.h&gt;</code> works too and covers all of them</td></tr>
 <tr><td><code>using namespace std;</code></td><td>Lets you write <code>cout</code> and <code>string</code> instead of <code>std::cout</code> and <code>std::string</code></td></tr>
 <tr><td><code>using namespace coral;</code></td><td>Lets you drop <code>coral::</code> too, so you can write <code>money += 100;</code> instead of <code>coral::money += 100;</code>. The examples keep <code>coral::</code> so you can see which parts come from the game, but both work</td></tr>
-<tr><td><code>int main()</code></td><td>Runs once when the game starts. Set up your mod here: add things, and tell the game what to do later</td></tr>
-<tr><td><code>coral::onKey("G", []() { ... });</code></td><td>"When G is pressed, run the code inside." The <code>[]() { ... }</code> part is a C++ lambda</td></tr>
+<tr><td><code>int main()</code></td><td>Runs <b>once</b>, when the game starts. Set up your mod here</td></tr>
+<tr><td><code>void loop()</code></td><td>Runs <b>again and again</b>, about 60 times a second, while you play. Put things you want to keep checking here</td></tr>
+<tr><td><code>if (coral::onKey("G"))</code></td><td>"If G was just pressed." It's true only at the moment you press the key</td></tr>
 <tr><td><code>cout &lt;&lt; ... &lt;&lt; endl;</code></td><td>Shows a message on screen</td></tr></table>
 <p>To change your mod, edit the .cpp file and add it again with <b>Add mod files…</b>. As long as the name and author stay the same, it replaces the old version. The four <code>//</code> lines at the top are optional, but they set the name, author, version and description shown in the Mods tab.</p></section>
 <section id="mg-cpp"><h3>3. C++ in Coral Run</h3>
@@ -659,12 +664,16 @@ using namespace coral;
 int main() {
     // runs once when the game starts
     return 0;
+}
+
+void loop() {
+    // runs about 60 times a second while you play
 }</pre>
 <h4>The rules (like a real compiler)</h4>
 <ul><li><code>#include &lt;coral.run&gt;</code> must be there.</li>
 <li>Include the headers for what you use: <code>&lt;iostream&gt;</code> for <code>cout</code>, <code>&lt;string&gt;</code> for <code>string</code>, <code>&lt;vector&gt;</code>, <code>&lt;map&gt;</code>, <code>&lt;set&gt;</code> and <code>&lt;cmath&gt;</code> for <code>sqrt</code>, <code>pow</code>, <code>hypot</code> and <code>M_PI</code>. Or use <code>#include &lt;bits/stdc++.h&gt;</code> for all of them.</li>
 <li>Write <code>using namespace std;</code>, or put <code>std::</code> in front, like <code>std::cout</code>.</li>
-<li>You need an <code>int main()</code>.</li></ul>
+<li>You need an <code>int main()</code>. <code>void loop()</code> is optional.</li></ul>
 <p>If something is missing, the Mods tab tells you which line and what to add.</p>
 <h4>using namespace coral;</h4>
 <p>Just like <code>using namespace std;</code> lets you drop <code>std::</code>, <code>using namespace coral;</code> lets you drop <code>coral::</code>:</p>
@@ -684,15 +693,36 @@ int main() {
 <p>This guide keeps <code>coral::</code> in front so you can always tell which commands come from the game.</p>
 <h4>Loops and statements</h4>
 <p><code>if</code>/<code>else</code>, <code>for</code> (including two variables like <code>for (int i = 0, j = 10; i &lt; j; i++, j--)</code>), range <code>for (int x : v)</code>, <code>while</code>, <code>do { } while ( );</code>, <code>break</code>, <code>continue</code>, <code>switch</code>/<code>case</code>/<code>default</code>, the <code>? :</code> operator, and operators like <code>+=</code>, <code>%=</code>, <code>++</code>, <code>&amp;&amp;</code>, <code>||</code> and <code>!</code> all work like normal C++. A <code>map</code> starts missing keys at 0 (or <code>""</code> for strings), like real C++. <code>goto</code> doesn't work.</p>
-<h4>Running code later</h4>
-<p>Inside <code>main()</code>, tell the game what to do later by passing it a lambda (a small function, written <code>[]() { ... }</code>):</p>
-<table><tr><th>Command</th><th>Runs your code</th></tr>
-<tr><td><code>coral::onKey("G", []() { ... });</code></td><td>When that key is pressed (section 6)</td></tr>
-<tr><td><code>coral::onAnyKey([](string key) { ... });</code></td><td>When any key is pressed. <code>key</code> says which</td></tr>
-<tr><td><code>coral::onUpdate([](double dt) { ... });</code></td><td>About 60 times a second. <code>dt</code> is the seconds since last time</td></tr>
-<tr><td><code>coral::every(10, []() { ... });</code></td><td>Every 10 seconds</td></tr>
-<tr><td><code>coral::on("hurt", [](coral::Event&amp; e) { ... });</code></td><td>When something happens in the game (section 11)</td></tr></table>
-<p><code>[]</code>, <code>[&amp;]</code> and <code>[=]</code> all work the same, and lambdas can always use your global variables. Instead of lambdas, you can also write normal functions with these names, and the game calls them for you: <code>void onKey(string key)</code>, <code>void onUpdate(double dt)</code> and <code>void everySecond()</code>.</p>
+<h4>main() and loop()</h4>
+<p><code>int main()</code> runs once when the game starts. <code>void loop()</code> runs about 60 times a second while you play, like an Arduino loop. Inside <code>loop()</code>, these give you an answer for right now. Use them in an <code>if</code>, or save the answer in a variable:</p>
+<table><tr><th>Write</th><th>The answer</th></tr>
+<tr><td><code>coral::onKey("G")</code></td><td><code>1</code> just as G is pressed, otherwise <code>0</code>. So <code>int a = coral::onKey("G");</code> works</td></tr>
+<tr><td><code>coral::key("W")</code></td><td><code>1</code> the whole time W is held down</td></tr>
+<tr><td><code>coral::onAnyKey()</code></td><td>The name of the key just pressed, like <code>"G"</code>, or <code>""</code> if none</td></tr>
+<tr><td><code>coral::every(10)</code></td><td><code>1</code> once every 10 seconds, otherwise <code>0</code></td></tr>
+<tr><td><code>coral::on("kill")</code></td><td>What just happened, if it did (section 11). Use <code>if (e)</code> to check</td></tr>
+<tr><td><code>coral::onUpdate()</code></td><td>Seconds since the last loop (about 0.016). You can also write <code>void loop(double dt)</code> to get it</td></tr></table>
+<pre>int presses = 0;
+
+void loop() {
+    int pressed = coral::onKey("G");      // 1 or 0
+    if (pressed) {
+        presses = presses + pressed;
+        cout &lt;&lt; "Pressed G " &lt;&lt; presses &lt;&lt; " times" &lt;&lt; endl;
+    }
+
+    if (coral::every(10)) coral::health += 5;
+
+    string k = coral::onAnyKey();
+    if (k == "Space") cout &lt;&lt; "Jump!" &lt;&lt; endl;
+}</pre>
+<h4>Advanced: lambdas</h4>
+<p>You can also hand the game a small function, called a lambda (<code>[]() { ... }</code>), to run later. It does the same thing as the simple style, and you need it for a few things: changing or stopping an event (section 11), buttons on panels, phone apps and item uses.</p>
+<table><tr><th>Lambda style</th><th>Same as</th></tr>
+<tr><td><code>coral::onKey("G", []() { ... });</code></td><td><code>if (coral::onKey("G")) { ... }</code> in <code>loop()</code></td></tr>
+<tr><td><code>coral::every(10, []() { ... });</code></td><td><code>if (coral::every(10)) { ... }</code> in <code>loop()</code></td></tr>
+<tr><td><code>coral::on("kill", [](coral::Event&amp; e) { ... });</code></td><td><code>auto e = coral::on("kill"); if (e) { ... }</code> in <code>loop()</code></td></tr>
+<tr><td><code>coral::onUpdate([](double dt) { ... });</code></td><td><code>void loop(double dt) { ... }</code></td></tr></table>
 <h4>Game variables</h4>
 <p>Many things in the game are variables you can read, change and do maths with, just like your own <code>int</code>s:</p>
 <table><tr><th>Variable</th><th>What it is</th></tr>
@@ -761,20 +791,20 @@ int total(int base, int extra) {
 
 int main() {
     cout &lt;&lt; "Score Keeper loaded!" &lt;&lt; endl;
+    return 0;
+}
 
-    coral::onKey("G", []() {
+void loop() {
+    if (coral::onKey("G")) {
         Reward r;
         r.name = "Coral cash";
         score++;
         history.push_back(score);
-        coral::giveMoney(total(r.cash, BONUS));
+        coral::money += total(r.cash, BONUS);
         cout &lt;&lt; r.name &lt;&lt; "! Score: " &lt;&lt; score &lt;&lt; endl;
-    });
-    coral::onKey("V", []() { coral::spawnCar("super"); });
-    coral::every(1, []() {
-        if (coral::health &lt; 100) coral::health += 1;
-    });
-    return 0;
+    }
+    if (coral::onKey("V")) coral::spawnCar("super");
+    if (coral::every(1) &amp;&amp; coral::health &lt; 100) coral::health += 1;
 }</pre>
 <h4>What works and what doesn't</h4>
 <table><tr><th>Works</th><th>Doesn't work yet</th></tr>
@@ -854,10 +884,11 @@ int main() {
 <tr><td>Shift, Ctrl, Alt</td><td><code>"Shift"</code>, <code>"Ctrl"</code>, <code>"Alt"</code> (left or right both count)</td></tr>
 <tr><td>Others</td><td><code>"Space"</code>, <code>"Enter"</code>, <code>"Tab"</code>, <code>"Backspace"</code>, <code>"-"</code>, <code>"="</code>, <code>","</code>, <code>"."</code>, <code>"/"</code>, <code>";"</code>, <code>"["</code>, <code>"]"</code></td></tr></table>
 <h4>Three ways to use keys</h4>
+<p>Put these inside <code>void loop()</code>:</p>
 <table><tr><th>Code</th><th>Use it for</th></tr>
-<tr><td><code>coral::onKey("G", []() { ... });</code></td><td>Do something once, when G is pressed</td></tr>
-<tr><td><code>if (coral::key("W")) { ... }</code></td><td>Check if a key is held down right now. Use it inside <code>coral::onUpdate</code></td></tr>
-<tr><td><code>coral::onAnyKey([](string key) { ... });</code></td><td>Get every key press. <code>key</code> is the name, like <code>"G"</code></td></tr></table>
+<tr><td><code>if (coral::onKey("G")) { ... }</code></td><td>Do something once, when G is pressed</td></tr>
+<tr><td><code>if (coral::key("W")) { ... }</code></td><td>Keep doing something while W is held down</td></tr>
+<tr><td><code>string k = coral::onAnyKey();</code></td><td>Find out which key was just pressed. <code>k</code> is the name, like <code>"G"</code>, or <code>""</code></td></tr></table>
 <pre>#include &lt;coral.run&gt;
 #include &lt;iostream&gt;
 #include &lt;string&gt;
@@ -865,24 +896,21 @@ using namespace std;
 using namespace coral;
 
 int main() {
-    // pressed once
-    coral::onKey("G", []() {
-        coral::money += 100;
-    });
+    return 0;
+}
 
-    // held down: Shift + W makes you heal while you run
-    coral::onUpdate([](double dt) {
-        if (coral::key("Shift") &amp;&amp; coral::key("W")) {
-            coral::health += 1;
-        }
-    });
+void loop() {
+    // pressed once
+    if (coral::onKey("G")) coral::money += 100;
+
+    // held down: Shift + W heals you while you run
+    if (coral::key("Shift") &amp;&amp; coral::key("W")) coral::health += 1;
 
     // any key: show which one you pressed
-    coral::onAnyKey([](string key) {
-        cout &lt;&lt; "You pressed " &lt;&lt; key &lt;&lt; endl;
-    });
-    return 0;
+    string k = coral::onAnyKey();
+    if (k != "") cout &lt;&lt; "You pressed " &lt;&lt; k &lt;&lt; endl;
 }</pre>
+
 <p>The game already uses these keys by default (players can change them in Settings). Your mod still runs on them, but the game's action happens as well.</p>
 <table><tr><th>Key</th><th>Game action</th></tr>
 <tr><td>W A S D / arrows</td><td>Move or drive</td></tr><tr><td>Space</td><td>Jump</td></tr><tr><td>F / left mouse</td><td>Punch or shoot</td></tr><tr><td>Q</td><td>Switch what you hold</td></tr><tr><td>1 to 9</td><td>Choose a weapon</td></tr><tr><td>C</td><td>Crafting</td></tr><tr><td>E</td><td>Get in, enter, talk, use the elevator</td></tr><tr><td>B</td><td>Buy</td></tr><tr><td>H</td><td>Hide</td></tr><tr><td>J</td><td>Jobs</td></tr><tr><td>P</td><td>Phone</td></tr><tr><td>L</td><td>Laptop</td></tr><tr><td>T</td><td>Chat (multiplayer)</td></tr><tr><td>Tab</td><td>Player list (multiplayer)</td></tr><tr><td>Esc</td><td>Pause</td></tr><tr><td>F1</td><td>How to play</td></tr></table>
@@ -939,7 +967,11 @@ using namespace std;
 using namespace coral;
 
 int main() {
-    coral::onKey("N", []() {
+    return 0;
+}
+
+void loop() {
+    if (coral::onKey("N")) {
         if (coral::time &gt; 6 &amp;&amp; coral::time &lt; 19) {
             coral::time = 22;
             cout &lt;&lt; "Night time" &lt;&lt; endl;
@@ -947,8 +979,7 @@ int main() {
             coral::time = 9;
             cout &lt;&lt; "Good morning" &lt;&lt; endl;
         }
-    });
-    return 0;
+    }
 }</pre>
 <h4>2. Car spawner (V) and slow healing</h4>
 <pre>// name: Garage Helper
@@ -961,15 +992,18 @@ using namespace std;
 using namespace coral;
 
 int main() {
-    coral::onKey("V", []() {
+    return 0;
+}
+
+void loop() {
+    if (coral::onKey("V")) {
         coral::spawnCar("super");
         coral::sound("honk");
         cout &lt;&lt; "Your supercar is on the nearest road" &lt;&lt; endl;
-    });
-    coral::every(10, []() {
-        if (coral::health &lt; 100) coral::health += 5;
-    });
-    return 0;
+    }
+    if (coral::every(10) &amp;&amp; coral::health &lt; 100) {
+        coral::health += 5;
+    }
 }</pre>
 <h4>3. A new gun without a model (Z)</h4>
 <pre>// name: Freeze Ray
@@ -987,8 +1021,11 @@ int main() {
     ray = coral::addGun({.name = "Freeze Ray", .damage = 4, .fireDelay = 0.35,
                          .range = 900, .ammo = 25, .laser = true,
                          .color = "#9bf6ff", .price = 400});
-    coral::onKey("Z", []() { coral::giveGun(ray, 25); });
     return 0;
+}
+
+void loop() {
+    if (coral::onKey("Z")) coral::giveGun(ray, 25);
 }</pre>
 <p>Every gun option is in section 7.</p>
 <h4>4. Treasure hunt in the parks</h4>
@@ -1014,19 +1051,21 @@ void hideTreasure() {
 
 int main() {
     hideTreasure();
-    coral::every(1, []() {
-        if (hypot(coral::playerX - spot.x, coral::playerY - spot.y) &lt; 60) {
-            found++;
-            coral::money += 200;
-            coral::sound("coin");
-            cout &lt;&lt; "Found it! Treasures: " &lt;&lt; found &lt;&lt; endl;
-            hideTreasure();
-        }
-    });
     return 0;
+}
+
+void loop() {
+    double dist = hypot(coral::playerX - spot.x, coral::playerY - spot.y);
+    if (dist &lt; 60) {
+        found++;
+        coral::money += 200;
+        coral::sound("coin");
+        cout &lt;&lt; "Found it! Treasures: " &lt;&lt; found &lt;&lt; endl;
+        hideTreasure();
+    }
 }</pre>
 <p>Distances in the game are in units: 20 units is about 1 metre (section 4).</p>
-<h4>5. Your own phone app</h4>
+<h4>5. Your own phone app (uses lambdas)</h4>
 <pre>// name: Clicker
 // description: A tiny clicker game for your phone
 
@@ -1069,10 +1108,11 @@ coral::Object statue;
 int main() {
     auto park = coral::parks()[0];
     statue = coral::place("statue", {.x = park.x, .y = park.y, .scale = 2, .solid = true});
-    coral::onUpdate([](double dt) {
-        statue.rotation.y += dt * 0.5;
-    });
     return 0;
+}
+
+void loop(double dt) {
+    statue.rotation.y += dt * 0.5;
 }</pre>
 <h4>7. Police radar with pictures, panels and held items</h4>
 <p>A JavaScript version of this mod is already in your <code>Coral Run/Mods/Police Radar</code> folder. This is the same mod in C++.</p>
@@ -1088,7 +1128,11 @@ using namespace coral;
 bool warned = false;
 
 int main() {
-    coral::every(0.5, []() {
+    return 0;
+}
+
+void loop() {
+    if (coral::every(0.5)) {
         auto cops = coral::police();
         if (cops.nearest != nullptr &amp;&amp; cops.nearest &lt; 40 &amp;&amp; cops.chasing) {
             if (!warned) {
@@ -1099,9 +1143,9 @@ int main() {
         } else {
             warned = false;
         }
-    });
+    }
 
-    coral::onKey("R", []() {
+    if (coral::onKey("R")) {
         auto c = coral::police();
         string text = c.nearest == nullptr ? "No police near you."
                     : "Nearest cop: " + to_string(c.nearest) + " m away.";
@@ -1112,12 +1156,11 @@ int main() {
                                       {.image = "Shop", .onClick = []() {
                                           cout &lt;&lt; "Nearest store: " &lt;&lt; coral::nearestShop().name &lt;&lt; endl;
                                       }}}});
-    });
+    }
 
-    coral::onKey("Num1", []() { coral::hold("Coffee Cup"); });
-    coral::onKey("Num2", []() { coral::hold("Umbrella"); });
-    coral::onKey("Num0", []() { coral::drop(); });
-    return 0;
+    if (coral::onKey("Num1")) coral::hold("Coffee Cup");
+    if (coral::onKey("Num2")) coral::hold("Umbrella");
+    if (coral::onKey("Num0")) coral::drop();
 }</pre>
 <h4>8. Party Pack</h4>
 <p>The download includes <b>Party Pack.coralmod</b>. It adds a giant rubber duck in a park downtown, a Bubble Blaster that uses a Blender model (press X), and a Party app. It's written in JavaScript, which is close to C++, so it's a good one to open and read: add it, then press <b>Export to share</b> on it to save a copy.</p></section>
@@ -1145,7 +1188,18 @@ int main() {
 <section id="mg-any"><h3>11. Make any mod you can think of</h3>
 <p>Coral Run mods work like big game mods: your code can react to anything that happens, stop it from happening, add brand new things, and reach inside the game to change how it works.</p>
 <h4>Events: react to anything</h4>
-<p>Use <code>coral::on("event", [](coral::Event&amp; e) { ... });</code> to run code when something happens. <code>e</code> holds the details. For events marked <b>can stop</b>, <code>return false;</code> stops it from happening, and changing a value in <code>e</code> changes what happens.</p>
+<p>Inside <code>loop()</code>, <code>coral::on("kill")</code> tells you if something just happened. It gives back the details (<code>e</code>), or nothing if it didn't happen:</p>
+<pre>void loop() {
+    auto e = coral::on("kill");
+    if (e) {
+        coral::money += 50;
+        cout &lt;&lt; "Bounty! You took down a " &lt;&lt; e.type &lt;&lt; endl;
+    }
+}</pre>
+<p>To <b>change</b> or <b>stop</b> something before it happens, use the lambda style instead (section 3). For events marked <b>can stop</b>, <code>return false;</code> stops it, and changing a value in <code>e</code> changes what happens:</p>
+<pre>coral::on("hurt", [](coral::Event&amp; e) {
+    e.amount = e.amount / 2;    // take half damage
+});</pre>
 <table><tr><th>Event</th><th>When</th><th>What's in <code>e</code></th><th>Can stop?</th></tr>
 <tr><td><code>"start"</code></td><td>Once, after every mod has loaded</td><td></td><td></td></tr>
 <tr><td><code>"update"</code></td><td>About 60 times a second</td><td><code>e.dt</code> seconds since last time</td><td></td></tr>
@@ -1207,24 +1261,13 @@ int main() {
     coral::addRecipe({.item = "bomb", .needs = {{"wood", 1}, {"rock", 2}},
                       .description = "Throw it to make the police lose you"});
 
-    // a new vehicle: press K to spawn it
+    // a new vehicle
     coral::addVehicle({.id = "rocketcar", .name = "Rocket Car", .base = "sport",
                        .speed = 16, .color = "#ff2d55"});
-    coral::onKey("K", []() { coral::spawnCar("rocketcar"); });
 
-    // events
-    coral::on("chop", [](coral::Event&amp; e) {
-        if (rand() % 2 == 0) {
-            coral::giveItem("rock", 1);
-            cout &lt;&lt; "You found a rock!" &lt;&lt; endl;
-        }
-    });
+    // change or stop things before they happen (lambda style)
     coral::on("hurt", [](coral::Event&amp; e) {
         e.amount = e.amount / 2;   // take half damage
-    });
-    coral::on("crime", [](coral::Event&amp; e) {
-        crimes++;
-        cout &lt;&lt; "Crimes so far: " &lt;&lt; crimes &lt;&lt; endl;
     });
     coral::on("enterBuilding", [](coral::Event&amp; e) {
         if (e.type == "guns" &amp;&amp; coral::stars &gt; 0) {
@@ -1234,6 +1277,20 @@ int main() {
         return true;
     });
     return 0;
+}
+
+void loop() {
+    if (coral::onKey("K")) coral::spawnCar("rocketcar");
+
+    if (coral::on("chop") &amp;&amp; rand() % 2 == 0) {
+        coral::inventory["rock"] += 1;
+        cout &lt;&lt; "You found a rock!" &lt;&lt; endl;
+    }
+
+    if (coral::on("crime")) {
+        crimes++;
+        cout &lt;&lt; "Crimes so far: " &lt;&lt; crimes &lt;&lt; endl;
+    }
 }</pre>
 <p>Chop trees to collect wood and rocks, press <b>C</b> to craft a smoke bomb, hold it with <b>Q</b>, and press <b>F</b> to use it.</p></section>
 <section id="mg-blocks"><h3>Coral Blocks: make a mod with no typing</h3>
@@ -3367,12 +3424,13 @@ function cppCheck(src){const code=src.replace(/\/\/.*$/gm,'').replace(/\/\*[\s\S
 const CPP_PRELUDE="const __map=d=>new Proxy({},{get:(t,k)=>typeof k!=='string'||k in t?t[k]:(t[k]=Array.isArray(d)?[]:d)});let __buf='';function __print(...a){__buf+=a.map(v=>typeof v==='boolean'?(v?1:0):String(v)).join('');let k;while((k=__buf.indexOf('\\n'))>=0){const l=__buf.slice(0,k);__buf=__buf.slice(k+1);if(l)api.toast(l),api.log(l)}}function printf(f,...a){let i=0;__print(String(f).replace(/%(\\.\\d+)?[dfsic]/g,(m,p)=>{const v=a[i++];return p&&typeof v==='number'?v.toFixed(+p.slice(1)):String(v)}))}"+
  "const giveMoney=n=>api.giveMoney(n),heal=n=>api.heal(n),toast=s=>api.toast(s),log=s=>api.log(s),sound=s=>api.sound(s),spawnCar=k=>api.spawnCar(k),giveGun=(g,a)=>api.giveGun(g,a),setTime=h=>{api.time=h},getTime=()=>api.time,money=()=>api.player.money,health=()=>api.player.health,stars=()=>api.player.stars,playerX=()=>api.player.x,playerY=()=>api.player.y,inCar=()=>api.player.inCar,"+
  "place=(m,x,y,s,c)=>api.place(m,{x,y,scale:s||1,color:c,solid:true}),placeHere=(m,s,c)=>{const p=api.near(120);return api.place(m,{x:p.x,y:p.y,scale:s||1,color:c,solid:true})},every=(s,f)=>api.every(s,f),onKeyPress=(k,f)=>api.onKey(k,f),addGun=(name,dmg,laser,color,price)=>api.addGun({name,damage:dmg,laser:!!laser,color,price});";
-const CPP_EPILOGUE="\n;if(typeof main==='function')main();if(typeof onStart==='function')onStart();if(typeof onUpdate==='function')api.onUpdate(onUpdate);if(typeof everySecond==='function')api.every(1,everySecond);if(typeof onKey==='function')coral.onAnyKey(onKey);";
+const CPP_EPILOGUE="\n;if(typeof loop==='function')S.loop=loop;if(typeof main==='function')main();if(typeof onStart==='function')onStart();if(typeof onUpdate==='function')api.onUpdate(onUpdate);if(typeof everySecond==='function')api.every(1,everySecond);if(typeof onKey==='function')coral.onAnyKey(onKey);";
 const CORAL_VARS=['money','health','armor','stars','time','playerX','playerY','angle','inCar','weapon','ammo','inventory'];
 const CORAL_NAMES='key toast log sound giveMoney heal damage player money health playerX playerY inCar stars setStars time setTime teleport place placeHere model add remove near parks addGun giveGun spawnGun spawnCar addApp showImage hideImage clearImages showPanel closePanel picture hold drop holding selected inventory giveItem count addItem addRecipe addVehicle spawnPerson people cops vehicles police nearestShop nearestCar nearestPerson folder on off onKey onAnyKey onUpdate every game'.split(' ');
 const CORAL_LIB=`const KEYALIAS={space:'Space',enter:'Enter',return:'Enter',tab:'Tab',esc:'Escape',escape:'Escape',backspace:'Backspace',delete:'Delete',up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',shift:['ShiftLeft','ShiftRight'],ctrl:['ControlLeft','ControlRight'],control:['ControlLeft','ControlRight'],alt:['AltLeft','AltRight'],capslock:'CapsLock',minus:'Minus','-':'Minus',plus:'Equal','=':'Equal',comma:'Comma',',':'Comma',period:'Period','.':'Period',slash:'Slash','/':'Slash',semicolon:'Semicolon',';':'Semicolon',quote:'Quote',backquote:'Backquote','[':'BracketLeft',']':'BracketRight'};
 const keyCodes=k=>{k=String(k).trim();const l=k.toLowerCase();if(/^[a-z]$/.test(l))return['Key'+l.toUpperCase()];if(/^[0-9]$/.test(k))return['Digit'+k];let m=l.match(/^num(?:pad)?\\s*([0-9])$/);if(m)return['Numpad'+m[1]];m=l.match(/^f([0-9]{1,2})$/);if(m)return['F'+m[1]];const a=KEYALIAS[l];return a?[].concat(a):[k]};
 const keyName=c=>{let m;if((m=/^Key([A-Z])$/.exec(c)))return m[1];if((m=/^Digit([0-9])$/.exec(c)))return m[1];if((m=/^Numpad([0-9])$/.exec(c)))return'Num'+m[1];if(/^Shift/.test(c))return'Shift';if(/^Control/.test(c))return'Ctrl';if(/^Alt/.test(c))return'Alt';if((m=/^Arrow(\\w+)$/.exec(c)))return m[1];return c};
+const S={frame:0,dt:0,pressed:{},anyKey:[-1,''],ev:{},timers:{},everyI:0,loop:null};
 const coral=(()=>{const A=api,Pl=()=>A.game.player,obj=o=>o||{},pairs=n=>Array.isArray(n)?Object.fromEntries(n):n;return{
   toast:s=>A.toast(s),log:s=>A.log(s),sound:s=>A.sound(s),giveMoney:n=>A.giveMoney(n),heal:n=>A.heal(n),damage:n=>A.damage(n),
   player:()=>A.player,
@@ -3397,8 +3455,11 @@ const coral=(()=>{const A=api,Pl=()=>A.game.player,obj=o=>o||{},pairs=n=>Array.i
   hold:(n,o)=>A.hold(n,obj(o)),drop:()=>A.drop(),holding:()=>A.holding,selected:()=>A.selected,giveItem:(n,c)=>A.giveItem(n,c===undefined?1:c),count:n=>A.count(n),
   addItem:o=>A.addItem(obj(o)),addRecipe:o=>{o=obj(o);if(o.needs)o.needs=pairs(o.needs);return A.addRecipe(o)},addVehicle:o=>A.addVehicle(obj(o)),spawnPerson:o=>A.spawnPerson(obj(o)),
   people:()=>A.people,cops:()=>A.cops,vehicles:()=>A.vehicles,police:()=>A.police,nearestShop:()=>A.nearestShop(),nearestCar:()=>A.nearestCar(),nearestPerson:()=>A.nearestPerson(),folder:()=>A.folder,
-  on:(e,f)=>A.on(e,f),off:(e,f)=>A.off(e,f),onKey:(k,f)=>{for(const c of keyCodes(k))A.onKey(c,f)},onAnyKey:f=>A.onAnyKey(c=>f(keyName(c))),key:k=>keyCodes(k).some(c=>!!A.game.keys[c]),keyName:c=>keyName(c),onUpdate:f=>A.onUpdate(f),every:(s,f)=>A.every(s,f),
-  game:()=>A.game,name:A.name,UNIT:A.UNIT,THREE}})();`;
+  on:(e,f)=>{if(typeof f!=='function'){const r=S.ev[e];return r&&r.frame===S.frame?r.e:null}return A.on(e,f)},off:(e,f)=>A.off(e,f),onKey:(k,f)=>{if(typeof f!=='function')return keyCodes(k).some(c=>S.pressed[c]===S.frame)?1:0;for(const c of keyCodes(k))A.onKey(c,f)},onAnyKey:f=>{if(typeof f!=='function')return S.anyKey[0]===S.frame?S.anyKey[1]:'';A.onAnyKey(c=>f(keyName(c)))},key:k=>keyCodes(k).some(c=>!!A.game.keys[c]),keyName:c=>keyName(c),onUpdate:f=>{if(typeof f!=='function')return S.dt;A.onUpdate(f)},every:(s,f)=>{if(typeof f!=='function'){const i=S.everyI++;S.timers[i]=(S.timers[i]||0)+S.dt;if(S.timers[i]>=s){S.timers[i]-=s;return 1}return 0}A.every(s,f)},
+  game:()=>A.game,name:A.name,UNIT:A.UNIT,THREE}})();
+api.onAnyKey(c=>{S.pressed[c]=S.frame+1;S.anyKey=[S.frame+1,keyName(c)]});
+for(const ev of['attack','hit','kill','hurt','death','respawn','crime','enterCar','exitCar','enterBuilding','exitBuilding','chop','treeDown','craft','pickup','buy'])api.on(ev,e=>{S.ev[ev]={frame:S.frame+1,e}});
+api.onUpdate(dt=>{S.frame++;S.dt=dt;S.everyI=0;if(S.loop)S.loop(dt)});`;
 function runCpp(m){cppCheck(m.code);const js=cppToJs(m.code);m.js=js;new Function('api','THREE',CORAL_LIB+CPP_PRELUDE+js+CPP_EPILOGUE)(modApi(m),THREE)}
 
 // ---- more ways to make mods: Python files, Coral Blocks, STL models
